@@ -1,4 +1,6 @@
-# Reproduce the lobular simulation
+# Reproduce the lobular simulation (legacy model)
+
+> **Legacy model.** This protocol builds and runs the *previous* single-driver lobule model, now in `legacy/` (binary `legacy_project`). For the current model (zonation, vascular transport, ATP calibration) see `sample_projects_intracellular/fba/hepatic_lobule_dfba/README.md`.
 
 This update contains the current `config`, `custom_modules`, dFBA sources, `main.cpp` and `Makefile`. Keep the other PhysiCell core files from the existing repository. No simulation output or Python notebook is required to run this lobular configuration.
 
@@ -8,7 +10,7 @@ This update contains the current `config`, `custom_modules`, dFBA sources, `main
 sudo apt update
 sudo apt install build-essential pkg-config coinor-libclp-dev libsbml5-dev libxml2-dev libbz2-dev zlib1g-dev liblapack-dev libblas-dev
 bash protocols/build_ubuntu.sh
-./project config/PhysiCell_settings.xml
+./legacy_project config/PhysiCell_settings.xml
 ```
 
 For a short numerical check after building, run `python3 protocols/smoke_lobule.py`. It uses a temporary output directory and checks optimal solver status, glucose/O2 uptake and memory logging without overwriting the normal simulation output.

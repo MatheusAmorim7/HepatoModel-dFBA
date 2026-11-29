@@ -15,7 +15,7 @@ root.find('save/folder').text=str(out)
 settings=out/'settings.xml'
 tree.write(settings,encoding='utf-8',xml_declaration=True)
 with (out/'console.log').open('w') as log:
-    subprocess.run([str(ROOT/'project'),str(settings)],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
+    subprocess.run([str(ROOT/'legacy_project'),str(settings)],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
                    check=True,timeout=300)
 with (out/'fba_summary.csv').open() as f:
     rows=list(csv.DictReader(f))
