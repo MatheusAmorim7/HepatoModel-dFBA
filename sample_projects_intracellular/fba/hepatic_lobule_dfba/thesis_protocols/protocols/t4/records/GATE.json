@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "tumour-t4-host-vs-density-factorial-2026-12-11",
+  "artifact": {
+    "path": "runs/orchestrator/tumour_t4_scope_2026_12_11/protocol.json",
+    "sha256": "ac19c860959c2f86e6bd665caca1a030147f5af7fcfef91f38c0170c058098c1"
+  },
+  "outputs": [
+    "tumour_t4_runs",
+    "tumour_t4_review"
+  ]
+}

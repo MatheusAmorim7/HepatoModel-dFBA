@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "zonation-per-enzyme-calibrated-rerun-2026-12-14",
+  "artifact": {
+    "path": "runs/orchestrator/zonation_hc_scope_2026_12_14/protocol.json",
+    "sha256": "55e3c5e1822fbbf52263c9e77cfb1f65a212a996150f92d842001ba6a83d1d68"
+  },
+  "outputs": [
+    "zonation_hc_runs",
+    "zonation_hc_review"
+  ]
+}

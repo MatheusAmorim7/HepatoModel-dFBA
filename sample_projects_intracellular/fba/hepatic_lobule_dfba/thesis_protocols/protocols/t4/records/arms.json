@@ -1,0 +1,82 @@
+{
+ "fel_pnh2_r075": {
+  "rotulo": "felig_N788",
+  "origem": "lobule_tumor_t3_2026_12_11/fel_pnh_r075",
+  "tipo": "tumor_network",
+  "vascular": "perf_so_tumor",
+  "foco": "r075",
+  "voxels_foco": 41,
+  "celulas_por_voxel": 2,
+  "hosts_excluidos": 67,
+  "hosts": 2933,
+  "voxels_ocupados": 1843,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ],
+  "origem_T2": "fel_avas_r075",
+  "tipo_T3": "pnh"
+ },
+ "fel_pnh2_r150": {
+  "rotulo": "felig_N788",
+  "origem": "lobule_tumor_t3_2026_12_11/fel_pnh_r150",
+  "tipo": "tumor_network",
+  "vascular": "perf_so_tumor",
+  "foco": "r150",
+  "voxels_foco": 178,
+  "celulas_por_voxel": 2,
+  "hosts_excluidos": 286,
+  "hosts": 2714,
+  "voxels_ocupados": 1706,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ],
+  "origem_T2": "fel_avas_r150",
+  "tipo_T3": "pnh"
+ },
+ "fel_perf4_r075": {
+  "rotulo": "felig_N788",
+  "origem": "lobule_tumor_network_2026_12_10/fel_perf_r075",
+  "tipo": "tumor_network",
+  "vascular": "perf",
+  "foco": "r075",
+  "voxels_foco": 41,
+  "celulas_por_voxel": 4,
+  "hosts_excluidos": 0,
+  "hosts": 3000,
+  "voxels_ocupados": 1884,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ]
+ },
+ "fel_perf4_r150": {
+  "rotulo": "felig_N788",
+  "origem": "lobule_tumor_network_2026_12_10/fel_perf_r150",
+  "tipo": "tumor_network",
+  "vascular": "perf",
+  "foco": "r150",
+  "voxels_foco": 178,
+  "celulas_por_voxel": 4,
+  "hosts_excluidos": 0,
+  "hosts": 3000,
+  "voxels_ocupados": 1884,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ]
+ }
+}

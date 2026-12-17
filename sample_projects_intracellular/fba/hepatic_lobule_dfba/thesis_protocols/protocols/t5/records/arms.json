@@ -1,0 +1,42 @@
+{
+ "kin_perf2_r150": {
+  "origem": "lobule_tumor_network_2026_12_10/fel_perf_r150",
+  "rotulo": "felig_N788",
+  "hosts": 3000,
+  "exportadores": 788,
+  "E": 0.2241,
+  "P": 0.82629,
+  "celulas_por_voxel": 2,
+  "hepatocitos_no_foco": true
+ },
+ "kin_perf4_r150": {
+  "origem": "lobule_tumor_t4_2026_12_11/fel_perf4_r150",
+  "rotulo": "felig_N788",
+  "hosts": 3000,
+  "exportadores": 788,
+  "E": 0.2241,
+  "P": 0.82629,
+  "celulas_por_voxel": 4,
+  "hepatocitos_no_foco": true
+ },
+ "kin_pnh2_r150": {
+  "origem": "lobule_tumor_t4_2026_12_11/fel_pnh2_r150",
+  "rotulo": "felig_N788",
+  "hosts": 2714,
+  "exportadores": 502,
+  "E": 0.2241,
+  "P": 0.82629,
+  "celulas_por_voxel": 2,
+  "hepatocitos_no_foco": false
+ },
+ "kin_pnh4_r150": {
+  "origem": "lobule_tumor_t3_2026_12_11/fel_pnh_r150",
+  "rotulo": "felig_N788",
+  "hosts": 2714,
+  "exportadores": 502,
+  "E": 0.2241,
+  "P": 0.82629,
+  "celulas_por_voxel": 4,
+  "hepatocitos_no_foco": false
+ }
+}

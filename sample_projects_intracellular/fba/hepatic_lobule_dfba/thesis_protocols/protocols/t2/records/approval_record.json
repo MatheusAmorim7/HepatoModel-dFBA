@@ -1,0 +1,16 @@
+{
+  "id": "tumour-network-mcf7-lobule-v2-2026-12-11",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Same researcher authorisation as v1 (the fix is a pre-declared engineering correction of the failed parity gate, no scientific change). Researcher 2026-12-10: 'Aceito suas recomendacoes para seguir' (lactate fixed + L1, focus size axis, serine via network); 'A ok, pode ser a 1, como recomenda' (avascular focus starts tumour-only, hosts of those voxels not created); 'Glicose plasmatica ~5 mM (Recomendado)'.",
+  "outputs": [
+    "tumour_network_engine",
+    "tumour_network_runs",
+    "tumour_network_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/tumour_network_mcf7_v2_scope_2026_12_11/protocol.json",
+    "sha256": "5006f951b2b6cef2a1e34c1650f4061032014e49f38c4796ef62d3736f83de88"
+  }
+}

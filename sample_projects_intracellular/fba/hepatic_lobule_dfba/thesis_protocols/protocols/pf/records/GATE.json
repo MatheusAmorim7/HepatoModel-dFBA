@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "focus-position-axis-pf-2026-12-16",
+  "artifact": {
+    "path": "runs/orchestrator/focus_position_pf_scope_2026_12_16/protocol.json",
+    "sha256": "e9e13fe0ffa271594164eca36d30b105a2f29482fe1fd9763b3de86d9c0f4111"
+  },
+  "outputs": [
+    "focus_position_pf_runs",
+    "focus_position_pf_review"
+  ]
+}

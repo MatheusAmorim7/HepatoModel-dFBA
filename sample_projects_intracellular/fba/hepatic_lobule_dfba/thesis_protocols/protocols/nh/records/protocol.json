@@ -1,0 +1,67 @@
+{
+  "scope": "In the new folder notebooks/lobule_nitrogen_high_urea_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL/NU binary native_ts2, run six 400-step (8 min) arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed) to test whether the high urea values implied by urinary mass balance, the Vilstrup amino-nitrogen clearance and the urea tracer survive in the engine under shared finite stocks, which the static protocol NV preflight cannot see: imposed urea 0.45, 0.60, 0.80 and 1.00 flux units on all 3000 hosts, each with the MINIMUM nitrogen supply factor g = (0.141 + 2U)/0.4315 that delivers the vdPhi-level serine task of 0.141 on the 788-host induced ring, so that the axis under test is urea rather than the uptake slack that confounded the earlier rejected TS scenario H (g = 6.0, urea 1.10, s_max 0.589); plus two matched no-export references at the same (g, U) for urea 0.60 and 1.00, which protocol NU lacked and which made its prediction NU6 unevaluable; diagnose any rejection by ranking the failing voxel's available stock per field against the occupied-voxel median, as was done post hoc for scenario H; score registered predictions NH0-NH9 of PROTOCOL_NH.md including failures, and report any rejection as a result rather than repairing it. Out of scope: any stock, concentration or flux repair, ATP relaxation or host dropping to obtain viability; adopting any urea or nitrogen value as calibrated; deciding between tracer, arteriovenous and mass-balance urea; changing the engine, the metabolic network or any bound map; stagnant or reduced perfusion; contact or junctional delivery; zonated glutamine cycle; VO2 recalibration; tumour agent with own network; CXCL5-CXCR2 induction; hepatocyte serine uptake; project change; Git commit or push; formal stage promotion.",
+  "authorization": "Researcher: 'Ok, vamos ao proximo passo' (answer to: register and run the protocol that takes the engine to g~5 and urea 1.0, after NV showed the static LP allows it); earlier: 'essas perguntas nao consigo fazer os orientadores, entao temos que nos basear em dados publicos e artigos, o que nao for, podemos trabalhar com valor experimentais ou intervalos'",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_nitrogen_high_urea_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL/NU binary native_ts2, run six 400-step (8 min) arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed) to test whether the high urea values implied by urinary mass balance, the Vilstrup amino-nitrogen clearance and the urea tracer survive in the engine under shared finite stocks, which the static protocol NV preflight cannot see: imposed urea 0.45, 0.60, 0.80 and 1.00 flux units on all 3000 hosts, each with the MINIMUM nitrogen supply factor g = (0.141 + 2U)/0.4315 that delivers the vdPhi-level serine task of 0.141 on the 788-host induced ring, so that the axis under test is urea rather than the uptake slack that confounded the earlier rejected TS scenario H (g = 6.0, urea 1.10, s_max 0.589); plus two matched no-export references at the same (g, U) for urea 0.60 and 1.00, which protocol NU lacked and which made its prediction NU6 unevaluable; diagnose any rejection by ranking the failing voxel's available stock per field against the occupied-voxel median, as was done post hoc for scenario H; score registered predictions NH0-NH9 of PROTOCOL_NH.md including failures, and report any rejection as a result rather than repairing it. Out of scope: any stock, concentration or flux repair, ATP relaxation or host dropping to obtain viability; adopting any urea or nitrogen value as calibrated; deciding between tracer, arteriovenous and mass-balance urea; changing the engine, the metabolic network or any bound map; stagnant or reduced perfusion; contact or junctional delivery; zonated glutamine cycle; VO2 recalibration; tumour agent with own network; CXCL5-CXCR2 induction; hepatocyte serine uptake; project change; Git commit or push; formal stage promotion.",
+  "outputs": [
+    "high_urea_inputs",
+    "high_urea_runs",
+    "high_urea_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_nitrogen_window_2026_12_08/PREFLIGHT_NV.json",
+    "sha256": "5d11513b2bc8d9d9758eb71d8fa65a29c353477cce92cec8294b9dfc8c12e8da"
+  },
+  "protected": {
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/main.cpp": "40cfbc656f814f8c61804ac575e72e2389c8041f7cd9a2e113f11faa2d4fbe4f",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/host_atpm21.6.xml": "da8a345f3bc71c79cc8627fcbd7a34b6c67a0b036861ee823ab1b1c03c03eb79",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/cells.csv": "b39c0a7d562e5c42424a5aaafbf1231845e6750ff9718a173a239dfbb5e4168b",
+    "notebooks/lobule_tumor_serine_focus_2026_12_07/runs/T0_control/bounds.f64": "3367a2d5e0d2eb31c2baad1954121849545b094a4cd97261913911cb73e465be",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/SCORES_TS.json": "759664f258d8a7d9aad0658ea30de13e6edae273bb1ba2c330fdc3c5b9773c81",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/scenarios.py": "b30f8c80fcf7e845508152f6c4446f4d4057cf9f0164619e1b435c0254bfd07c",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/inputs/L_off/control.xml": "ee20eb7b49808a6704758672cf638511e7a2ecd05c8a1c4458245209afd99aa8",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/SCORES_NU.json": "7e1efa6be78a101ecad1c103aea249498cfbf7e1a5a13e15ac32c4ba8975a39c",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/RESULTADOS_PT.md": "0789bfed8347bba1bbbe3312a51b70a25c869463d36b0af7947376baca556856",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/scenarios5.py": "03c853b7824ae2035c8570d5132abef4e55fe63b6d28a28b10a28f82c1abad11",
+    "notebooks/lobule_local_induction_2026_12_08/SCORES_IL.json": "4fc952b7d0cfb330282bfd02efa20c214aaae42cbf7242331e5318d4cb2dc78b",
+    "notebooks/lobule_local_induction_2026_12_08/scenarios4.py": "27fd97f657a1a9fbe8899a9373fb72ecc39c94c4be5d7f4da61f965acebc8e97",
+    "notebooks/lobule_nitrogen_window_2026_12_08/PREFLIGHT_NV.json": "5d11513b2bc8d9d9758eb71d8fa65a29c353477cce92cec8294b9dfc8c12e8da",
+    "notebooks/lobule_nitrogen_window_2026_12_08/RESULTADOS_PT.md": "9ba2c42cb5c8d21d33ba398f5d94f8d43eb2871fb68d04dc34961eb79a58e32a",
+    "notebooks/lobule_nitrogen_evidence_2026_12_08/RASTREAMENTO_UREIA_N_PT.md": "ec49d51f81b8af8eb5aa6dff81d2fc0a557e2884fc0de6f5068435a8b0414f50",
+    "notebooks/literature_urea_nitrogen_2026_12_07/APORTE_N_HEPATICO_PT.md": "efd59951e8d5b2c24a6249d2215c3d0c4a9ba49d98b5e7a34ab2cb8099528501",
+    "notebooks/literature_urea_nitrogen_2026_12_07/LEVANTAMENTO_UREIA_PT.md": "9b399fe0c5552e601da046e3b514d92446f7e6a814fc5dfe67dc5e76a2ef8365"
+  },
+  "inputs": {
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/PROTOCOL_NH.md": "b6087ee14c7ebd35a45edbd6ff4d948edbaaed4aaf4ebf388737525729c51b0a",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/scenarios7.py": "25991cc3921d3b64fb89fb6f10050eb3e042261829447e3f95e8aa2969b19cba",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/make_inputs.py": "bc1762a212fbf35a486dc2c6b396096158629ba3f0d1cb354555df5443b117ae",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/main_ts2.cpp": "d0fa97b593185c2d92d771a1da2a2105f0d4fc67c13d303a97ca6e4416314cfe",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/arms.json": "8381d9927dfdf1fd1e1980fcdc4651ce38b8e1cc23c11b9040fae614d215005e",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U045_on/control.xml": "f3fe25c723bf3eee00572f727cff8c36e2cdce62f6e44a9149d1dbf4f642402c",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_off/control.xml": "4da325c00b11c5c7aa0fe2d3d0e606be720750e83d646db56637a56d87483f17",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_on/control.xml": "561250345f644e42b6e0d60c26b5fb56b8b65febfcafa37a4a191a912e56f13b",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U080_on/control.xml": "3620d9a8259bcda4937d843e43d464d53c23d40fc132001778151b5664af841d",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U100_off/control.xml": "28d2624742dfca47891261cb8bdbd4219c3de3cf9a71165f3374994e5dbb07fc",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U100_on/control.xml": "a422044507fd9dc8b56e862fe05c66cb177722917b4a74b792c0f5b9b9f6964e"
+  },
+  "criteria": "Predictions NH0-NH9 of PROTOCOL_NH.md scored including failures; per-field mass balance <= 1e-9 pmol in every accepted arm, no clipping/repair; any rejection reported with its rejection.json and field ranking; protected files unchanged by hash; no calibration or validation claim.",
+  "exclusions": [
+    "stock, concentration or flux repair",
+    "ATP relaxation",
+    "dropping hosts to obtain viability",
+    "adoption of any urea or nitrogen value as calibrated",
+    "choosing between tracer, arteriovenous and mass-balance urea",
+    "engine, network or bound-map change",
+    "stagnant or reduced perfusion",
+    "contact or junctional delivery",
+    "zonated glutamine cycle",
+    "VO2 recalibration",
+    "tumour agent with own network",
+    "CXCL5-CXCR2 induction",
+    "hepatocyte serine uptake",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

@@ -79,10 +79,60 @@ ALL_OBJECTS := $(PhysiCell_OBJECTS) $(PhysiCell_custom_module_OBJECTS) $(dFBA_OB
 # ---------------------------------------------------------------
 # Main build target
 # ---------------------------------------------------------------
-all: main.cpp $(ALL_OBJECTS)
-	$(LINK_COMMAND) -o $(PROGRAM_NAME) $(ALL_OBJECTS) main.cpp \
-	$(DFBA_LD) $(DFBA_RPATH) $(DFBA_LIBS) -fopenmp
+# ---------------------------------------------------------------
+# PhysiCell-style usage of the hepatic lobule dFBA model
+#   make list-projects
+#   make hepatic-lobule-sample     (loads the project into this directory, like the other *-sample rules of PhysiCell)
+#   make                           (compiles ./project from the model engine t3)
+#   ./project                      (runs the calibrated lobule; PhysiCell output is written to ./output, open it in PhysiCell Studio)
+#   make reset                     (unloads the project and restores config/PhysiCell_settings.xml)
+# The same ./project runs every thesis scenario: see sample_projects_intracellular/fba/hepatic_lobule_dfba/README.md
+# Without a loaded project, "make" only builds the shared PhysiCell/dFBA objects.
+# ---------------------------------------------------------------
+.DEFAULT_GOAL := all
+PY ?= python3
+HL_DIR := sample_projects_intracellular/fba/hepatic_lobule_dfba
+HL_ENGINE := $(HL_DIR)/thesis_protocols/engine/t3
+WRAP := -Wl,--wrap=_ZN6BioFVM11Basic_Agent29simulate_secretion_and_uptakeEPNS_16MicroenvironmentEd -Wl,--wrap=_ZN6BioFVM16Microenvironment24simulate_diffusion_decayEd -Wl,--wrap=_Z32custom_microenvironment_functiond
+
+list-projects:
+	@echo "Sample projects of this fork:"
+	@echo "  hepatic-lobule-sample   liver lobule with dFBA (engine t3): zonation, vascular transport, ATP calibration, tumour focus"
+
+hepatic-lobule-sample:
+	touch main.cpp && cp main.cpp main-backup.cpp
+	cp ./$(HL_ENGINE)/main_t3.cpp ./main.cpp
+	rm -rf ./src ./scripts && cp -r ./$(HL_DIR)/src ./src && cp -r ./$(HL_DIR)/scripts ./scripts
+	if [ -f ./config/PhysiCell_settings.xml ]; then cp ./config/PhysiCell_settings.xml ./config/PhysiCell_settings-backup.xml; fi
+	cp ./$(HL_DIR)/config/cells.csv ./$(HL_DIR)/config/rules0.csv ./$(HL_DIR)/config/host_f1_atpm5.xml ./$(HL_DIR)/config/host_atpm21.6.xml \
+	   ./$(HL_DIR)/config/postabsorptive_host_v1.xml ./$(HL_DIR)/config/scenario_reference_f1.csv ./$(HL_DIR)/config/control_base_phaseC.xml.gz ./config/
+	cp -r ./$(HL_DIR)/config/studio_template ./config/
+	$(PY) ./scripts/make_configs.py --default
+	@echo ""
+	@echo "Hepatic lobule project loaded. Now run:  make   and then   ./project"
+	@echo ""
+
+reset:
+	rm -f ./main.cpp
+	if [ -s ./main-backup.cpp ]; then mv ./main-backup.cpp ./main.cpp; else rm -f ./main-backup.cpp; fi
+	rm -rf ./src ./scripts ./config/studio_template
+	rm -f ./config/host_f1_atpm5.xml ./config/host_atpm21.6.xml ./config/postabsorptive_host_v1.xml ./config/scenario_reference_f1.csv ./config/control_base_phaseC.xml.gz
+	if [ -f ./config/PhysiCell_settings-backup.xml ]; then mv ./config/PhysiCell_settings-backup.xml ./config/PhysiCell_settings.xml; fi
+	@echo "Hepatic lobule project unloaded (make clean removes the build, make data-cleanup the output)."
+
+ifneq ($(wildcard main.cpp),)
+all: main.cpp BioFVM/BioFVM_microenvironment.h $(ALL_OBJECTS)
+	$(LINK_COMMAND) -I. -I./$(HL_ENGINE) -o $(PROGRAM_NAME) $(ALL_OBJECTS) main.cpp \
+	$(DFBA_LD) $(DFBA_RPATH) $(DFBA_LIBS) -fopenmp $(WRAP)
 	make name
+else
+all: BioFVM/BioFVM_microenvironment.h $(ALL_OBJECTS)
+	@echo ""
+	@echo "Shared PhysiCell/dFBA objects are up to date. No project is loaded."
+	@echo "Hepatic lobule model : make hepatic-lobule-sample && make && ./project"
+	@echo "Legacy model         : make -f legacy/Makefile"
+	@echo ""
+endif
 
 name:
 	@echo ""
@@ -92,7 +142,7 @@ name:
 # ---------------------------------------------------------------
 # dFBA addon sources
 # ---------------------------------------------------------------
-dfba_intracellular.o: $(DFBA_SRC)/dfba_intracellular.cpp $(DFBA_SRC)/dfba_lactate_rules.h
+dfba_intracellular.o: $(DFBA_SRC)/dfba_intracellular.cpp $(DFBA_SRC)/dfba_lactate_rules.h $(DFBA_SRC)/dfba_exchange_rates.h
 	$(COMPILE_COMMAND) -c $< -o $@
 
 dfba_Model.o: $(DFBA_SRC)/dfba_Model.cpp
@@ -203,7 +253,7 @@ PhysiCell_geometry.o: ./modules/PhysiCell_geometry.cpp
 # ---------------------------------------------------------------
 # Custom modules
 # ---------------------------------------------------------------
-custom.o: ./custom_modules/custom.cpp
+custom.o: ./custom_modules/custom.cpp ./custom_modules/custom.h
 	$(COMPILE_COMMAND) -c ./custom_modules/custom.cpp
 
 # ---------------------------------------------------------------

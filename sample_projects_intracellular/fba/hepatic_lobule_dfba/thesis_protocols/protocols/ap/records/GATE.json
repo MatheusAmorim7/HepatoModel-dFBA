@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "assumption-propagation-nitrogen-budget-2026-12-08",
+  "artifact": {
+    "path": "runs/orchestrator/assumption_propagation_nitrogen_scope_2026_12_08/protocol.json",
+    "sha256": "41c161666185144d2019ff42e19492d344b2702729f5e48300a5d7659a582fe0"
+  },
+  "outputs": [
+    "assumption_propagation_inputs",
+    "assumption_propagation_runs",
+    "assumption_propagation_review"
+  ]
+}

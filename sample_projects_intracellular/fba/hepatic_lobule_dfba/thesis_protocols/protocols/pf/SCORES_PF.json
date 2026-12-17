@@ -1,0 +1,122 @@
+{
+ "bracos": {
+  "pf_pp_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "serina_foco_uM": 11.909851125806844,
+   "serina_foco_min_uM": 11.095632871400289,
+   "O2_foco_media_uM": 70.11165536306139,
+   "O2_foco_min_uM": 68.08438069149568,
+   "voxels_foco": 40,
+   "ledger_max_pmol": 2.0106138975961585e-13,
+   "kinetic_ultimo": {
+    "step": 599.0,
+    "J_sum": 144.46918040693174,
+    "J_export_sum": 165.94321514204387,
+    "J_uptake_sum": -21.4740347351126
+   }
+  },
+  "pf_pc_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "serina_foco_uM": 15.228874205711953,
+   "serina_foco_min_uM": 14.242381580453577,
+   "O2_foco_media_uM": 65.20144197785103,
+   "O2_foco_min_uM": 64.05662666698787,
+   "voxels_foco": 40,
+   "ledger_max_pmol": 2.1188606424971118e-13,
+   "kinetic_ultimo": {
+    "step": 599.0,
+    "J_sum": 132.4164086069949,
+    "J_export_sum": 153.27976198096482,
+    "J_uptake_sum": -20.863353373970007
+   }
+  }
+ },
+ "PF-0": {
+  "sha_pf": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "sha_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "sha_t5": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "passa": true
+ },
+ "PF-1": {
+  "detalhe": {
+   "pf_pp_r075": 600,
+   "pf_pc_r075": 600
+  },
+  "passa": true
+ },
+ "PF-2": {
+  "rel": {
+   "pf_pp_r075": 1.3455903058456897e-13,
+   "pf_pc_r075": 7.793765632868599e-14
+  },
+  "previsto": {
+   "pf_pp_r075": 11.909851125805242,
+   "pf_pc_r075": 15.228874205710765
+  },
+  "obtido": {
+   "pf_pp_r075": 11.909851125806844,
+   "pf_pc_r075": 15.228874205711953
+  },
+  "passa": true
+ },
+ "PF-3": {
+  "periportal_uM": 11.909851125806844,
+  "pericentral_uM": 15.228874205711953,
+  "razao_pc_pp": 1.278678805036722,
+  "previsto": 1.2787,
+  "intervalo": [
+   1.2,
+   1.35
+  ],
+  "denominador": "media nos 40 voxels do proprio foco de cada braco, ultimo passo, duas corridas independentes",
+  "exportadores_nao_criados": {
+   "pf_pp_r075": 0,
+   "pf_pc_r075": 63
+  },
+  "passa": true
+ },
+ "PF-4": {
+  "K_uM": 12.8,
+  "periportal_abaixo": true,
+  "pericentral_acima": true,
+  "passa": true
+ },
+ "PF-5": {
+  "ledger": {
+   "pf_pp_r075": 2.0106138975961585e-13,
+   "pf_pc_r075": 2.1188606424971118e-13
+  },
+  "sealed_alterados": [],
+  "n_sealed": 1046,
+  "hosts_excluidos": {
+   "pf_pp_r075": 68,
+   "pf_pc_r075": 63
+  },
+  "exportadores_excluidos": {
+   "pf_pp_r075": 0,
+   "pf_pc_r075": 63
+  },
+  "setores": {
+   "pf_pp_r075": [
+    0,
+    0,
+    0,
+    40,
+    0,
+    0
+   ],
+   "pf_pc_r075": [
+    0,
+    0,
+    8,
+    24,
+    8,
+    0
+   ]
+  },
+  "passa": true
+ },
+ "placar": "6/6"
+}
