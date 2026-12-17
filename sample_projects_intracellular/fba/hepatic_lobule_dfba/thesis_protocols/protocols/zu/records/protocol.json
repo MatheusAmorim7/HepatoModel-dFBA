@@ -1,0 +1,69 @@
+{
+  "scope": "In the new folder notebooks/lobule_urea_zonation_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL/NU/NH binary native_ts2, run seven 400-step (8 min) arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed) to test whether the ZONAL PROFILE of the per-cell urea task, rather than its lobule total, governs the serine the lobule can supply to the pericentral focus: profiles taken from the digitized human mRNA zonation curves of Yakubovsky et al. Nature 653:1149 (2026) Fig. 3b (8 equal-percentile zones, mapped one-to-one onto the model's 8 segments) for the pericentral CPS1 and NAGS and the periportal ASS1, each normalized so the lobule-total urea is identical to the uniform control, at lobule-mean urea 0.45 with the 788-host induced ring exporting 0.141, plus a g-matched uniform control at the NAGS g to separate the profile from the lobule-wide nitrogen factor that capacity_maps cannot zonate, a matched no-export uniform reference that protocols NU and NH both lacked, a NAGS no-export reference, and one boundary arm at lobule-mean urea 0.60 with the ASS1 profile where the uniform 0.60 arm was rejected in protocol NH; diagnose any rejection by the leave-one-out stock method of protocol VO; score registered predictions ZU0-ZU9 of PROTOCOL_ZU.md including failures, and report any rejection as a result rather than repairing it. Out of scope: any stock, concentration or flux repair, ATP relaxation or host dropping to obtain viability; changing the engine, the metabolic network or any bound map; per-zone nitrogen factor (would need engine work); adopting any profile or urea value as calibrated or as a flux claim rather than mRNA; deciding the tracer-versus-arteriovenous urea question; ATPM or VO2 recalibration; stagnant or reduced perfusion; contact or junctional delivery; zonated glutamine cycle; tumour agent with own network; CXCL5-CXCR2 induction; hepatocyte serine uptake; project change; Git commit or push; formal stage promotion.",
+  "authorization": "Researcher: 'Vamos zonar a tarefa de Ureia entao' and 'Pode fazer o que achar melhor, no contexto da tese e pro caso do mestrado cientifico' (choice of design left to me); earlier: base on public data and articles, otherwise work with experimental values or intervals; researcher supplied the Nature paper PDF for option A",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_urea_zonation_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL/NU/NH binary native_ts2, run seven 400-step (8 min) arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed) to test whether the ZONAL PROFILE of the per-cell urea task, rather than its lobule total, governs the serine the lobule can supply to the pericentral focus: profiles taken from the digitized human mRNA zonation curves of Yakubovsky et al. Nature 653:1149 (2026) Fig. 3b (8 equal-percentile zones, mapped one-to-one onto the model's 8 segments) for the pericentral CPS1 and NAGS and the periportal ASS1, each normalized so the lobule-total urea is identical to the uniform control, at lobule-mean urea 0.45 with the 788-host induced ring exporting 0.141, plus a g-matched uniform control at the NAGS g to separate the profile from the lobule-wide nitrogen factor that capacity_maps cannot zonate, a matched no-export uniform reference that protocols NU and NH both lacked, a NAGS no-export reference, and one boundary arm at lobule-mean urea 0.60 with the ASS1 profile where the uniform 0.60 arm was rejected in protocol NH; diagnose any rejection by the leave-one-out stock method of protocol VO; score registered predictions ZU0-ZU9 of PROTOCOL_ZU.md including failures, and report any rejection as a result rather than repairing it. Out of scope: any stock, concentration or flux repair, ATP relaxation or host dropping to obtain viability; changing the engine, the metabolic network or any bound map; per-zone nitrogen factor (would need engine work); adopting any profile or urea value as calibrated or as a flux claim rather than mRNA; deciding the tracer-versus-arteriovenous urea question; ATPM or VO2 recalibration; stagnant or reduced perfusion; contact or junctional delivery; zonated glutamine cycle; tumour agent with own network; CXCL5-CXCR2 induction; hepatocyte serine uptake; project change; Git commit or push; formal stage promotion.",
+  "outputs": [
+    "urea_zonation_inputs",
+    "urea_zonation_runs",
+    "urea_zonation_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_nitrogen_high_urea_2026_12_08/SCORES_NH.json",
+    "sha256": "8bb40aa6a202e3a76a437ed6ae28ab14d58fc6f7adc2fea75f8c8ec12ecb9564"
+  },
+  "protected": {
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/main.cpp": "40cfbc656f814f8c61804ac575e72e2389c8041f7cd9a2e113f11faa2d4fbe4f",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/host_atpm21.6.xml": "da8a345f3bc71c79cc8627fcbd7a34b6c67a0b036861ee823ab1b1c03c03eb79",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/cells.csv": "b39c0a7d562e5c42424a5aaafbf1231845e6750ff9718a173a239dfbb5e4168b",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/src/lobule_cell_capacity/joint.h": "fe10840e2701cb8e75a2540a5eda5a0b1e61f27816739cd78ce5d450d86307a3",
+    "notebooks/lobule_tumor_serine_focus_2026_12_07/runs/T0_control/bounds.f64": "3367a2d5e0d2eb31c2baad1954121849545b094a4cd97261913911cb73e465be",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/scenarios.py": "b30f8c80fcf7e845508152f6c4446f4d4057cf9f0164619e1b435c0254bfd07c",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/inputs/L_off/control.xml": "ee20eb7b49808a6704758672cf638511e7a2ecd05c8a1c4458245209afd99aa8",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/SCORES_TS.json": "759664f258d8a7d9aad0658ea30de13e6edae273bb1ba2c330fdc3c5b9773c81",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/SCORES_NH.json": "8bb40aa6a202e3a76a437ed6ae28ab14d58fc6f7adc2fea75f8c8ec12ecb9564",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/RESULTADOS_PT.md": "bb06a2b5079e7120244932ebacc6bc70d1cde914c6e5def78989dc87779246a1",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U045_on/control.xml": "f3fe25c723bf3eee00572f727cff8c36e2cdce62f6e44a9149d1dbf4f642402c",
+    "notebooks/lobule_nitrogen_high_urea_2026_12_08/runs/U045_on/fluxes.f64.gz": "ea7524bc9e413a872c7436a0736428dfd9d0a77b5c6f74a44f7a90eb84fa8856",
+    "notebooks/lobule_oxygen_vo2_2026_12_08/RESULTADOS_PT.md": "e681e8c7442d0fd506cbaae0173979d2609909c113c470b679389eecefe2d923",
+    "notebooks/lobule_oxygen_vo2_2026_12_08/DIAG_VO_LOO.json": "686630f84f49ffede37dbe2a34b1c21df1c5e197f125b702ddb7d676b44ed34a",
+    "notebooks/literature_human_zonation_2026_12_08/PERFIS_FIG3B.json": "c543a603a05578a2df8579eec9134965b38acf2710812a1df1d3c90904d3023e",
+    "notebooks/literature_human_zonation_2026_12_08/digitalizar_fig3b.py": "319e6dec57f18b01c4551138fae46fbb15314a37cbe2b1492fe78d825725ac11",
+    "notebooks/lobule_local_induction_2026_12_08/scenarios4.py": "27fd97f657a1a9fbe8899a9373fb72ecc39c94c4be5d7f4da61f965acebc8e97"
+  },
+  "inputs": {
+    "notebooks/lobule_urea_zonation_2026_12_08/PROTOCOL_ZU.md": "d0e51ad11d721928b86a104e3cda914ccbbf5bdae4b6eeaaed1c519a6ee11b35",
+    "notebooks/lobule_urea_zonation_2026_12_08/scenarios8.py": "3d57059f83cb029bb3dbcff4fbc7190282d4961fbae3e72d0616de178eb347c8",
+    "notebooks/lobule_urea_zonation_2026_12_08/make_inputs.py": "d713efa080d7e1a7c1e28e04649b240fb79d232d65042e449cefccc561ea13a5",
+    "notebooks/lobule_urea_zonation_2026_12_08/main_ts2.cpp": "d0fa97b593185c2d92d771a1da2a2105f0d4fc67c13d303a97ca6e4416314cfe",
+    "notebooks/lobule_urea_zonation_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/arms.json": "267affb6001df281495b799753d91000f7b8fe81d7254a90df65f8fba5d6b35b",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/ASS1_060/control.xml": "b008e098b5f10134254cd0e351e55a4e378d10a872644df7128fde60fcf83d17",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/ASS1_on/control.xml": "9e18388944d873a9a8f384361e199b17bdb911d8e66392b2291f740fa986f199",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/CPS1_on/control.xml": "4b723fbdc61f5730f9c4b801e3b074a2850dcbcb9d5d8f7cc970981d626a4120",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/NAGS_off/control.xml": "fc186cc8c7d2e33af80384c1aad7d124fdf72924268fdc9bf0e6cc1692aa456a",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/NAGS_on/control.xml": "f5867ae9ff595c064d3b169251259e1838b47b0f8772f840f91f400c80b14a22",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/UNI_off/control.xml": "8a2b213734be4819e4516256c7c53d34fe0f699d28372124e378f71c052cef7b",
+    "notebooks/lobule_urea_zonation_2026_12_08/inputs/UNIg_on/control.xml": "ea69f75da01e9497e91a185656f12feb75dc196b679d6c352e9517716150cb92"
+  },
+  "criteria": "Predictions ZU0-ZU9 of PROTOCOL_ZU.md scored including failures; lobule-total urea identical across the 0.45-mean arms by assertion; per-field mass balance <= 1e-9 pmol in every accepted arm, no clipping/repair; any rejection reported with rejection.json and leave-one-out field diagnosis; protected files unchanged by hash; no calibration or validation claim; mRNA-versus-flux limitation stated.",
+  "exclusions": [
+    "stock, concentration or flux repair",
+    "ATP relaxation",
+    "dropping hosts to obtain viability",
+    "engine, network or bound-map change",
+    "per-zone nitrogen factor",
+    "adopting a profile as calibrated or as a flux claim",
+    "deciding tracer vs arteriovenous urea",
+    "ATPM or VO2 recalibration",
+    "stagnant or reduced perfusion",
+    "contact or junctional delivery",
+    "zonated glutamine cycle",
+    "tumour agent with own network",
+    "CXCL5-CXCR2 induction",
+    "hepatocyte serine uptake",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "tumour-network-mcf7-lobule-v2-2026-12-11",
+  "artifact": {
+    "path": "runs/orchestrator/tumour_network_mcf7_v2_scope_2026_12_11/protocol.json",
+    "sha256": "5006f951b2b6cef2a1e34c1650f4061032014e49f38c4796ef62d3736f83de88"
+  },
+  "outputs": [
+    "tumour_network_engine",
+    "tumour_network_runs",
+    "tumour_network_review"
+  ]
+}

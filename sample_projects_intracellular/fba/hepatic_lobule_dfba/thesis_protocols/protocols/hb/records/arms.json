@@ -1,0 +1,83 @@
+{
+ "D98_E0_hb": {
+  "origem": "notebooks/lobule_diet_serine_regime_2026_12_07/inputs/D98_E0/control.xml",
+  "protocolo": "lobule_diet_serine_regime_2026_12_07",
+  "rotulo": "D98_E0",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "D98_Ec_hb": {
+  "origem": "notebooks/lobule_diet_serine_regime_2026_12_07/inputs/D98_Ec/control.xml",
+  "protocolo": "lobule_diet_serine_regime_2026_12_07",
+  "rotulo": "D98_Ec",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "D15_E0_hb": {
+  "origem": "notebooks/lobule_diet_serine_regime_2026_12_07/inputs/D15_E0/control.xml",
+  "protocolo": "lobule_diet_serine_regime_2026_12_07",
+  "rotulo": "D15_E0",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "D15_Ec_hb": {
+  "origem": "notebooks/lobule_diet_serine_regime_2026_12_07/inputs/D15_Ec/control.xml",
+  "protocolo": "lobule_diet_serine_regime_2026_12_07",
+  "rotulo": "D15_Ec",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "N788_q05_hb": {
+  "origem": "notebooks/lobule_local_induction_2026_12_08/inputs/N788_q05/control.xml",
+  "protocolo": "lobule_local_induction_2026_12_08",
+  "rotulo": "N788_q05",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "felig_N788_hb": {
+  "origem": "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/felig_N788/control.xml",
+  "protocolo": "lobule_nitrogen_urea_pair_2026_12_08",
+  "rotulo": "felig_N788",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "vdPhi_N788_hb": {
+  "origem": "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/vdPhi_N788/control.xml",
+  "protocolo": "lobule_nitrogen_urea_pair_2026_12_08",
+  "rotulo": "vdPhi_N788",
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "PAR20DS_default": {
+  "origem": "notebooks/lobule_diet_serine_regime_2026_12_07/inputs/D15_Ec/control.xml",
+  "protocolo": "lobule_diet_serine_regime_2026_12_07",
+  "rotulo": "D15_Ec",
+  "o2_buffer_flow": null,
+  "steps": 20,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": null
+ },
+ "PAR20NU_default": {
+  "origem": "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/felig_N788/control.xml",
+  "protocolo": "lobule_nitrogen_urea_pair_2026_12_08",
+  "rotulo": "felig_N788",
+  "o2_buffer_flow": null,
+  "steps": 20,
+  "linhas_alteradas": 2,
+  "fator_entrega_Hb": null
+ }
+}

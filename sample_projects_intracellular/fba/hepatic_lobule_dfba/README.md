@@ -1,100 +1,103 @@
-# Hepatic lobule dFBA — zonation, vascular transport and ATP calibration (PhysiCell sample project)
+# Hepatic lobule dFBA — a PhysiCell sample project
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MatheusAmorim7/HepatoModel-dFBA/blob/lobule-dfba-reproducible/sample_projects_intracellular/fba/hepatic_lobule_dfba/notebooks/run_lobule_dfba.ipynb)
+A PhysiCell + dFBA model of a post-absorptive human liver lobule. It has 3,000 hepatocyte agents on a 50 × 50 voxel domain. Each agent has a 225-reaction
+metabolic network derived from **HepatoNet1**. Blood moves serially from the portal to the central vein through finite stocks, with enzyme zonation and an
+ATP-maintenance level calibrated to hepatic O₂ consumption. A tumour focus can be placed in the lobule. The thesis question is *whether the liver
+supplies serine to liver metastases of pancreatic cancer*.
 
-**Fastest way to run it:** click the badge → in Colab choose *Runtime → Run all* (about 15 min for build + quick test, nothing to install). Other ways (Docker, no-git bundle, Ubuntu) are in *Easiest ways to run* below.
+> **Status: exploratory.** Nothing here is a validated or calibrated result. Parameters such as the transport conductances are inherited, not measured.
+> Every scenario was run with predictions registered **before** the run, and the failed predictions are reported (`thesis_protocols/`, `docs/`).
 
+This tutorial follows the usual PhysiCell workflow (*load a sample project → `make` → `./project`*), adapted to this model.
 
-A PhysiCell + dFBA model of a liver lobule: 3000 hepatocyte agents on a 50×50 voxel domain, each with a 225-reaction metabolic network derived from **HepatoNet1** (post-absorptive reference scenario), serial portal→central blood transport with finite stocks, enzyme zonation, and an ATP-maintenance calibration against hepatic O₂ consumption. It is the platform for the thesis question *how much serine can the liver supply to liver metastases of pancreatic cancer* (the tumour is **not** in this project yet).
+## 1. Requirements
+Ubuntu 22.04/24.04, or Windows with **WSL2 + Ubuntu**. We tested on Ubuntu 24.04 (WSL2) with g++ 13. macOS and native Windows are not tested.
+```bash
+sudo apt install g++ make coinor-libclp-dev coinor-libcoinutils-dev libsbml5-dev liblapack-dev libxml2-dev libbz2-dev zlib1g-dev python3-pip
+pip install numpy scipy pandas cobra matplotlib       # config generation and the export to PhysiCell Studio format
+```
+`make -C sample_projects_intracellular/fba/hepatic_lobule_dfba deps` does both, and installs only what is missing.
+If your Python modules live in a virtualenv, add `PY=/path/to/python` to the `make hepatic-lobule-sample` and `./project` commands below.
+You need about 1.2 GB of RAM per run.
 
-> **Status: exploratory.** Nothing here is a validated model. Zonation profiles, ATP maintenance and several parameters are declared hypotheses; independent review is pending. Read `docs/` before citing any number.
+## 2. Get the code
+```bash
+git clone --depth 1 --branch lobule-dfba-reproducible https://github.com/MatheusAmorim7/HepatoModel-dFBA.git
+cd HepatoModel-dFBA
+```
+Always use `--depth 1`: the full history of the PhysiCell fork is about 1 GB.
 
-## What is in the box
+## 3. Build and run (the PhysiCell way)
+From the repository root:
+```bash
+make list-projects            # the sample project of this fork
+make hepatic-lobule-sample    # loads the model into the root folder (main.cpp, src/, scripts/, config/PhysiCell_settings.xml)
+make                          # compiles ./project (the first time also compiles PhysiCell and the dFBA addon: about 2 min with make -j4)
+./project                     # runs the default scenario: the calibrated lobule, 3,000 hepatocytes (300 steps, about 11-13 min on one core, about 1 GB of RAM)
+```
+`./project` reads `config/PhysiCell_settings.xml`. It writes the raw results to `output/raw/`:
+- `ledger.csv`: a mass balance per step and field;
+- `states.f64.gz`, `fluxes.f64.gz`, `vessel.f64.gz`: the raw state, flux and vessel series;
+- `summary.json`.
+
+It then converts them to standard PhysiCell output in `output/` (`output0000000N.xml` + `.mat`). `./project other_config.xml` runs another configuration.
+
+**How a step works.** Time advances in steps of `dt` minutes. In each occupied voxel, one joint linear program (L1 objective) shares the voxel's finite
+stock among its hepatocytes. A step is accepted only if every LP is feasible: it is an atomic transaction, and nothing is repaired or clipped.
+If a step is rejected, the program exits with code 42 and writes `rejection.json`. A rejection is a result, not a crash. Blood transport is serial and
+implicit, with a mass-balance certificate per field. One model flux unit = 0.12 pmol/h per hepatocyte.
+
+## 4. Look at the results in PhysiCell Studio
+Open PhysiCell Studio, go to the **Plot** tab and choose the `output/` folder.
+- **Substrates:** the 25 fields, in mM (e.g. oxygen, lactate, glycerol, ammonia, serine).
+- **Cells:** colour by `segment_PP0_to_PC7` (0 = periportal … 7 = central) or by the flux variables (e.g. `PEPCK_r0123`, `glucose_export`, `O2_flux`, `urea_export`).
+
+Keep in mind:
+- Studio only **displays** what `./project` computed.
+- Cells do not move, divide or die. Transport is the serial blood flow, not PhysiCell diffusion.
+- Inside one voxel, the split of a flux among its hepatocytes is a degenerate LP choice (the voxel total is determined). Read per-voxel or per-segment aggregates.
+- The export format was checked with Studio's own reader (`pyMCDS`) when the export script was written. We did not test the graphical interface.
+
+## 5. Run the thesis scenarios with the same `./project`
+The thesis results come from 14 protocols (93 scenario "arms"): enzyme zonation, the urea and nitrogen budget, the oxygen and haematocrit correction,
+the tumour focus (avascular, vessel versus hosts, focus size, export capacity, position). Every arm ships with its input and our reference output in
+[`thesis_protocols/`](thesis_protocols/). The `./project` you just built is the engine (`t3`) that runs all of them:
+```bash
+T=sample_projects_intracellular/fba/hepatic_lobule_dfba/thesis_protocols
+python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project --steps 5     # quick check: first 5 steps (about 1 min; the tumour enters at step 200)
+python3 $T/tools/verify_arm.py sx sx_r075_E100                               # must end with REPRODUCED
+python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project               # the whole arm (600 steps, 30-80 min, about 1.2 GB)
+python3 $T/tools/focus_serine.py sx sx_r075_E100                             # headline number: serine in the tumour focus, next to ours
+```
+The protocols and arms are listed in `thesis_protocols/protocols.json`. Each protocol folder has the predictions registered before the run
+(`PROTOCOL_*.md`), the report (`RESULTADOS_PT.md`, in Portuguese) and the scores. See [`thesis_protocols/README.md`](thesis_protocols/README.md)
+for what was verified and how the comparison works.
+
+## 6. Makefile rules (repository root)
+| Rule | What it does |
+|---|---|
+| `make list-projects` | lists the sample projects of this fork |
+| `make hepatic-lobule-sample` | loads this model into the root folder. It backs up `config/PhysiCell_settings.xml`, like the PhysiCell `*-sample` rules |
+| `make` | compiles `./project` (without a loaded project, only the shared PhysiCell/dFBA objects) |
+| `./project [config.xml]` | runs the model; the default is `config/PhysiCell_settings.xml` |
+| `make clean` | removes the object files and `./project` |
+| `make data-cleanup` | empties `output/` |
+| `make reset` | unloads the model and restores `config/PhysiCell_settings.xml` |
+
+## 7. What is where
 | Path | Content |
 |---|---|
-| `main.cpp`, `src/` | The simulation program (native PhysiCell driver with an atomic per-voxel joint LP selector, serial vascular transport, finite stocks, LP cache). |
-| `config/` | Host networks (`host_f1_atpm5.xml`, `host_atpm21.6.xml`, package v1 = 225 reactions + scenario), cell positions (`cells.csv`), base configuration (`control_base_phaseC.xml.gz`). |
-| `scripts/` | `make_configs.py` (generates all arms), `run_arm.sh`, `analyze.py`, `score.py`, `make_figures.py`, `export_physicell.py` (PhysiCell-standard output for PhysiCell Studio), `scan_atpm.py`, `verify_quick.py`. |
-| `results/reference/` | Figures, scores and the ATPM scan **from the original runs** (what we report). Your runs write to `results/` (git-ignored). |
-| `docs/` | Protocols with the predictions registered *before* each run, and result reports (Portuguese). |
+| `thesis_protocols/engine/t3/main_t3.cpp` + `src/` | the model program (what `make hepatic-lobule-sample` loads as `main.cpp`) |
+| `config/` | host networks (`host_atpm21.6.xml`: 225 reactions, ATPM 21.6), hepatocyte positions (`cells.csv`), base configuration |
+| `scripts/` | `make_configs.py` (writes the configurations), `export_physicell.py` (Studio format), analysis helpers |
+| `thesis_protocols/` | the 14 thesis protocols: inputs, reference outputs, predictions, reports, `run_arm.py` / `verify_arm.py` |
+| `docs/`, `results/reference/` | the earlier zonation, vascular and ATP-calibration protocols (November 2026) and their reference figures |
 
-## Run it the PhysiCell way
-Same workflow as the other PhysiCell samples, from the repository root (Ubuntu/WSL2/Docker; run `make -C sample_projects_intracellular/fba/hepatic_lobule_dfba deps` once if libSBML/Clp are missing):
-```bash
-make list-projects            # lists the samples of this fork
-make hepatic-lobule-sample    # loads the project here (backs up main.cpp and config/PhysiCell_settings.xml)
-make                          # compiles ./project  (about 1-4 min)
-./project                     # runs the calibrated lobule (about 7-10 min); PhysiCell output goes to ./output
-```
-Then open `output/` in **PhysiCell Studio** (Plot tab, e.g. `output00000005.xml`). `./project my_config.xml` runs another config; raw binaries are in `output/raw`. Tested from a fresh clone: the raw results are byte-identical to ours.
+The project folder also has its own `Makefile` (`make quick`, `make reproduce-zonation|emergent|atp`). It rebuilds those November arms with the
+project's `main.cpp`, an earlier version of the same program. It is kept unchanged for provenance and is not needed for this tutorial.
+`legacy/` (repository root) holds an older model and is not used here.
 
-## Easiest ways to run (pick one)
-| You have | Do this | Status |
-|---|---|---|
-| **A browser** (no install) | Open the notebook in **Google Colab**: [`notebooks/run_lobule_dfba.ipynb`](https://colab.research.google.com/github/MatheusAmorim7/HepatoModel-dFBA/blob/lobule-dfba-reproducible/sample_projects_intracellular/fba/hepatic_lobule_dfba/notebooks/run_lobule_dfba.ipynb) and run all cells. It clones, installs, builds, runs the quick test and shows the figures. | notebook tested headless on Ubuntu; **not yet tested on Colab itself** |
-| **Jupyter on Ubuntu / WSL2** | Same notebook (`jupyter lab`, open `notebooks/run_lobule_dfba.ipynb`). | tested headless on Ubuntu |
-| **Windows or macOS** | **Docker** (see below). Native Windows is not supported; on Windows you can also install WSL2 + Ubuntu and follow the Ubuntu route. | Dockerfile **not tested** (no Docker where it was written) |
-| **No git** | Download `lobule-dfba-standalone.tar.gz` (2 MB; `make bundle` creates it), `tar xzf`, `cd hepatomodel-dfba/sample_projects_intracellular/fba/hepatic_lobule_dfba`, `make deps && make quick`. | tested (build + quick) |
-| **Ubuntu + git** | `git clone --depth 1 --branch lobule-dfba-reproducible https://github.com/MatheusAmorim7/HepatoModel-dFBA.git` (**always use `--depth 1`**: the full history is ~1 GB), then `cd` into the project and `make deps && make quick`. | tested |
-
-**Docker:** `docker build -t lobule-dfba .` (from the repository root), then `docker run --rm -it -p 8888:8888 lobule-dfba` and open the link it prints; the notebook is in the file list. Headless: `docker run --rm -it lobule-dfba make quick`.
-
-> If something fails, `make quick` is the first thing to run: it must print `OK` three times. Please report the **last 30 lines of its output** and your OS/Python versions.
-
-## Requirements
-Ubuntu/WSL (tested with g++ 13), Python ≥ 3.10.
-```bash
-sudo apt install g++ make coinor-libclp-dev coinor-libcoinutils-dev libsbml5-dev \
-                 liblapack-dev libxml2-dev libbz2-dev zlib1g-dev
-pip install numpy scipy pandas cobra matplotlib        # use a virtualenv; pass PY=... to make if needed
-```
-About 4 GB RAM (each run ≈1.2 GB; three can run in parallel), ~1.5 GB disk per arm of raw output.
-
-## Quick start (PhysiCell style)
-From the repository root of this project:
-```bash
-cd sample_projects_intracellular/fba/hepatic_lobule_dfba
-make                  # builds ./hepatic_lobule_dfba (first build compiles PhysiCell core, a few minutes)
-make quick            # 3 short runs (~5-10 min) and a bit-level check against the reference
-```
-`make quick` must end with `OK` for the three runs (relative difference ≤ 1e-9 against the published runs). If it does, your build reproduces ours.
-
-## Reproduce the results
-One arm takes about 7-10 min alone (about 25 min when three run in parallel, as `make reproduce-*` does):
-```bash
-make reproduce-zonation     # Z0 uniform, Z3 (s=3), Z10 (s=10), Z3c (caps only; expected to be REJECTED at step 0)
-make reproduce-emergent     # E0/E3 arms: glucose output emerges from enzyme capacity
-make reproduce-atp          # static ATPM scan + A1/A2/A3 (ATPM 21.6, liver O2 ≈ 43 mL/min)
-make run ARM=Z3_s3_k15      # a single arm (list: config/arms.json)
-```
-Outputs: `runs/<arm>/` (raw binary: `fluxes.f64.gz`, `states.f64.gz`, `vessel.f64.gz`, `ledger.csv`, `summary.json`), `results/analysis/ANALYSIS_<arm>.{json,npz}`, `results/SCORES.json`, `results/figures/*.png`. Compare with `results/reference/`.
-
-## Look at it in PhysiCell Studio
-```bash
-make studio            # writes studio_output/<arm>/output0000000N.xml (+ .mat) in standard PhysiCell format
-```
-In Studio open the **Plot** tab and point the output directory at one of the folders (see `docs/STUDIO_PT.md`). Do not open `config/PhysiCell_settings.xml` of the repository root in Studio (it crashes on the `dfba` intracellular block). The export is visualisation only.
-
-## How a run works (short)
-1. `scripts/make_configs.py` writes `config/arms/<arm>/control.xml`: a PhysiCell settings file plus a `finite_resource_control` block (25 resource fields, blood inlet concentrations, per-host capacity profiles, one `case` with time step, steps and flow).
-2. `./hepatic_lobule_dfba <control.xml> <label> <outdir> replay warm gzip` advances the metabolism in steps of `dt` min: per voxel one joint LP (L1 objective, shared finite stock); a step is accepted only if every LP is feasible (**atomic transaction, no repair, no clipping**; exit code 42 = rejected, see `rejection.json`). Blood transport is serial and implicit, with a mass-balance certificate per field.
-3. Units: one model flux unit = 0.12 pmol/h per host; 1 µmol/min of the whole liver = 0.0031194 units (107e6 hepatocytes/g × 21.4 g/kg × 70 kg); `docs/` has the derivations.
-
-## Arms
-| Family | Arms | Question |
-|---|---|---|
-| Z (prescribed zonation) | `Z0_uniform`, `Z3_s3_k15`, `Z10_s10_k15`, `Z3c_caps_only` | Does zonating glucose output and PEPCK/FBP1/G6Pase capacity change organ totals or gradients? |
-| E (emergent) | `E0_uniform_k10`, `E3_s3_k10`, `E0_uniform_k15`, `E3_s3_k15` | If only enzyme capacity is given, does the flux zonation emerge? |
-| A (ATP calibration) | `A1_uniform_pal124`, `A2_uniform_pal449`, `A3_s3_pal449` | With ATPM calibrated to liver O₂ uptake, does the O₂ gradient come out right? |
-
-## Headline findings (details and failures in `docs/`)
-* Organ totals are identical with and without zonation: zonation redistributes where, not how much.
-* The flux gradient follows the enzyme-capacity gradient; supply modifies it by ≲10%.
-* One calibrated parameter (ATPM 5 → 21.6; liver O₂ 16.7 → 43 mL/min) brings the sinusoidal O₂ content drop from ~4% to ~20%, close to literature PO₂ ranges that were **not** used in the fit; O₂ extraction (0.26 vs ~0.37) and palmitate uptake remain low.
-* Registered predictions that failed are listed in each report; none was tuned away.
-
-## Provenance and limits
-HepatoNet1 (Gille et al., Mol Syst Biol 2010) is the source of the network; the compact host and the package-v1 additions are documented in `config/PACKAGE.json` and `config/NATIVE_REQUIREMENTS.md`. Literature values used as targets come from web-search summaries and must be checked against the originals. Raw runs are not versioned (regenerate them with the targets above).
-
-## Citation / license
-Built on PhysiCell (BSD-3, see repository root licenses). If you use this project, please cite PhysiCell (Ghaffarizadeh et al., PLoS Comput Biol 2018) and HepatoNet1.
+## Provenance and citation
+The network comes from HepatoNet1 (Gille et al., Mol Syst Biol 2010). The compact host and its additions are documented in `config/PACKAGE.json` and
+`config/NATIVE_REQUIREMENTS.md`. Public data only. Built on PhysiCell (BSD-3; see the licences in the repository root). If you use this project, please
+cite PhysiCell (Ghaffarizadeh et al., PLoS Comput Biol 2018) and HepatoNet1.

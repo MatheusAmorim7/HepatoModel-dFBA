@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "hb-rerun-ds-il-nu-2026-12-09",
+  "artifact": {
+    "path": "runs/orchestrator/hb_rerun_ds_il_nu_scope_2026_12_09/protocol.json",
+    "sha256": "264440e09a7a59fa096e626424949a2282b6da7e0aadc8dc413d9a10d1e0a273"
+  },
+  "outputs": [
+    "hb_rerun_ds_il_nu_runs",
+    "hb_rerun_ds_il_nu_review"
+  ]
+}

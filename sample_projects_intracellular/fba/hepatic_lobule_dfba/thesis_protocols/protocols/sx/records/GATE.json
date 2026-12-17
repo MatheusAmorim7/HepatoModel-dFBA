@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "serine-export-capacity-sx-2026-12-16",
+  "artifact": {
+    "path": "runs/orchestrator/serine_export_sx_scope_2026_12_16/protocol.json",
+    "sha256": "9df88ba2a73d34ab9b5c8a96d329b4e33f6e810ea2377208aafdac3caa9b82f5"
+  },
+  "outputs": [
+    "serine_export_sx_runs",
+    "serine_export_sx_review"
+  ]
+}

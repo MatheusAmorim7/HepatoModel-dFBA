@@ -1,0 +1,35 @@
+{
+ "previsao": {
+  "pf_pp_r075": {
+   "serina_foco_uM": 11.909851125805242,
+   "voxels_foco": 40,
+   "J_export_media": 0.21058783647467647,
+   "J_captacao_media": -0.010015874410032523,
+   "J_soma": 144.46918040693532
+  },
+  "pf_pc_r075": {
+   "serina_foco_uM": 15.228874205710765,
+   "voxels_foco": 40,
+   "J_export_media": 0.21142036135305622,
+   "J_captacao_media": -0.009431895738683237,
+   "J_soma": 132.41640860699843
+  }
+ },
+ "contraste": {
+  "periportal_uM": 11.909851125805242,
+  "pericentral_uM": 15.228874205710765,
+  "diferenca_uM": 3.3190230799055236,
+  "razao_pc_pp": 1.2786788050367943,
+  "K_uM": 12.8,
+  "periportal_abaixo_de_K": true,
+  "pericentral_abaixo_de_K": false,
+  "basal_sem_tumor_uM": {
+   "periportal": 14.93468165714221,
+   "pericentral": 20.104310734109173
+  },
+  "exportadores_nao_criados": {
+   "periportal": 0,
+   "pericentral": 63
+  }
+ }
+}

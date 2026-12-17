@@ -1,16 +1,28 @@
-# HepatoModel-dFBA: hepatic lobule simulation
+# HepatoModel-dFBA: hepatic lobule simulation (PhysiCell + dFBA)
 
-This project couples spatial hepatocyte agents in PhysiCell to intracellular flux balance analysis using a reduced HepatoNet1 network. The current configuration contains 3,000 hepatocytes and extracellular oxygen, glucose, lactate and CO2.
+This fork of PhysiCell couples 3,000 hepatocyte agents in a post-absorptive human liver lobule to intracellular flux balance analysis. Each agent runs a
+225-reaction network derived from HepatoNet1. The lobule has serial portal-to-central blood transport through finite stocks, enzyme zonation and an
+optional tumour focus. Thesis question: *does the liver supply serine to pancreatic-cancer liver metastases?* This is an **exploratory model**: nothing here
+is a validated or calibrated result.
 
-**Start here (current model):** [how to run it](sample_projects_intracellular/fba/hepatic_lobule_dfba/README.md): Google Colab / Jupyter notebook, Docker, a 2 MB standalone bundle, or the PhysiCell way (`make hepatic-lobule-sample && make && ./project`, output in `output/` for PhysiCell Studio). Clone with `git clone --depth 1 --branch lobule-dfba-reproducible <repo-url>` (the full history is about 1 GB).
+**Quick start** (Ubuntu or WSL2, after installing the requirements listed in the tutorial). The full tutorial, with requirements, PhysiCell Studio and the thesis scenarios, is in the
+[sample project README](sample_projects_intracellular/fba/hepatic_lobule_dfba/README.md).
+```bash
+git clone --depth 1 --branch lobule-dfba-reproducible https://github.com/MatheusAmorim7/HepatoModel-dFBA.git   # --depth 1: the full history is about 1 GB
+cd HepatoModel-dFBA
+make hepatic-lobule-sample    # load the model, like any PhysiCell sample project
+make                          # compile ./project
+./project                     # run the calibrated lobule; output in output/ (open it in PhysiCell Studio)
+```
+The same `./project` runs the 14 thesis protocols (93 scenarios, each with our reference output):
+see [`thesis_protocols/`](sample_projects_intracellular/fba/hepatic_lobule_dfba/thesis_protocols/README.md).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MatheusAmorim7/HepatoModel-dFBA/blob/lobule-dfba-reproducible/sample_projects_intracellular/fba/hepatic_lobule_dfba/notebooks/run_lobule_dfba.ipynb)
+Other material:
+- The separate serine/HPRT tests behind poster Figures 2 and 3 are in [HepatoModel-Serine-Tumor](https://github.com/MatheusAmorim7/HepatoModel-Serine-Tumor).
+- An older version of the lobule model is kept in [`legacy/`](legacy/) for reference only.
 
-The earlier single-driver lobule model (3,000 hepatocytes with sinusoidal supply agents) is kept in [`legacy/`](legacy/); its build instructions and smoke test are in [protocols/REPRODUCE_LOBULE.md](protocols/REPRODUCE_LOBULE.md).
-
-The separate serine/HPRT tests behind poster Figures 2 and 3 are available in [HepatoModel-Serine-Tumor](https://github.com/MatheusAmorim7/HepatoModel-Serine-Tumor), including a Colab notebook and reproducibility checks.
-
-The original PhysiCell documentation and attribution follow below.
+The original PhysiCell documentation and attribution follow below. This fork's `Makefile` only has the rules listed under *Key makefile rules*.
+The other PhysiCell sample projects, `make save`/`load`, `jpeg`, `movie` and `upgrade` live in upstream PhysiCell.
 
 ---
 
@@ -35,56 +47,21 @@ Visit http://MathCancer.org/blog for the latest tutorials and help.
 **Notable recognition:**
 + [2019 PLoS Computational Biology Research Prize for Public Impact](https://blogs.plos.org/biologue/2019/05/31/announcing-the-winners-of-the-2019-plos-computational-biology-research-prize/)
 
-### Key makefile rules:
+### Key makefile rules (this fork):
 
-**`make`**: compiles the current project. If no 
-                     project has been defined, it first 
-                     populates the cancer heterogeneity 2D 
-                     sample project and compiles it 
-   
-**`make project-name`**: populates the indicated sample project. 
-                     Use "make" to compile it. 
+**`make list-projects`** : lists the sample project of this fork (`hepatic-lobule-sample`)
 
-   * **`project-name`** choices:
-      * template 
-      * biorobots-sample 
-      * cancer-biorobots-sample 
-      * cancer-immune-sample
-      * celltypes3-sample 
-      * heterogeneity-sample 
-      * pred-prey-farmer 
-      * virus-macrophage-sample 
-      * worm-sample
-      * ode-energy-sample 
-      * physiboss-cell-lines-sample 
-      * cancer-metabolism-sample
-      * interaction-sample
-      * mechano-sample
-      * rules-sample
-      * physimess-sample
-      * custom-division-sample
-      * asymmetric-division-sample
-      * immune-function-sample episode-sample
+**`make hepatic-lobule-sample`**: populates the hepatic lobule model. It copies `main.cpp`, `src/`, `scripts/` and the model's config files into the root folder, and backs up `config/PhysiCell_settings.xml`. Use "make" to compile it.
 
-**`make list-projects`** : list all available sample projects 
+**`make`**: compiles the current project into `./project`. If no project has been loaded, it only builds the shared PhysiCell and dFBA objects.
+
+**`./project [config.xml]`**: runs the model (default `config/PhysiCell_settings.xml`). Output goes to `output/`.
 
 **`make clean`**         : removes all .o files and the executable, so that the next "make" recompiles the entire project 
 
 **`make data-cleanup`**  : clears out all simulation data 
 
-**`make reset`**         : de-populates the sample project and returns to the original PhysiCell state. Use this when switching to a new PhysiCell sample project. 
-
-**`make save PROJ=name`**: save the current project (including the `Makefile`, `main.cpp`, and everything in `./config` and `./custom_modules/`) in `./user_projects/name`, where `name` is your choice for the project. If the project already exists, overwrite it. 
-
-**`make load PROJ=name`**: load the user project `name` from `./user_projects/name` (including the `Makefile`, `main.cpp`, and everything in `./config` and `./custom_modules/`).  
-
-**`make list-user-projects`**: list all user projects in `./user_projects/`. (Use these names without the trailing `/` in `make load PROJ=name`.)
-
-**`make jpeg`**          : uses ImageMagick to convert the SVG files in the output directory to JPG (with appropriate sizing to make movies). Supply `OUTPUT=foldername` to select a different folder. 
-
-**`make movie`**         : uses ffmpeg to convert the JPG files in the output directory an mp4 movie. Supply `OUTPUT=foldername` to select a different folder, or `FRAMERATE=framerate` to override the frame rate.
-
-**`make upgrade`**       : fetch the latest release of PhysiCell and overwrite the core library and sample projects. 
+**`make reset`**         : de-populates the sample project and restores `config/PhysiCell_settings.xml`. Use this to return to the plain PhysiCell state. 
 
 ### Key Links 
 **Homepage:**     http://PhysiCell.org

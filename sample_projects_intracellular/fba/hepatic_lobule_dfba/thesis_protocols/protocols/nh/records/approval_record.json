@@ -1,0 +1,16 @@
+{
+  "id": "postabsorptive-high-urea-engine-2026-12-08",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher: 'Ok, vamos ao proximo passo' (answer to: register and run the protocol that takes the engine to g~5 and urea 1.0, after NV showed the static LP allows it); earlier: 'essas perguntas nao consigo fazer os orientadores, entao temos que nos basear em dados publicos e artigos, o que nao for, podemos trabalhar com valor experimentais ou intervalos'",
+  "outputs": [
+    "high_urea_inputs",
+    "high_urea_runs",
+    "high_urea_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/postabsorptive_high_urea_scope_2026_12_08/protocol.json",
+    "sha256": "3ce42e63be5f37c20169e37a786c60e13717af0c8c25fe74815462b48199da6b"
+  }
+}

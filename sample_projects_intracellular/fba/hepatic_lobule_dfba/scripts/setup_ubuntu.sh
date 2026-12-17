@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs the system packages and Python modules the project needs (Ubuntu/Debian, WSL, Google Colab, Docker).
+# Installs the system packages and Python modules the project needs (Ubuntu/Debian, WSL2).
 # - installs only what is missing; skips apt entirely when everything is already there
 # - uses root/sudo only if it will not hang (root, passwordless sudo, or an interactive terminal); otherwise tells you what to install
 set -e
@@ -17,7 +17,7 @@ else
     DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y --no-install-recommends $MISSING
   else
     echo "Missing system packages and no root/sudo available here. Ask your administrator to install:"; echo "  $MISSING"
-    echo "(or use the Docker image of this repository)"; exit 1
+    exit 1
   fi
 fi
 PYBIN=${PY:-python3}

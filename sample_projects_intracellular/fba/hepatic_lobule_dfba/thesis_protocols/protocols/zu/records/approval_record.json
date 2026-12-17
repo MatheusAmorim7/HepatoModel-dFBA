@@ -1,0 +1,16 @@
+{
+  "id": "postabsorptive-human-urea-zonation-2026-12-08",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher: 'Vamos zonar a tarefa de Ureia entao' and 'Pode fazer o que achar melhor, no contexto da tese e pro caso do mestrado cientifico' (choice of design left to me); earlier: base on public data and articles, otherwise work with experimental values or intervals; researcher supplied the Nature paper PDF for option A",
+  "outputs": [
+    "urea_zonation_inputs",
+    "urea_zonation_runs",
+    "urea_zonation_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/postabsorptive_human_urea_zonation_scope_2026_12_08/protocol.json",
+    "sha256": "b3ad774c85c4f88ea9821a5a7a385cd0cf900fa1cffbdcb090ee86ecb850963c"
+  }
+}

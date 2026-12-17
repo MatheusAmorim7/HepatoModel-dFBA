@@ -1,0 +1,15 @@
+{
+  "id": "zonation-per-enzyme-calibrated-rerun-2026-12-14",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher 2026-12-14: 'Ok, vamos fazer isso' in reply to the proposal to repeat the enzymatic zonation arms (protocol H, ATPM 5) on the calibrated model before the RIC paper deadline (2026-12-18), registering the protocol first.",
+  "outputs": [
+    "zonation_hc_runs",
+    "zonation_hc_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/zonation_hc_scope_2026_12_14/protocol.json",
+    "sha256": "55e3c5e1822fbbf52263c9e77cfb1f65a212a996150f92d842001ba6a83d1d68"
+  }
+}

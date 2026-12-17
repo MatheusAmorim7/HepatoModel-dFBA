@@ -1,0 +1,269 @@
+{
+ "T2-0": {
+  "detalhe": {
+   "states.f64.gz": true,
+   "fluxes.f64.gz": true,
+   "vessel.f64.gz": true
+  },
+  "passa": true
+ },
+ "T2-1": {
+  "detalhe": {
+   "fluxes.f64.gz": {
+    "passos": 400,
+    "max_rel": 0.0
+   },
+   "states.f64.gz": {
+    "passos": 400,
+    "max_rel": 0.0
+   },
+   "vessel.f64.gz": {
+    "passos": 400,
+    "max_rel": 0.0
+   },
+   "glicose_foco_mM": [
+    6.183733310380074,
+    0.7927344297441263
+   ]
+  },
+  "passa": true
+ },
+ "bracos": {
+  "fel_perf_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 61.3522640681572,
+   "O2_foco_min_uM": 60.699125331192334,
+   "serina_foco41_uM": 21.872739947013056,
+   "glicose_foco_mM": 6.190136374007543,
+   "ledger_max_pmol": 2.101097074103109e-13,
+   "queda_O2_vs_ctrl_uM": 0.6373597648430258,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.003184795818875,
+    "glucose": -0.0009612062665905,
+    "lactate": 0.0010591260011211,
+    "serine": -6.068920021137362e-05,
+    "glutamine": -0.0004804191443452
+   }
+  },
+  "fel_perf_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 61.50463518801255,
+   "O2_foco_min_uM": 60.34380840177388,
+   "serina_foco41_uM": 21.258417333748696,
+   "glicose_foco_mM": 6.177778967448641,
+   "ledger_max_pmol": 2.118305530984799e-13,
+   "queda_O2_vs_ctrl_uM": 0.8559871633681977,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0138312564343959,
+    "glucose": -0.0041694417731504,
+    "lactate": 0.0045981567853551,
+    "serine": -0.0002582434810436,
+    "glutamine": -0.0020857221388649
+   }
+  },
+  "fel_avas_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 54.84584258033046,
+   "O2_foco_min_uM": 51.30055586267505,
+   "serina_foco41_uM": 19.474122690327157,
+   "glicose_foco_mM": 6.173673287344921,
+   "ledger_max_pmol": 1.3172796187177482e-13,
+   "queda_O2_vs_ctrl_uM": 7.143781252669758,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0063742104584727,
+    "glucose": -0.001918783459756,
+    "lactate": 0.0021182520022422,
+    "serine": -0.0001160997481681,
+    "glutamine": -0.0009608382886905
+   }
+  },
+  "fel_avas_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 38.65779706595018,
+   "O2_foco_min_uM": 22.98132739110062,
+   "serina_foco41_uM": 12.097783687609283,
+   "glicose_foco_mM": 6.110396145286373,
+   "ledger_max_pmol": 9.056644323379713e-14,
+   "queda_O2_vs_ctrl_uM": 23.702825285430574,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0277566932722337,
+    "glucose": -0.0082648846578822,
+    "lactate": 0.0091963135707103,
+    "serine": -0.0004088522152966,
+    "glutamine": -0.0041714442777298
+   }
+  },
+  "d98_perf_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 61.43224674048303,
+   "O2_foco_min_uM": 60.768165799290095,
+   "serina_foco41_uM": 116.41430845425103,
+   "glicose_foco_mM": 6.190096504847306,
+   "ledger_max_pmol": 2.143285549038865e-13,
+   "queda_O2_vs_ctrl_uM": 0.5573770925171935,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0031709472160892,
+    "glucose": -0.0009720873116364,
+    "lactate": 0.0010591260011211,
+    "serine": -7.65161748236632e-05,
+    "glutamine": -0.0004804191443452
+   }
+  },
+  "d98_perf_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 61.56296893070045,
+   "O2_foco_min_uM": 60.4095807800421,
+   "serina_foco41_uM": 115.61824025325728,
+   "glicose_foco_mM": 6.177625140187431,
+   "ledger_max_pmol": 2.148281552649678e-13,
+   "queda_O2_vs_ctrl_uM": 0.7976534206803013,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0137665513283875,
+    "glucose": -0.0042202814992998,
+    "lactate": 0.0045981567853551,
+    "serine": -0.0003321921736246,
+    "glutamine": -0.0020857221388649
+   }
+  },
+  "d98_avas_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 54.97206721743683,
+   "O2_foco_min_uM": 51.444608361674725,
+   "serina_foco41_uM": 115.5940735325113,
+   "glicose_foco_mM": 6.173565747818668,
+   "ledger_max_pmol": 1.3855583347321956e-13,
+   "queda_O2_vs_ctrl_uM": 7.017556615563391,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.0063418944321785,
+    "glucose": -0.0019441746232729,
+    "lactate": 0.0021182520022422,
+    "serine": -0.0001530323496473,
+    "glutamine": -0.0009608382886905
+   }
+  },
+  "d98_avas_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_foco_media_uM": 38.90065068564716,
+   "O2_foco_min_uM": 23.35188949364103,
+   "serina_foco41_uM": 112.05325521764628,
+   "glicose_foco_mM": 6.109724843425156,
+   "ledger_max_pmol": 9.689471447416051e-14,
+   "queda_O2_vs_ctrl_uM": 23.459971665733594,
+   "tumor_ultimo_passo_pmol": {
+    "oxygen": -0.027533102656775,
+    "glucose": -0.0084405629985997,
+    "lactate": 0.0091963135707103,
+    "serine": -0.0006643843472493,
+    "glutamine": -0.0041714442777298
+   }
+  }
+ },
+ "T2-2": {
+  "detalhe": {
+   "fel_perf_r075": "accepted",
+   "fel_perf_r150": "accepted",
+   "fel_avas_r075": "accepted",
+   "fel_avas_r150": "accepted",
+   "d98_perf_r075": "accepted",
+   "d98_perf_r150": "accepted",
+   "d98_avas_r075": "accepted",
+   "d98_avas_r150": "accepted"
+  },
+  "passa": true
+ },
+ "T2-3": {
+  "detalhe": {
+   "fel_perf_r075": [
+    {
+     "voxel": 1078,
+     "motor": 32.24953325316348,
+     "offline": 32.24953325316336
+    },
+    {
+     "voxel": 1079,
+     "motor": 32.24976878020725,
+     "offline": 32.24976878020716
+    },
+    {
+     "voxel": 1080,
+     "motor": 32.250185535411646,
+     "offline": 32.25018553541157
+    }
+   ],
+   "fel_avas_r150": [
+    {
+     "voxel": 878,
+     "motor": 32.27098140455897,
+     "offline": 32.27098140455893
+    },
+    {
+     "voxel": 879,
+     "motor": 32.27116210228234,
+     "offline": 32.2711621022823
+    },
+    {
+     "voxel": 880,
+     "motor": 32.27130191339771,
+     "offline": 32.271301913397714
+    }
+   ]
+  },
+  "passa": true
+ },
+ "T2-4": {
+  "detalhe": {
+   "fel_perf_r075": 0.6373597648430258,
+   "fel_perf_r150": 0.8559871633681977
+  },
+  "passa": true
+ },
+ "T2-5": {
+  "detalhe": {
+   "avas_r075_media": 54.84584258033046,
+   "avas_r150_min": 22.98132739110062
+  },
+  "passa": true
+ },
+ "T2-6": {
+  "detalhe": {
+   "fel_perf": 21.872739947013056,
+   "d98_perf": 116.41430845425103,
+   "fel_avas": 19.474122690327157
+  },
+  "referencias": {
+   "fel_RH": 20.667311097426094,
+   "d98_RH": 114.46798141061869
+  },
+  "passa": true
+ },
+ "T2-7": {
+  "fracao_no_teto": {
+   "fel_perf_r075": 1.0,
+   "d98_perf_r075": 0.0
+  },
+  "passa": true
+ },
+ "T2-8": {
+  "ledger": {
+   "fel_perf_r075": 2.101097074103109e-13,
+   "fel_perf_r150": 2.118305530984799e-13,
+   "fel_avas_r075": 1.3172796187177482e-13,
+   "fel_avas_r150": 9.056644323379713e-14,
+   "d98_perf_r075": 2.143285549038865e-13,
+   "d98_perf_r150": 2.148281552649678e-13,
+   "d98_avas_r075": 1.3855583347321956e-13,
+   "d98_avas_r150": 9.689471447416051e-14
+  },
+  "sealed_alterados": {},
+  "passa": true
+ },
+ "placar": "9/9"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "kinetic-serine-exchange-2026-12-08",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher: 'Ok, concordo com voce vamos avancar nessas direcoes', agreeing to the three-step scientific plan I proposed, whose FIRST step is exactly this: replace the pinned serine task with kinetic transport, because with the task pinned the model cannot answer any question of magnitude and the thesis question is one of magnitude. Earlier standing instruction: base everything on public data and articles, otherwise work with experimental values or intervals.",
+  "outputs": [
+    "kinetic_serine_inputs",
+    "kinetic_serine_runs",
+    "kinetic_serine_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/kinetic_serine_exchange_scope_2026_12_08/protocol.json",
+    "sha256": "bb1b4f4b1df829992e4826bc13bc436e3e33f655f8f5c0ec929dccfa702c435b"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "In the new folder notebooks/lobule_tumor_t5_2026_12_11 only, protocol T5 after T4 (6/6: under the fixed serine task, loss of the focus exporter hepatocytes explains 92% of the focus serine drop). The four corners of the T4 factorial at focus radius 150 um in the felig regime (hepatocytes in focus yes/no x 2 or 4 tumour cells per voxel; vessel kept; 286 hosts not created in the tumour-only corners, the a-priori exclusion already authorised) are rerun with the host serine exchange given by the KT kinetic law J = E - P*C recomputed every step instead of the fixed task: serine field uptake enabled, serine_task removed, E = 0.2241 (exactly the fixed-task value) on the same exporter hosts, E = 0 elsewhere, P = 0.82629 on all hosts. Unchanged engine native_t3, dt 0.02, 600 steps, tumour from step 200. Predictions from an offline replica fixed before running; score T5-0..T5-5 of PROTOCOL_T5.md. Out of scope: tuning E, P, cells per voxel or steps after results; repairs; ATP relaxation; removing hosts during a run; touching BioFVM/, core/ or modules/; any biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "authorization": "Researcher 2026-12-11: 'Ok, pode ser' in reply to the proposal to repeat the T4 factorial with the kinetic serine law of chapter section 5 instead of the fixed task.",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_tumor_t5_2026_12_11 only, protocol T5 after T4 (6/6: under the fixed serine task, loss of the focus exporter hepatocytes explains 92% of the focus serine drop). The four corners of the T4 factorial at focus radius 150 um in the felig regime (hepatocytes in focus yes/no x 2 or 4 tumour cells per voxel; vessel kept; 286 hosts not created in the tumour-only corners, the a-priori exclusion already authorised) are rerun with the host serine exchange given by the KT kinetic law J = E - P*C recomputed every step instead of the fixed task: serine field uptake enabled, serine_task removed, E = 0.2241 (exactly the fixed-task value) on the same exporter hosts, E = 0 elsewhere, P = 0.82629 on all hosts. Unchanged engine native_t3, dt 0.02, 600 steps, tumour from step 200. Predictions from an offline replica fixed before running; score T5-0..T5-5 of PROTOCOL_T5.md. Out of scope: tuning E, P, cells per voxel or steps after results; repairs; ATP relaxation; removing hosts during a run; touching BioFVM/, core/ or modules/; any biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "outputs": [
+    "tumour_t5_runs",
+    "tumour_t5_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_tumor_t4_2026_12_11/SCORES_T4.json",
+    "sha256": "f02b2d9721ee429b9412b41cfadeca2afd5850c8209a5d92c5136623e79834b8"
+  },
+  "protected": {
+    "notebooks/lobule_tumor_t4_2026_12_11/SCORES_T4.json": "f02b2d9721ee429b9412b41cfadeca2afd5850c8209a5d92c5136623e79834b8",
+    "notebooks/lobule_tumor_t4_2026_12_11/PROTOCOL_T4.md": "2bdd7d032af577e18db8e0043e541eed6c9dfb590f1cbbbbd53cef1842a6e9f6",
+    "notebooks/lobule_tumor_t4_2026_12_11/RESULTADOS_PT.md": "946a4960f7f19bac28ef429d7af7aa2853a41c9daddeb077ea9f98033963ffd2",
+    "notebooks/lobule_tumor_t4_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_tumor_t3_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_tumor_t3_2026_12_11/SCORES_T3.json": "c271afeea7e80063a49eb06226c5bc63347cc07358bc5e5d2ac1114bec66b7b4",
+    "notebooks/lobule_tumor_network_2026_12_10/inputs/fel_perf_r150/control.xml": "06a598d7a7168c8ab74d23c84fbaf2c132cf9fd21fa9a77f8ee703560ba71faa",
+    "notebooks/lobule_tumor_t3_2026_12_11/inputs/fel_pnh_r150/control.xml": "ffc76b3978aceff301cdce8f4f2eecd47e3ca8d39eb63fe1ef19f6b05b9abc06",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_perf4_r150/control.xml": "aae8688cc9ddebc64c85c1bdcac2dbbf61c8043219116d9506b11bf10a830084",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_pnh2_r150/control.xml": "7b9d75501647a450477962e66f5669f7f1fb5fde49b883df974194b61c84cadf"
+  },
+  "inputs": {
+    "notebooks/lobule_tumor_t5_2026_12_11/PROTOCOL_T5.md": "14f8831c38bd124fa9dcceb5db6b29d6574306cbfe8bd8e00ae8324992870546",
+    "notebooks/lobule_tumor_t5_2026_12_11/main_t3.cpp": "53024ee9c2f671781460229e786c0eda63ad3f4c065a55d38cda0cacf641d7e9",
+    "notebooks/lobule_tumor_t5_2026_12_11/vascular_t2.h": "51c25850b91500b3e717af958a1c248f0ee3e4550a0dd0d0d84f292294c46641",
+    "notebooks/lobule_tumor_t5_2026_12_11/tumor_lp.h": "efc00d327b175e25671c1722294e91a3fdce6f25c8b3682c74594aa481ce5598",
+    "notebooks/lobule_tumor_t5_2026_12_11/cache_kt.h": "51f77a3109f75f91cfd318e5ac6a28c9f086e82b04e202d1dda06bc3c2ae055f",
+    "notebooks/lobule_tumor_t5_2026_12_11/build.sh": "5f5ba08cb510aa16a2fd275696326bcb9eeba80ab0fad5d4e53d0fb5adf818a5",
+    "notebooks/lobule_tumor_t5_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_tumor_t5_2026_12_11/mcf7_base.lp.txt": "0f00a7b2eae4dbf791cd38aacd581cc07c4eae996371bfda50580ada19b1bce8",
+    "notebooks/lobule_tumor_t5_2026_12_11/make_inputs_t5.py": "1c71e66cf4139af1f0b2b4fdce2e35ba6e1ec979c87085dd9a6df4b75fab92d7",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/arms.json": "9886f4a7aa1814c555238a01ccdaffa634e9601655f60af91812b468e909ea27",
+    "notebooks/lobule_tumor_t5_2026_12_11/run.sh": "bf2af528439dee90c2454ebb18e7d0f5f1a07ed023a932e67965a261247569bc",
+    "notebooks/lobule_tumor_t5_2026_12_11/analyze_t5.py": "146408b07a32faa9fcb488550bdc71361025a18e1fc07b64c0e6c1dfd2b4b27f",
+    "notebooks/lobule_tumor_t5_2026_12_11/preflight_t5.py": "9a2c877259103e7ca1890c1941d833b805badd4b155e93a813ef55915a565737",
+    "notebooks/lobule_tumor_t5_2026_12_11/PREFLIGHT_T5.json": "b45f4419cba15ac1c525062f3dec20b8bb897d09094ce5c5bdb64a71c28a3de9",
+    "notebooks/lobule_tumor_t5_2026_12_11/tumor_offline.py": "e5efecb5f0fdcaf2d44c000fd1b838707b029298fed3277989a16a7e9a871579",
+    "notebooks/lobule_tumor_t5_2026_12_11/replica.py": "7ffaf115d78197881dd6a25ef3694d973ad7d4c76d29b0c06fe5891b81b3a0a0",
+    "notebooks/lobule_tumor_t5_2026_12_11/snapshot_sealed.py": "c9e92b631c3d33a1517144bd6e915fdfd0dc0ca858b217ec3d9e988256b8e737",
+    "notebooks/lobule_tumor_t5_2026_12_11/sealed_mtimes.json": "f138ca7f32b96b99c46b2df27d5fe589b403a5bd89999eef3f40008c990cc1f5",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_perf2_r150/control.xml": "9db6e316f9d964960d8905764d34329963017c23344032616bae496d5a26a724",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_perf4_r150/control.xml": "c6986aaf46a2a80d4088974d7305f93db77404d3b971001e10c8c277e82a2f9d",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_pnh2_r150/control.xml": "5164c64ca4bcba2e1cd4763fc4148095b2d372a57c0f45d6f2ea3ec1f6d04120",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_pnh4_r150/control.xml": "f04acbbeeb976748efb51562f927719123ccb5bb7ec01f2b7c9afaf52afb2abc",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_pnh2_r150/cells.csv": "f9dfc30b6135e29dee7e40f72daf442027cc0b2f7a253384ef972111ce9b303f",
+    "notebooks/lobule_tumor_t5_2026_12_11/inputs/kin_pnh4_r150/cells.csv": "f9dfc30b6135e29dee7e40f72daf442027cc0b2f7a253384ef972111ce9b303f"
+  },
+  "criteria": "T5-0..T5-5 scored with pre-fixed criteria, failures reported; excluded host counts declared; sealed folders (T2, T3, T4, RH, HB, TO) unchanged by mtime/size; no biological validation claim.",
+  "exclusions": [
+    "post-hoc tuning",
+    "repairs",
+    "ATP relaxation",
+    "removing hosts during a run",
+    "touching BioFVM/, core/ or modules/",
+    "biological validation claim",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

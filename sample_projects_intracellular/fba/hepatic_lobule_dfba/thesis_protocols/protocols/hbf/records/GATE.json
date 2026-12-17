@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "hb-flow-haematocrit-correction-2026-12-09",
+  "artifact": {
+    "path": "runs/orchestrator/hb_flow_correction_scope_2026_12_09/protocol.json",
+    "sha256": "e14cb5226595c821caf1592259dbb10eb1c5e9f5ae53446951e70d089cb32748"
+  },
+  "outputs": [
+    "hb_flow_correction_engine",
+    "hb_flow_correction_runs",
+    "hb_flow_correction_review"
+  ]
+}
