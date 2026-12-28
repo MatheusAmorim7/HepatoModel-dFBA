@@ -33,3 +33,11 @@ Q3 (media): E3_k15: exportacao media do orgao >2,14 (+10 a +40%), extracao de la
 Q4 (media): E0_k15 (enzimas uniformes): ainda emerge gradiente PP>PC so por suprimento (PEPCK seg0/seg7 >=1,2) e exportacao media >2,14.
 Q5 (media-baixa): estado quase estacionario em <=6 min e deriva <1% nos bracos viaveis (hospedeiros gananciosos podem oscilar; relatar se nao).
 Q6 (alta): balancos <=1e-9, sem rejeicao.
+
+---
+# ERRATA (2026-12-03). O protocolo acima fica como foi registrado.
+Conferência do texto de Berndt et al. 2018 (PLoS Comput Biol 14:e1006005, PMC5841820):
+- "s=3 (único número com fonte: PK 3x no rato)": o artigo **não declara a espécie** dos dados de zonação; não citar como rato.
+- O "até 3 vezes" é da piruvato quinase, que é mais alta no **pericentral** (sentido oposto ao das enzimas gliconeogênicas). Nele, s=3 emprestava só a magnitude.
+- As razões periportal/pericentral das enzimas gliconeogênicas estão na Fig. 2C (leitura visual de um print, erro ~0,1; barras = desvio-padrão): PEPCK 3,2 (1,7–5,0); FBP1 2,25 (1,0–3,5); G6Pase 2,2 (0,9–3,7); glicogênio fosforilase 2,25 (2,0–2,4). s=3 fica dentro de ±1 DP das três enzimas gliconeogênicas, mas fora da faixa da glicogênio fosforilase; s=10 fica fora de todas (é teste extremo).
+- No modelo de Berndt a razão é aplicada entre o primeiro e o último hepatócito do sinusoide (perfil linear), a mesma convenção usada aqui. Os dados experimentais, porém, são de populações isoladas preferencialmente de cada região.

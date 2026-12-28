@@ -48,3 +48,7 @@ Sem tarefa de glicose: cada hospedeiro maximiza a exportação de glicose (recom
 2. O que emerge de verdade é onde o suprimento limita: com capacidade excedente (κ=1,5) a extração de lactato sobe a 0,91 (o limite de oferta a Q=0,86) e a produção de glicose sobe só 14,6% (vs +50% de capacidade); com Q menor isso cortaria a produção (Fase C: a 0,43 não sustenta).
 3. O glicerol (extração 0,946, esgotado antes do segmento 5) e os totais de glicerol não mudam entre braços.
 Limites: perfil linear, s e κ são hipóteses; λ=200 corresponde a um regime de "máxima produção" (não calibrado); glicogenólise no teto em todos os segmentos (a cap ·m também é hipótese); ureia/GLUL/GK/PK não zonados; revisão independente pendente. Figuras fig6–fig8. Scores em `SCORES_ZE.json`.
+
+---
+## Errata (2026-12-03)
+Onde se lê "só o 3× de PK em rato tem fonte": o artigo (Berndt 2018) não declara a espécie, e a PK é pericentral-alta. As razões das enzimas gliconeogênicas estão na Fig. 2C do mesmo artigo; ver a errata em `PROTOCOL_ZONATION_and_EMERGENT.md`. Os números das rodadas acima não mudam.
