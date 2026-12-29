@@ -59,9 +59,9 @@ Keep in mind:
 - The export format was checked with Studio's own reader (`pyMCDS`) when the export script was written. We did not test the graphical interface.
 
 ## 5. Run the thesis scenarios with the same `./project`
-The thesis results come from 14 protocols (93 scenario "arms"): enzyme zonation, the urea and nitrogen budget, the oxygen and haematocrit correction,
+The thesis results come from 15 protocols (97 scenario "arms"): enzyme zonation, the urea and nitrogen budget, the oxygen and haematocrit correction,
 the tumour focus (avascular, vessel versus hosts, focus size, export capacity, position). Every arm ships with its input and our reference output in
-[`thesis_protocols/`](thesis_protocols/). The `./project` you just built is the engine (`t3`) that runs all of them:
+[`thesis_protocols/`](thesis_protocols/). The `./project` you just built is the engine (`t3`) that runs all of them **except `aq`** (the aqueous-fraction test), which needs its own engine variant: `bash thesis_protocols/engine/build_engine.sh aq`, then `run_arm.py aq <arm>` without `--engine ./project` (`t3` does not read `aqueous_fraction` and would run that arm at fraction 1.0). See `thesis_protocols/README.md`.
 ```bash
 T=sample_projects_intracellular/fba/hepatic_lobule_dfba/thesis_protocols
 python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project --steps 5     # quick check: first 5 steps (about 1 min; the tumour enters at step 200)
@@ -90,7 +90,7 @@ for what was verified and how the comparison works.
 | `thesis_protocols/engine/t3/main_t3.cpp` + `src/` | the model program (what `make hepatic-lobule-sample` loads as `main.cpp`) |
 | `config/` | host networks (`host_atpm21.6.xml`: 225 reactions, ATPM 21.6), hepatocyte positions (`cells.csv`), base configuration |
 | `scripts/` | `make_configs.py` (writes the configurations), `export_physicell.py` (Studio format), analysis helpers |
-| `thesis_protocols/` | the 14 thesis protocols: inputs, reference outputs, predictions, reports, `run_arm.py` / `verify_arm.py` |
+| `thesis_protocols/` | the 15 thesis protocols: inputs, reference outputs, predictions, reports, `run_arm.py` / `verify_arm.py` |
 | `docs/`, `results/reference/` | the earlier zonation, vascular and ATP-calibration protocols (November 2026) and their reference figures |
 
 The project folder also has its own `Makefile` (`make quick`, `make reproduce-zonation|emergent|atp`). It rebuilds those November arms with the

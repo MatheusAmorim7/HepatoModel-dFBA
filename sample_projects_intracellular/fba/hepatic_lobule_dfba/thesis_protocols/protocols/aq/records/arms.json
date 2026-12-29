@@ -1,0 +1,42 @@
+{
+ "aq050_perf2": {
+  "origem": "lobule_tumor_t5_2026_12_11/kin_perf2_r150",
+  "rotulo": "felig_N788",
+  "aqueous_fraction": 0.5,
+  "voxel_aqueous_nL": 0.004,
+  "hosts": 3000,
+  "hepatocitos_no_foco": true,
+  "hosts_nao_criados_no_foco": 0,
+  "referencia_phi1_uM": 17.384379519296484
+ },
+ "aq050_pnh2": {
+  "origem": "lobule_tumor_t5_2026_12_11/kin_pnh2_r150",
+  "rotulo": "felig_N788",
+  "aqueous_fraction": 0.5,
+  "voxel_aqueous_nL": 0.004,
+  "hosts": 2714,
+  "hepatocitos_no_foco": false,
+  "hosts_nao_criados_no_foco": 286,
+  "referencia_phi1_uM": 10.756773889482089
+ },
+ "aq020_perf2": {
+  "origem": "lobule_tumor_t5_2026_12_11/kin_perf2_r150",
+  "rotulo": "felig_N788",
+  "aqueous_fraction": 0.2,
+  "voxel_aqueous_nL": 0.0016,
+  "hosts": 3000,
+  "hepatocitos_no_foco": true,
+  "hosts_nao_criados_no_foco": 0,
+  "referencia_phi1_uM": 17.384379519296484
+ },
+ "aq020_pnh2": {
+  "origem": "lobule_tumor_t5_2026_12_11/kin_pnh2_r150",
+  "rotulo": "felig_N788",
+  "aqueous_fraction": 0.2,
+  "voxel_aqueous_nL": 0.0016,
+  "hosts": 2714,
+  "hepatocitos_no_foco": false,
+  "hosts_nao_criados_no_foco": 286,
+  "referencia_phi1_uM": 10.756773889482089
+ }
+}

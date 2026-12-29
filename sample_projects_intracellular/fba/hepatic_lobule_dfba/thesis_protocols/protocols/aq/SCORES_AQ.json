@@ -1,0 +1,396 @@
+{
+ "bracos": {
+  "aq050_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "aqueous_fraction": 0.5,
+   "referencia_phi1_uM": 17.384379519296484,
+   "O2_media_uM": 63.430406511174276,
+   "O2_min_uM": 62.63183817056789,
+   "serina41_uM": 17.384335124022055,
+   "serina41_pmol": 0.002851030960339617,
+   "O2_foco_pmol": 0.045162449435956084,
+   "ledger_max_pmol": 2.28872476526476e-13
+  },
+  "aq050_pnh2": {
+   "status": "accepted",
+   "steps": 600,
+   "aqueous_fraction": 0.5,
+   "referencia_phi1_uM": 10.756773889482089,
+   "O2_media_uM": 66.78861574931254,
+   "O2_min_uM": 65.06809062028964,
+   "serina41_uM": 10.756728794336464,
+   "serina41_pmol": 0.00176410352227118,
+   "O2_foco_pmol": 0.047553494413510526,
+   "ledger_max_pmol": 2.261246745405288e-13
+  },
+  "aq020_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "aqueous_fraction": 0.2,
+   "referencia_phi1_uM": 17.384379519296484,
+   "O2_media_uM": 65.52819602784598,
+   "O2_min_uM": 64.72519968101113,
+   "serina41_uM": 17.384335027101336,
+   "serina41_pmol": 0.0011404123777778478,
+   "O2_foco_pmol": 0.01866243022873054,
+   "ledger_max_pmol": 1.1702860902573777e-12
+  },
+  "aq020_pnh2": {
+   "status": "accepted",
+   "steps": 600,
+   "aqueous_fraction": 0.2,
+   "referencia_phi1_uM": 10.756773889482089,
+   "O2_media_uM": 67.02389876608441,
+   "O2_min_uM": 65.80401424149801,
+   "serina41_uM": 10.75672870024914,
+   "serina41_pmol": 0.0007056414027363435,
+   "O2_foco_pmol": 0.01908840636858084,
+   "ledger_max_pmol": 1.1612100170310669e-12
+  }
+ },
+ "AQ-0": {
+  "arquivos": 12,
+  "todos_identicos": true,
+  "passa": true
+ },
+ "AQ-1": {
+  "referencia_phi1_uM": {
+   "perf2": 17.384379519296484,
+   "pnh2": 10.756773889482089
+  },
+  "relativo": {
+   "aq050_perf2": -2.5537451239232567e-06,
+   "aq050_pnh2": -4.192255604551498e-06
+  },
+  "criterio": "abs < 0.05",
+  "passa": true
+ },
+ "AQ-2": {
+  "H2_phi050": 6.627606329685591,
+  "H2_phi1": 6.627605629814395,
+  "relativo": 1.0559940277765634e-07,
+  "K_uM": 12.8,
+  "perf_acima_de_K": true,
+  "pnh_abaixo_de_K": true,
+  "veredicto_phi1": {
+   "perf_acima": true,
+   "pnh_abaixo": true
+  },
+  "passa": true
+ },
+ "AQ-3": {
+  "serina41_pmol_phi1": 0.005702076482329247,
+  "serina41_pmol_phi050": 0.002851030960339617,
+  "razao_quantidade": 2.0000051075032914,
+  "criterio": "2.00 +/- 10%",
+  "passa": true,
+  "razao_quantidade_phi020_informativa": 5.000012796634176
+ },
+ "AQ-4": {
+  "previsao": "rejeitado antes do passo 200",
+  "status": "accepted",
+  "passos": 600,
+  "passa": false,
+  "campo_limitante": null,
+  "extensao_phi020": {
+   "aq020_perf2": {
+    "serina41_uM": 17.384335027101336,
+    "relativo": -2.5593202851448282e-06
+   },
+   "aq020_pnh2": {
+    "serina41_uM": 10.75672870024914,
+    "relativo": -4.201002402171028e-06
+   },
+   "H2_phi020": 6.627606326852197,
+   "H2_relativo": 1.0517188875347472e-07,
+   "perf_acima_de_K": true,
+   "pnh_abaixo_de_K": true
+  }
+ },
+ "AQ-5": {
+  "ledger": {
+   "aq050_perf2": 2.28872476526476e-13,
+   "aq050_pnh2": 2.261246745405288e-13,
+   "aq020_perf2": 1.1702860902573777e-12,
+   "aq020_pnh2": 1.1612100170310669e-12
+  },
+  "rejeitados": {},
+  "passa": true
+ },
+ "OBS_O2_nao_registrada": {
+  "bracos": {
+   "phi1_perf2": {
+    "voxels_drenados_O2": 298,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.002112612898040244,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 68.57934377177008,
+    "O2_tecido_min_uM": 60.350497103872314,
+    "O2_foco_uM": 61.51106304221107,
+    "O2_sangue_segmentos_uM": [
+     75.22330177090511,
+     72.79820367725083,
+     70.89776467562774,
+     69.23174135056091,
+     67.89780698967847,
+     67.04562528332684,
+     66.54344891789437,
+     66.38326181977813
+    ],
+    "serina_sangue_segmentos_uM": [
+     10.658118540648182,
+     11.44436783730463,
+     12.442820003243074,
+     13.664730409164045,
+     14.928421415777112,
+     16.05568098133169,
+     16.838681979877204,
+     17.206576773207594
+    ],
+    "O2_consumo_pmol_passo": 0.736972223281715,
+    "O2_saida_pmol_passo": 3.9977952050751826,
+    "rel_vs_phi1": {
+     "O2_consumo": 0.0,
+     "O2_saida": 0.0,
+     "O2_foco": 0.0,
+     "O2_tecido_media": 0.0,
+     "O2_sangue_max": 0.0,
+     "serina_sangue_max": 0.0
+    }
+   },
+   "aq050_perf2": {
+    "voxels_drenados_O2": 972,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.010413473563429011,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 69.72685174477341,
+    "O2_tecido_min_uM": 62.63183817056789,
+    "O2_foco_uM": 63.430406511174276,
+    "O2_sangue_segmentos_uM": [
+     73.54087653947428,
+     71.32222139747407,
+     69.6629834347144,
+     68.16733432547805,
+     67.01814228026116,
+     66.4405162682739,
+     66.15481124359142,
+     66.22413004201869
+    ],
+    "serina_sangue_segmentos_uM": [
+     10.658079436820664,
+     11.444327347672855,
+     12.442778371051343,
+     13.664687795043188,
+     14.928377990421053,
+     16.05563692326159,
+     16.83863743956874,
+     17.206531881283468
+    ],
+    "O2_consumo_pmol_passo": 0.7370277771752483,
+    "O2_saida_pmol_passo": 3.9977396511289527,
+    "rel_vs_phi1": {
+     "O2_consumo": 7.538125831385578e-05,
+     "O2_saida": -1.389614609559331e-05,
+     "O2_foco": 0.031203223843588646,
+     "O2_tecido_media": 0.016732559833500193,
+     "O2_sangue_max": 0.02236574561104354,
+     "serina_sangue_max": 3.6689240572318482e-06
+    }
+   },
+   "aq020_perf2": {
+    "voxels_drenados_O2": 1884,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.021803812450288403,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 71.27401887667867,
+    "O2_tecido_min_uM": 64.72519968101113,
+    "O2_foco_uM": 65.52819602784598,
+    "O2_sangue_segmentos_uM": [
+     71.08378595272684,
+     69.24778023818027,
+     67.95730684102429,
+     66.77641446818751,
+     65.90955526634322,
+     65.72850398848394,
+     65.69275204602577,
+     66.04932263758697
+    ],
+    "serina_sangue_segmentos_uM": [
+     10.658079352772164,
+     11.444327260490438,
+     12.442778281217247,
+     13.664687702860265,
+     14.92837789621168,
+     16.055636827358327,
+     16.83863734226547,
+     17.20653178279585
+    ],
+    "O2_consumo_pmol_passo": 0.7372146568523363,
+    "O2_saida_pmol_passo": 3.9975527714516335,
+    "rel_vs_phi1": {
+     "O2_consumo": 0.0003289588982633429,
+     "O2_saida": -6.064183158793757e-05,
+     "O2_foco": 0.06530748757956295,
+     "O2_tecido_media": 0.03929280971069615,
+     "O2_sangue_max": 0.05502970117936712,
+     "serina_sangue_max": 3.6768099236361707e-06
+    }
+   },
+   "phi1_pnh2": {
+    "voxels_drenados_O2": 214,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.00211260349457515,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 69.00896647853752,
+    "O2_tecido_min_uM": 61.769464250399714,
+    "O2_foco_uM": 66.61998619909672,
+    "O2_sangue_segmentos_uM": [
+     75.22335113034983,
+     72.79864408430933,
+     70.9017160378329,
+     69.27412332542677,
+     68.28022523484938,
+     67.78792604176066,
+     67.56577549344611,
+     67.53982063028778
+    ],
+    "serina_sangue_segmentos_uM": [
+     7.446613309549562,
+     7.99583703337431,
+     8.693086440775966,
+     9.507369607955507,
+     10.206940731814935,
+     10.716059468724852,
+     10.954109389389433,
+     10.94967661004221
+    ],
+    "O2_consumo_pmol_passo": 0.6706985629265586,
+    "O2_saida_pmol_passo": 4.064068865425384,
+    "rel_vs_phi1": {
+     "O2_consumo": 0.0,
+     "O2_saida": 0.0,
+     "O2_foco": 0.0,
+     "O2_tecido_media": 0.0,
+     "O2_sangue_max": 0.0,
+     "serina_sangue_max": 0.0
+    }
+   },
+   "aq050_pnh2": {
+    "voxels_drenados_O2": 794,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.010413468207876787,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 70.0109838706789,
+    "O2_tecido_min_uM": 63.78235240996779,
+    "O2_foco_uM": 66.78861574931254,
+    "O2_sangue_segmentos_uM": [
+     73.5409102868047,
+     71.32255584378555,
+     69.66745403472973,
+     68.20172507098033,
+     67.60756704605754,
+     67.47024563189741,
+     67.4278259282904,
+     67.53767761592427
+    ],
+    "serina_sangue_segmentos_uM": [
+     7.446573895495447,
+     7.9957962073378965,
+     8.693044437832167,
+     9.507326576053558,
+     10.206896823680653,
+     10.716014856814791,
+     10.95406423273186,
+     10.949631058288459
+    ],
+    "O2_consumo_pmol_passo": 0.670827514331013,
+    "O2_saida_pmol_passo": 4.063939913973162,
+    "rel_vs_phi1": {
+     "O2_consumo": 0.00019226432198049537,
+     "O2_saida": -3.172964250652832e-05,
+     "O2_foco": 0.0025312156281729337,
+     "O2_tecido_media": 0.014520104317937044,
+     "O2_sangue_max": 0.022365938478727476,
+     "serina_sangue_max": 5.292883150653793e-06
+    }
+   },
+   "aq020_pnh2": {
+    "voxels_drenados_O2": 1706,
+    "voxels_drenados_serina": 0,
+    "voxels_ocupados": 1884,
+    "lbp": {
+     "local_pool": 1,
+     "max_node_draw_pmol": 0.02179857548580724,
+     "max_roundoff_reset_pmol": 0
+    },
+    "O2_tecido_media_uM": 71.40532484673663,
+    "O2_tecido_min_uM": 65.60769132076736,
+    "O2_foco_uM": 67.02389876608441,
+    "O2_sangue_segmentos_uM": [
+     71.08513223332181,
+     69.25003495183176,
+     67.96440412844912,
+     66.79881253287172,
+     66.71287624581184,
+     67.04073676679587,
+     67.24250960659982,
+     67.53220842361625
+    ],
+    "serina_sangue_segmentos_uM": [
+     7.446573814534373,
+     7.995796123327268,
+     8.693044351215391,
+     9.507326487093001,
+     10.20689673264604,
+     10.716014764010488,
+     10.954064138456143,
+     10.949630962787143
+    ],
+    "O2_consumo_pmol_passo": 0.671156611653995,
+    "O2_saida_pmol_passo": 4.063610816649974,
+    "rel_vs_phi1": {
+     "O2_consumo": 0.0006829427596173332,
+     "O2_saida": -0.00011270694237153212,
+     "O2_foco": 0.006062933813594462,
+     "O2_tecido_media": 0.0347253189039487,
+     "O2_sangue_max": 0.05501242413219731,
+     "serina_sangue_max": 5.30375535123806e-06
+    }
+   }
+  },
+  "nota": "observacao feita depois dos bracos perf2; nao era previsao registrada",
+  "continuo": {
+   "demanda_voxel_pmol_passo_media": 0.00038382320273700816,
+   "demanda_voxel_pmol_passo_max": 0.0007495846997949255,
+   "gradiente_parede_necessario_uM_media": 5.476929262799773,
+   "gradiente_parede_necessario_uM_max": 10.696128707119373,
+   "O2_sangue_min_uM": 65.69275204602577
+  }
+ },
+ "letter": {
+  "answer_1b": "Not in our code, and checking it showed that we had never stated it. Every extracellular stock is held over the full 8,000 um3 voxel, so the implicit aqueous fraction is 1.0. With 1.59 hepatocytes per occupied voxel the cell fraction is about 0.50, and stereology puts the space of Disse at 4.9 per cent of rat liver parenchyma, the sinusoidal lumen (10.6 per cent) corresponding to our separate blood compartment (Blouin et al. 1977). Amounts and mass balances do not depend on this choice, but concentrations do, and they drive transport and both kinetic laws, so we tested it. Re-running the tumour-focus factorial with the aqueous volume at 0.5 and 0.2 of the voxel, from the same initial concentrations, changed focus serine by less than 5 parts per million in all four arms; the hepatocyte effect, and its position relative to the 12.8 uM half-saturation constant of tumour serine uptake, are unchanged. Oxygen did move, for a numerical reason that is question 1.",
+  "question_1": "Oxygen did not share that invariance. Total uptake changed by less than 0.07 per cent and venous outflow by less than 0.02 per cent, but tissue oxygen in the focus rose by 3.1 and 6.5 per cent at fractions 0.5 and 0.2. One 1.2 s step of hepatocyte demand is comparable to the oxygen a voxel holds, so a step empties 298 of the 1,884 occupied voxels at fraction 1.0, 972 at 0.5 and all of them at 0.2, and the remainder is drawn directly from the adjacent blood node; that rule conserves mass but bypasses the wall conductance. In continuous time no voxel would empty, since the wall needs at most 11 uM of gradient against blood above 65 uM. We had predicted that fraction 0.2 would make the model infeasible, and were wrong because we overlooked this rule. Serine never empties a voxel, which is why it is unaffected. We see two ways forward: keep fraction 1.0 and declare it, or take the fraction from histology, near 0.05, and sub-step oxygen transport so that no voxel empties within a step. Which would you choose, and is the space of Disse the right reference volume for a tissue compartment that excludes the sinusoid?"
+ },
+ "placar": "5/6"
+}

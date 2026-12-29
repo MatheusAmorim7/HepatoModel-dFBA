@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "lobule-aqueous-fraction-aq-2026-12-18",
+  "artifact": {
+    "path": "runs/orchestrator/aqueous_fraction_scope_2026_12_18/protocol.json",
+    "sha256": "6e9eda812bae671af1857926f918944337aa47f56a282e45c83c44044edae495"
+  },
+  "outputs": [
+    "aqueous_fraction_runs",
+    "aqueous_fraction_review"
+  ]
+}

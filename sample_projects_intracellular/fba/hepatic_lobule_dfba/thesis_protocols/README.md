@@ -14,7 +14,7 @@ pancreatic-cancer liver metastases?*). It adds to, and does not replace, the pro
 | **0. Read** | `protocols/<name>/PROTOCOL_*.md` (predictions fixed before the run), `RESULTADOS_PT.md` (results, in Portuguese), `SCORES_*.json` (numbers) | minutes | nothing |
 | **1. Smoke test** | build the engine, run a few steps of one arm, compare with the reference (`REPRODUCED`) | ~10 min the first time (the compile dominates) | Ubuntu or WSL2 |
 | **2. One full arm** | 400–600 steps of one arm (30–80 min on one core, ~1.2 GB of raw output) and its headline number | ~1 h | the same, 2 GB free disk |
-| **3. A whole protocol or all 93 arms** | the commands below in a loop | hours to days | the same |
+| **3. A whole protocol or all 97 arms** | the commands below in a loop | hours to days | the same |
 
 ### Commands (Ubuntu / WSL2)
 If you followed the PhysiCell-style tutorial of the parent folder (`make hepatic-lobule-sample && make`), your `./project` **is** this engine: from the repository
@@ -37,13 +37,14 @@ Outputs go to `thesis_protocols/work/<protocol>/out/<arm>/` (git-ignored). `run_
 | Path | Content |
 |---|---|
 | `engine/t3/` | C++ source of **the** engine (`main_t3.cpp` + local headers), with the absolute `#include` lines of our machine replaced by relative ones; nothing else differs. `bash engine/build_engine.sh t3` builds it. It runs all 14 protocols (see *One engine* below). |
+| `engine/aq/` | C++ source of the **aqueous-fraction variant** of `t3`, needed **only by protocol `aq`**: `t3` plus ONE optional attribute, `<finite_resource_control aqueous_fraction="...">` (default 1.0), which replaces the hard-coded extracellular volume of a voxel (0.008 nL) by 0.008 nL × fraction. `bash engine/build_engine.sh aq` builds it. Do **not** run `aq` arms with the `t3` engine (including `--engine ./project`): `t3` does not read the attribute and would run them at fraction 1.0. |
 | `engine/<t2,hb,kt,ts2>/` | the older versions of the same code that first ran some protocols, kept **only as provenance** (same porting; you do not need them). `engine/ORIGINAL_SHA256.json` has the hashes of our original sources and binaries. |
 | `protocols/<name>/inputs/<arm>/` | `control.xml.gz` (+ `cells.csv.gz`) of every arm, with placeholders instead of machine paths. |
 | `protocols/<name>/reference/<arm>/` | `ledger.csv.gz`, `kinetic.csv`, `summary.json` (and `rejection.json` when the engine rejected a step) **of our original runs**. |
 | `protocols/<name>/PROTOCOL_*.md`, `RESULTADOS_PT.md`, `SCORES_*.json` | protocol with the predictions registered before the run, results report, scores. `records/` has the registration records. `as_executed/` has our analysis and input-builder scripts **as they ran** (they read our folder layout; they are for reading, not for running here). |
-| `tools/` | `materialize.py`, `run_arm.py`, `verify_arm.py`, `focus_serine.py`, `replica.py` (offline transport replica used for pre-flight). |
-| `protocols.json` | protocol → engine (`t3` for all), `original_engine` (the version that first ran it), arms, source folder. |
-| `verification/` | the portability protocol PK and the engine-unification protocol UN (predictions registered before the runs) and their reports, in Portuguese. |
+| `tools/` | `materialize.py`, `run_arm.py`, `verify_arm.py`, `focus_serine.py`, `replica.py` (offline transport replica used for pre-flight), `aq_headline.py` (headline numbers of protocol `aq`: the 41-voxel core serine, which `focus_serine.py` does not compute). |
+| `protocols.json` | protocol → engine (`t3` for all but `aq`, which has its own engine `aq`), `original_engine` (the version that first ran it), arms, source folder. |
+| `verification/` | the portability protocol PK, the engine-unification protocol UN and the protocol PKAQ that added `aq` (predictions registered before the runs) and their reports, in Portuguese. |
 
 Not in the box: raw run outputs (`states.f64.gz`, `fluxes.f64.gz`, ~1.2 GB per arm; regenerate them), BioFVM/core/modules (they are in the repository root and are **not** modified), and
 the registration helper of our machine (`register_scope.py` points to a local tool).
@@ -56,6 +57,7 @@ the registration helper of our machine (`register_scope.py` points to a local to
 | Oxygen never limits; the corrected haematocrit changes only the O2 fields | `hb` (hb), `hbf` (hb) |
 | Focus serine: avascular focus, vessel versus hosts, 92% from losing the exporting hepatocytes | `t2` (t2), `t3`, `t4`, `t5` (t3) |
 | Export capacity × focus size; focus position | `sx`, `pf` (t3) |
+| The implicit aqueous fraction of 1.0 does not move the focus serine (less than 5 parts per million at 0.5 and 0.2), but it does move oxygen | `aq` (aq) |
 
 ## How to compare
 `verify_arm.py` compares your `ledger.csv` and `kinetic.csv` with the reference on the steps both runs have (so a `--steps N` smoke test is compared with the same prefix of the full reference):
@@ -76,29 +78,34 @@ Protocol UN (2026-12-17, predictions registered before the runs) tested this. It
 
 Every compared output was **bit-identical**: `ledger.csv`, `kinetic.csv` and `tumor_network.csv` as text; the decompressed `states`, `fluxes`, `vessel` and `tumor_fluxes` streams against our original runs (12.0 GB); every field of `rejection.json`
 and `summary.json`. The focus serine of the avascular 150 µm arm came out as 12.097783687609283 µM, the same digits as in `SCORES_T2.json`. That is why `protocols.json` now says `t3` for every protocol
-and keeps the historical version in `original_engine`.
+except `aq` and keeps the historical version in `original_engine`.
+
+**`aq` is the one exception.** It is not an older version of `t3` but a variant of it: the extracellular volume of a voxel, which `t3` fixes at 0.008 nL (aqueous fraction 1.0), becomes 0.008 nL × `aqueous_fraction`, in the seven places where an amount is converted into a concentration and in the two transport objects. It was generated from the sources of `engine/t3/` by asserted text substitutions (`protocols/aq/as_executed/patch_engine.py`) and shares `tumor_lp.h` and `cache_kt.h` with `t3` byte for byte. Without the attribute it is the same program as `t3`; protocol AQ (AQ-0) checked 12 output files byte for byte, and protocol PKAQ repeated the check from this package (see *Verification status*).
 
 ## Verification status (what we did and did not check)
-Checked on 2026-12-16 and 2026-12-17 on Ubuntu 24.04 (WSL2) with g++ 13.3.0, under the registered protocols PK (portability) and UN (one engine), with predictions fixed before the runs. The protocols and full reports, in Portuguese, are in `verification/`; the summary is here.
+Checked on 2026-12-16 and 2026-12-17 (protocols PK, portability, and UN, one engine) and, for the `aq` protocol added later, on 2026-12-28 (protocol PKAQ), on Ubuntu 24.04 (WSL2) with g++ 13.3.0, with predictions fixed before the runs. The protocols and full reports, in Portuguese, are in `verification/`; the summary is here.
 
 **What we verified**
 * **Sources.** In all five engine versions only the absolute `#include` lines changed (5–6 lines each); every other line is identical to the original.
 * **Engine `t3`, own protocols (HC, T3, T4, T5, SX, PF).** Rebuilt from this package with `bash engine/build_engine.sh t3`. It reproduces our original runs **exactly**: 212 steps of `sx/sx_r075_E100` (the tumour enters at step 200) and 30 steps of `hc/C3_s3_k15`
   gave a difference of 0 in every column of `ledger.csv` and `kinetic.csv` and in the full state block of the last step. The path a user follows (`build_engine.sh t3` → `run_arm.py hc C3_s3_k15 --steps 30` → `verify_arm.py`) ends in `REPRODUCED` (128 s for the run).
 * **Engine `t3`, the other 8 protocols (zu, nu, nh, kt, ap, hb, hbf, t2).** See *One engine*: 64 of 64 arms bit-identical (14 complete, 50 on 10 steps). The build is deterministic on our machine (same sha256 twice).
-* **Inputs.** All 93 packaged inputs, materialised with our original paths, give back our original `control.xml` and `cells.csv` byte for byte.
-* **Privacy.** No local paths or e-mail addresses anywhere in this folder (scan includes the contents of the `.gz` files); 18 of our scripts that point to a local registration tool were left out.
+* **Inputs.** All 93 packaged inputs of the 14 older protocols, and the 6 input files of `aq` (4 `control.xml`, 2 `cells.csv`), materialised with our original paths, give back our original files byte for byte.
+* **Engine `aq` and its 4 arms (protocol PKAQ, 2026-12-28).** `bash engine/build_engine.sh aq` builds a binary whose sha256 is identical to our sealed `native_aq`. With no `aqueous_fraction` attribute it reproduces `hc/C3_s3_k15` (30 steps, `--strict`) with a difference of 0, so it is `t3` in that case. All four arms (`aq050_perf2`, `aq050_pnh2`, `aq020_perf2`, `aq020_pnh2`) were rerun **at full length (600 steps)**:
+  `verify_arm.py` (default tolerance and `--strict`) ends in `REPRODUCED` for each, with a difference of 0 in 15 000 ledger rows and 600 kinetic rows, and `tools/aq_headline.py` gives back the sealed `serina41_uM` of each with a difference of 0 (17.384, 10.757, 17.384, 10.757 µM). `aq_headline.py` needs scipy (it imports `tools/replica.py`); with a Python lacking scipy it stops with `ModuleNotFoundError`.
+  This shows the package rebuilds and reproduces our results; it does not validate the model. The serine of the core is the same at fractions 0.5 and 0.2 for each hosts condition (17.3843 µM with the focus hosts kept, 10.7567 µM without them), which is the sealed result: serine does not depend on the aqueous fraction, oxygen does.
+* **Privacy.** No local paths or e-mail addresses anywhere in this folder (scan includes the contents of the `.gz` files); 19 of our scripts that point to a local registration tool were left out (18 earlier, plus `register_scope.py` of `aq`). In `protocols/aq/records/protocol.json` the names of two external reviewers were removed from two sentences, leaving only the date and the comment number.
 * **Integrity.** Building and checking the package changed no file of our source folders and no tracked file of the repository.
 * **Two defects found by protocol UN and fixed (2026-12-17).** (1) `engine/build_engine.sh` had lost its executable bit, so `run_arm.py` would have failed with *Permission denied*. It is now called through `bash` everywhere.
   (2) `verify_arm.py` read rejection fields that the engine does not write. It would have accepted a run rejected at the wrong step, and rejected a valid `--steps N` run of an arm rejected later. Both cases were tested before and after the fix.
 
 **What we could not verify**
 * **Other systems.** We ran everything on Ubuntu 24.04 (WSL2). Google Colab is no longer a supported route (removed 2026-12-17); macOS and native Windows are not tested.
-* **Full length of most arms.** Of the 93 arms, 4 were rerun at full length (600, 400, and two rejections at steps 53 and 81), plus the 20-step and step-0 arms. The rest were rerun on prefixes of 10, 30 or 212 steps.
+* **Full length of most arms.** Of the 93 arms of the 14 older protocols, 4 were rerun at full length (600, 400, and two rejections at steps 53 and 81), plus the 20-step and step-0 arms. The rest were rerun on prefixes of 10, 30 or 212 steps. The 4 arms of `aq` were all rerun at full length (see above), so 8 of the 97 arms have been run to the end.
   The tumour path of the `t2` arms was exercised only in `fel_avas_r150`.
 * **Other CPUs.** We tested on one machine. The compiled binary of every engine is **not** bit-identical to our original: the system g++ was updated between our original build and this one (`13.3.0-6ubuntu2~24.04.1` → `~24.04.2`), and the `.comment` section holding the compiler identification is the only structural difference. Outputs were still identical.
   On a different CPU or compiler expect agreement near 1e-9 (the default tolerance of `verify_arm.py`), not bit-identity.
-* **Size.** The package is 40.8 MB (largest file 1.1 MB); our own registered comfort bound was 40 MB, so that prediction is reported as failed. GitHub's limit is 100 MB per file.
+* **Size.** The package is 43.2 MB (largest file 1.1 MB); our own registered comfort bound for the older package was 40 MB, so that prediction was reported as failed, and adding `aq` grew it by 2.4 MB (bound for PKAQ: 5 MB). GitHub's limit is 100 MB per file.
 
 ## Known limits
 * **Exploratory.** Parameters such as the inherited transport conductances (3.504 nL/min) are not measured; see `../docs/` and each protocol.

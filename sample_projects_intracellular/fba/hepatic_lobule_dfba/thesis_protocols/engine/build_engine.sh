@@ -2,6 +2,8 @@
 # Portable build of the thesis engine. Usage:  bash engine/build_engine.sh t3 [output_binary]
 #   t3  : THE engine. It runs all 14 protocols. Protocol UN (verification/) reran with it the 64 arms first run with the older engines:
 #         bit-identical outputs (14 arms complete, 50 on their first 10 steps).
+#   aq  : t3 plus ONE optional attribute, <finite_resource_control aqueous_fraction="...">, default 1.0 (the extracellular aqueous volume of a voxel is
+#         0.008 nL x fraction; t3 hard-codes the full 0.008 nL). Needed only by protocol `aq`; at fraction 1.0 it is the same program as t3 (see README).
 #   ts2 / kt / hb / t2 : older versions of the same code (each added an optional XML feature), kept only as provenance; you do not need them.
 #   They still build (engine/build_engine.sh <ts2|kt|hb|t2>) if you want to check the history.
 # Same g++ flags and link line as the original recipe. It links against the PhysiCell objects built in the repository root

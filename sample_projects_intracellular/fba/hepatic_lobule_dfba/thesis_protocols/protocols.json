@@ -353,5 +353,24 @@
    "U100_on_hb",
    "VDP_U021_hb"
   ]
+ },
+ "aq": {
+  "title": "Extracellular aqueous fraction of the voxel (0.50 and 0.20): focus serine and oxygen",
+  "engine": "aq",
+  "original_engine": "aq",
+  "source_folder": "lobule_aqueous_fraction_2026_12_18",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "aq020_perf2",
+   "aq020_pnh2",
+   "aq050_perf2",
+   "aq050_pnh2"
+  ],
+  "arms_with_reference": [
+   "aq020_perf2",
+   "aq020_pnh2",
+   "aq050_perf2",
+   "aq050_pnh2"
+  ]
  }
 }

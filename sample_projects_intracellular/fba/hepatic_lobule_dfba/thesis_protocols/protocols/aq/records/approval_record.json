@@ -1,0 +1,15 @@
+{
+  "id": "lobule-aqueous-fraction-aq-2026-12-18",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher 2026-12-18: 'Quanto a isso, quero que faca sim, e atualize o texto posteriormente' in reply to the offer to run an aqueous-fraction sensitivity test repeating the focus factorial at fraction 0.5 before answering the reviewers' comment 1b with a number.",
+  "outputs": [
+    "aqueous_fraction_runs",
+    "aqueous_fraction_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/aqueous_fraction_scope_2026_12_18/protocol.json",
+    "sha256": "6e9eda812bae671af1857926f918944337aa47f56a282e45c83c44044edae495"
+  }
+}
