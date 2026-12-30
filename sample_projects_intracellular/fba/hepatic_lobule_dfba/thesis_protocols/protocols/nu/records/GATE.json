@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "postabsorptive-nitrogen-urea-pair-2026-12-08",
+  "artifact": {
+    "path": "runs/orchestrator/postabsorptive_nitrogen_urea_pair_scope_2026_12_08/protocol.json",
+    "sha256": "39fd9e15010d78d98ddcc54f595893c95e95a04ff9fb52e178973f2fdc9d033a"
+  },
+  "outputs": [
+    "nitrogen_urea_pair_inputs",
+    "nitrogen_urea_pair_runs",
+    "nitrogen_urea_pair_review"
+  ]
+}

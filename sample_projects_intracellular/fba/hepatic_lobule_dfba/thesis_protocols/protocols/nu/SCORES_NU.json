@@ -1,0 +1,224 @@
+{
+ "vdP_N788": {
+  "pair": "vdP",
+  "ring": "N788",
+  "g": 1.2,
+  "urea_all_hosts": 0.21,
+  "s_max": 0.09779999999999994,
+  "n_hosts": 788,
+  "total_unit_hosts": 77.06639999999996,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "sha256": "4662c6df0e58de5fbddeee532516fa60e88f15d713f9fabe2fc79f4c3fb86bd7",
+  "status": "completed",
+  "max_ledger_error_pmol": 5.6288307348495437e-14,
+  "focus_tissue_serine_uM": 8.713351197749216,
+  "crosses_K": false,
+  "uM_per_unit_host": 0.11306290676285931,
+  "tumor_uptake_pmol_h": 0.7481284533328321,
+  "tumor_fraction_of_demand": 0.4048314141411429,
+  "predicted_tissue_uM": [
+   8.477303999999995,
+   8.477303999999995
+  ],
+  "converged": 0.9987275846607447,
+  "lobule_serine_export_units": 77.06639999999994,
+  "hosts_at_task": 788,
+  "lobule_lactate_units": -4097.889112121107
+ },
+ "vdPhi_N788": {
+  "pair": "vdPhi",
+  "ring": "N788",
+  "g": 1.3,
+  "urea_all_hosts": 0.21,
+  "s_max": 0.14095000000000008,
+  "n_hosts": 788,
+  "total_unit_hosts": 111.06860000000006,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "sha256": "9c612d0a7e9bb912b04821b8b2f71704a0444a39e545bcc0be2139d8998185f3",
+  "status": "completed",
+  "max_ledger_error_pmol": 8.08242361927114e-14,
+  "focus_tissue_serine_uM": 12.748981558918187,
+  "crosses_K": false,
+  "uM_per_unit_host": 0.11478475067587221,
+  "tumor_uptake_pmol_h": 0.921849449227242,
+  "tumor_fraction_of_demand": 0.49883628204937336,
+  "predicted_tissue_uM": [
+   12.217546000000008,
+   12.217546000000008
+  ],
+  "converged": 0.9988764814254041,
+  "lobule_serine_export_units": 111.06860000000009,
+  "hosts_at_task": 788,
+  "lobule_lactate_units": -4088.5119776814195
+ },
+ "felig_N788": {
+  "pair": "felig",
+  "ring": "N788",
+  "g": 1.4,
+  "urea_all_hosts": 0.19,
+  "s_max": 0.22409999999999997,
+  "n_hosts": 788,
+  "total_unit_hosts": 176.59079999999997,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "sha256": "f78edd350a6833e3e3b565525b1ffd14ce370b351852b2930907ecdc5c28e94b",
+  "status": "completed",
+  "max_ledger_error_pmol": 7.616129948928574e-14,
+  "focus_tissue_serine_uM": 20.667311097426097,
+  "crosses_K": true,
+  "uM_per_unit_host": 0.1170350386171086,
+  "tumor_uptake_pmol_h": 1.1409903972198001,
+  "tumor_fraction_of_demand": 0.6174190461146104,
+  "predicted_tissue_uM": [
+   19.424987999999995,
+   19.424987999999995
+  ],
+  "converged": 0.9990988383549698,
+  "lobule_serine_export_units": 176.5908,
+  "hosts_at_task": 788,
+  "lobule_lactate_units": -4110.654843241731
+ },
+ "felig_N409": {
+  "pair": "felig",
+  "ring": "N409",
+  "g": 1.4,
+  "urea_all_hosts": 0.19,
+  "s_max": 0.22409999999999997,
+  "n_hosts": 409,
+  "total_unit_hosts": 91.65689999999998,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "sha256": "4eed00f30633130da729c778466b430315e233ee68efd3624513672a7bb85257",
+  "status": "completed",
+  "max_ledger_error_pmol": 7.271960811294774e-14,
+  "focus_tissue_serine_uM": 10.652401146515407,
+  "crosses_K": false,
+  "uM_per_unit_host": 0.1162203952622815,
+  "tumor_uptake_pmol_h": 0.8395026318868498,
+  "tumor_fraction_of_demand": 0.45427631595608753,
+  "predicted_tissue_uM": [
+   10.082258999999997,
+   10.082258999999997
+  ],
+  "converged": 0.9989378238143866,
+  "lobule_serine_export_units": 91.6569,
+  "hosts_at_task": 409,
+  "lobule_lactate_units": -4025.720943241731
+ },
+ "felig_N154": {
+  "pair": "felig",
+  "ring": "N154",
+  "g": 1.4,
+  "urea_all_hosts": 0.19,
+  "s_max": 0.22409999999999997,
+  "n_hosts": 154,
+  "total_unit_hosts": 34.511399999999995,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "sha256": "c1a5c5035c69f36749c0c0e978248500eab30abee6efe0256215333408c821ee",
+  "status": "completed",
+  "max_ledger_error_pmol": 7.061018436615996e-14,
+  "focus_tissue_serine_uM": 4.156503297551358,
+  "crosses_K": false,
+  "uM_per_unit_host": 0.12043855936158365,
+  "tumor_uptake_pmol_h": 0.45399001037431796,
+  "tumor_fraction_of_demand": 0.24566559002939284,
+  "predicted_tissue_uM": [
+   3.7962539999999994,
+   3.7962539999999994
+  ],
+  "converged": 0.9989166369389575,
+  "lobule_serine_export_units": 34.511399999999995,
+  "hosts_at_task": 154,
+  "lobule_lactate_units": -3968.575443241731
+ },
+ "IL8_marginal_cost_vs_D00_E0": {
+  "vdP_N788": {
+   "delta_serine": 77.06639999999994,
+   "lactate_per_serine": -0.12576516976760518,
+   "O2_per_serine": 1.258648179085732
+  },
+  "vdPhi_N788": {
+   "delta_serine": 111.06860000000009,
+   "lactate_per_serine": -0.1716903185874895,
+   "O2_per_serine": 1.0349414540427637
+  },
+  "felig_N788": {
+   "delta_serine": 176.5908,
+   "lactate_per_serine": 0.017404430135910247,
+   "O2_per_serine": 0.5901308896173696
+  },
+  "felig_N409": {
+   "delta_serine": 91.6569,
+   "lactate_per_serine": -0.8931181150437703,
+   "O2_per_serine": 0.588548595634703
+  },
+  "felig_N154": {
+   "delta_serine": 34.511399999999995,
+   "lactate_per_serine": -4.027826682161698,
+   "O2_per_serine": 0.5831011407315533
+  }
+ },
+ "coefficient_uM_per_unit_host": {
+  "vdP_N788": 0.11306290676285931,
+  "vdPhi_N788": 0.11478475067587221,
+  "felig_N788": 0.1170350386171086,
+  "felig_N409": 0.1162203952622815,
+  "felig_N154": 0.12043855936158365
+ },
+ "NU3_coefficient_range": [
+  0.11306290676285931,
+  0.12043855936158365
+ ],
+ "crosses_K": {
+  "vdP_N788": false,
+  "vdPhi_N788": false,
+  "felig_N788": true,
+  "felig_N409": false,
+  "felig_N154": false
+ },
+ "hosts_needed_by_pair": {
+  "A3": [
+   2057.206525921735,
+   2191.408282213496
+  ],
+  "vdP": [
+   1083.293824999687,
+   1153.9624389979049
+  ],
+  "vdPhi": [
+   751.6575813052095,
+   800.6919229087972
+  ],
+  "felig": [
+   472.76276700120195,
+   503.60342049975475
+  ]
+ },
+ "lobule_fraction_by_pair": {
+  "A3": [
+   0.6857355086405784,
+   0.7304694274044987
+  ],
+  "vdP": [
+   0.3610979416665624,
+   0.38465414633263495
+  ],
+  "vdPhi": [
+   0.25055252710173653,
+   0.26689730763626573
+  ],
+  "felig": [
+   0.15758758900040065,
+   0.1678678068332516
+  ]
+ },
+ "protected_changed": []
+}

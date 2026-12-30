@@ -2,6 +2,7 @@
 #include "dfba_Model.h"
 #include "dfba_intracellular.h"
 #include "dfba_lactate_rules.h"
+#include "dfba_exchange_rates.h"
 
 #include <sstream>
 #include <iostream>
@@ -197,7 +198,12 @@ int dFBAIntracellular::parse_transport_model(pugi::xml_node& node)
         exchange_flux.allow_uptake = allow_uptake;
         exchange_flux.minimum_uptake_fraction = minimum_uptake_fraction;
 
-        this->substrate_exchanges[density_name] = exchange_flux;
+        // Multiple reactions can exchange the same medium species (e.g. water).
+        const std::string exchange_key = substrate_exchanges.count(density_name)
+            ? density_name + "::" + exchange_flux.fba_flux_id : density_name;
+        if (substrate_exchanges.count(exchange_key))
+            throw std::runtime_error("Duplicate substrate/reaction mapping: " + exchange_key);
+        this->substrate_exchanges[exchange_key] = exchange_flux;
         num_exchanges++;
 		node_exchange = node_exchange.next_sibling( "exchange" ); 
 	}
@@ -523,8 +529,11 @@ void dFBAIntracellular::update_dfba_inputs( PhysiCell::Cell* pCell, PhysiCell::P
             const double concentration = std::max(0.0, pCell->nearest_density_vector()[ex.density_index]);
             // Constant capacities match the culture notebook; Vmax is physical mmol/gDW/h.
             double cap = ex.allow_uptake ? ex.Vmax.value / culture_flux_scale : 0.0;
+            int same_species_ports = 0;
+            for (const auto& other : substrate_exchanges)
+                if (other.second.density_index == ex.density_index) ++same_species_ports;
             double pool_cap = culture_pool_fraction * concentration * volume_l /
-                (count * culture_dry_mass_g * culture_flux_scale * dfba_time_step / 60.0);
+                (count * same_species_ports * culture_dry_mass_g * culture_flux_scale * dfba_time_step / 60.0);
             cap = std::min(cap, pool_cap);
             sbml_model.setReactionLowerBound(ex.fba_flux_id, -cap);
             // Preserve export-only/uptake-only directions saved in the SBML.
@@ -700,6 +709,18 @@ void dFBAIntracellular::save_fluxes_to_csv(PhysiCell::Cell* pCell, double curren
                  << ',' << sbml_model.getReaction("R_CULTURE_ATPM")->getFluxValue()
                  << ',' << culture_dry_mass_g << '\n';
         }
+        if (sbml_model.hasReaction("R_DM_IMP_MATERIAL"))
+        {
+            static bool tasks_header = false;
+            std::ofstream tasks(output_folder + "/culture_tumor_fluxes.csv",
+                tasks_header ? std::ios::app : std::ios::out);
+            if (!tasks_header) tasks << "time_min,cell_id,status,reaction,flux_normalized\n";
+            tasks_header = true;
+            tasks << std::setprecision(17);
+            for (auto reaction : sbml_model.getListOfReactions())
+                tasks << current_time << ',' << pCell->ID << ',' << last_solution_status
+                      << ',' << reaction->getId() << ',' << reaction->getFluxValue() << '\n';
+        }
         return;
     }
     static bool header_summary = false;
@@ -729,117 +750,11 @@ void dFBAIntracellular::save_fluxes_to_csv(PhysiCell::Cell* pCell, double curren
     f_summary << "," << (obj ? obj->getFluxValue() : 0.0);
 
 
-    std::vector<double> density_vector = pCell->nearest_density_vector();
-    for( auto& clamp_it : this->substrate_exchanges )
+    const std::vector<double> density_vector = pCell->nearest_density_vector();
+    for (const auto& item : substrate_exchanges)
     {
-        int clamp_index = clamp_it.second.density_index;
-        if( density_vector[clamp_index] < 0.0 )
-        {
-            density_vector[clamp_index] = 0.0;
-        }
-    }
-    double glucose_flux_for_co2 = 0.0;
-    auto glucose_exchange_for_co2 = this->substrate_exchanges.find("glucose");
-    if( glucose_exchange_for_co2 != this->substrate_exchanges.end() )
-    {
-        dFBAReaction* glucose_rxn_for_co2 = this->sbml_model.getReaction(glucose_exchange_for_co2->second.fba_flux_id);
-        if( glucose_rxn_for_co2 )
-        {
-            glucose_flux_for_co2 = glucose_rxn_for_co2->getFluxValue();
-        }
-    }
-    double oxygen_flux_for_co2 = 0.0;
-    double oxygen_conc_for_lactate = 0.0;
-    auto oxygen_exchange_for_lactate = this->substrate_exchanges.find("oxygen");
-    if( oxygen_exchange_for_lactate != this->substrate_exchanges.end() )
-    {
-        oxygen_conc_for_lactate = std::max(density_vector[oxygen_exchange_for_lactate->second.density_index], 0.0);
-        dFBAReaction* oxygen_rxn_for_co2 = this->sbml_model.getReaction(oxygen_exchange_for_lactate->second.fba_flux_id);
-        if( oxygen_rxn_for_co2 )
-        {
-            oxygen_flux_for_co2 = oxygen_rxn_for_co2->getFluxValue();
-        }
-    }
-    double lactate_conc_for_exchange = 0.0;
-    auto lactate_exchange_for_exchange = this->substrate_exchanges.find("lactate");
-    if( lactate_exchange_for_exchange != this->substrate_exchanges.end() )
-    {
-        lactate_conc_for_exchange = std::max(density_vector[lactate_exchange_for_exchange->second.density_index], 0.0);
-    }
-    const double lactate_hypoxia_threshold = lactate_oxygen_switch_mM;
-    const double lactate_anoxia_threshold = 0.02; // mM
-    double hypoxia_fraction_for_lactate = 0.0;
-    if( oxygen_conc_for_lactate < lactate_hypoxia_threshold )
-    {
-        hypoxia_fraction_for_lactate = (lactate_hypoxia_threshold - oxygen_conc_for_lactate) / (lactate_hypoxia_threshold - lactate_anoxia_threshold);
-        hypoxia_fraction_for_lactate = std::min(1.0, std::max(0.0, hypoxia_fraction_for_lactate));
-    }
-    const double oxygen_fraction_for_lactate_uptake =
-        lactate_auxiliary_uptake_oxygen_gate(oxygen_conc_for_lactate);
-    double lactate_zone_uptake_factor = 0.25;
-    if( pCell->type_name == "zone_1" )
-    {
-        lactate_zone_uptake_factor = 1.0;
-    }
-    else if( pCell->type_name == "zone_2" )
-    {
-        lactate_zone_uptake_factor = 0.5;
-    }
-    else if( pCell->type_name == "zone_3" )
-    {
-        lactate_zone_uptake_factor = 0.1;
-    }
-    for (auto& it : this->substrate_exchanges) {
-        dFBAReaction* rxn = this->sbml_model.getReaction(it.second.fba_flux_id);
-        double flux_value = rxn ? rxn->getFluxValue() : 0.0;
-        if( it.second.density_name == "CO2" && glucose_flux_for_co2 < 0.0 )
-        {
-            // Oxidative CO2 cannot exceed either glucose-derived carbon or O2-supported oxidation.
-            double co2_from_glucose = 6.0 * (-glucose_flux_for_co2);
-            double co2_from_oxygen = oxygen_flux_for_co2 < 0.0 ? -oxygen_flux_for_co2 : co2_from_glucose;
-            double max_oxidative_co2 = std::max(0.0, std::min(co2_from_glucose, co2_from_oxygen));
-            if( flux_value <= 1e-12 )
-            {
-                flux_value = max_oxidative_co2;
-            }
-            else
-            {
-                flux_value = std::min(flux_value, max_oxidative_co2);
-            }
-        }
-        if( it.second.density_name == "lactate" )
-        {
-            double lactate_release_zone_factor = 0.1;
-            if( pCell->type_name == "zone_1" )
-            {
-                lactate_release_zone_factor = 0.0;
-            }
-            else if( pCell->type_name == "zone_2" )
-            {
-                lactate_release_zone_factor = 0.25;
-            }
-            else if( pCell->type_name == "zone_3" )
-            {
-                lactate_release_zone_factor = 1.0;
-            }
-
-            double max_glycolytic_lactate = glucose_flux_for_co2 < 0.0 ? 2.0 * (-glucose_flux_for_co2) : 0.0;
-            double hypoxic_lactate_release = max_glycolytic_lactate
-                * hypoxia_fraction_for_lactate
-                * lactate_release_zone_factor;
-
-            if( hypoxic_lactate_release > 0.0 )
-            {
-                flux_value = hypoxic_lactate_release;
-            }
-            else if( std::abs(flux_value) <= 1e-12 && lactate_conc_for_exchange > 1e-12 && oxygen_fraction_for_lactate_uptake > 0.0 )
-            {
-                double lactate_Km = std::max(static_cast<double>(it.second.Km.value), 1e-12);
-                double lactate_Vmax = std::max(static_cast<double>(it.second.Vmax.value), 1.0);
-                flux_value = -lactate_Vmax * lactate_conc_for_exchange / (lactate_Km + lactate_conc_for_exchange) * oxygen_fraction_for_lactate_uptake * lactate_zone_uptake_factor;
-            }
-        }
-        f_summary << "," << flux_value;
+        dFBAReaction* rxn = sbml_model.getReaction(item.second.fba_flux_id);
+        f_summary << "," << (rxn ? rxn->getFluxValue() : 0.0);
     }
     f_summary << "\n";
     f_summary.close();
@@ -850,63 +765,20 @@ void dFBAIntracellular::save_fluxes_to_csv(PhysiCell::Cell* pCell, double curren
 
     if (!header_exchanges) {
         f_exchanges.open(path_exchanges, std::ios::out);
-        f_exchanges << "time,cell_id,cell_type,dfba_status,substrate,fba_reaction,flux_lb,flux_value,concentration_mM\n";
+        f_exchanges << "time,cell_id,cell_type,dfba_status,substrate,fba_reaction,flux_lb,flux_value,concentration_mM,dry_mass_g,applied_rate_mM_um3_min,uptake_rate,secretion_rate\n";
         header_exchanges = true;
     } else {
         f_exchanges.open(path_exchanges, std::ios::app);
     }
 
+    f_exchanges << std::setprecision(17);
+    const double logged_dry_mass_g = pCell->phenotype.volume.total
+        * (1.0 - pCell->phenotype.volume.fluid_fraction) * cell_density * 1e-12;
     for (auto& it : this->substrate_exchanges) {
         ExchangeFluxData ex = it.second;
         dFBAReaction* rxn = this->sbml_model.getReaction(ex.fba_flux_id);
-        double conc = std::max(density_vector[ex.density_index], 0.0);
-        double flux_value = rxn ? rxn->getFluxValue() : 0.0;
-        if( ex.density_name == "CO2" && glucose_flux_for_co2 < 0.0 )
-        {
-            double co2_from_glucose = 6.0 * (-glucose_flux_for_co2);
-            double co2_from_oxygen = oxygen_flux_for_co2 < 0.0 ? -oxygen_flux_for_co2 : co2_from_glucose;
-            double max_oxidative_co2 = std::max(0.0, std::min(co2_from_glucose, co2_from_oxygen));
-            if( flux_value <= 1e-12 )
-            {
-                flux_value = max_oxidative_co2;
-            }
-            else
-            {
-                flux_value = std::min(flux_value, max_oxidative_co2);
-            }
-        }
-        if( ex.density_name == "lactate" )
-        {
-            double lactate_release_zone_factor = 0.1;
-            if( pCell->type_name == "zone_1" )
-            {
-                lactate_release_zone_factor = 0.0;
-            }
-            else if( pCell->type_name == "zone_2" )
-            {
-                lactate_release_zone_factor = 0.25;
-            }
-            else if( pCell->type_name == "zone_3" )
-            {
-                lactate_release_zone_factor = 1.0;
-            }
-
-            double max_glycolytic_lactate = glucose_flux_for_co2 < 0.0 ? 2.0 * (-glucose_flux_for_co2) : 0.0;
-            double hypoxic_lactate_release = max_glycolytic_lactate
-                * hypoxia_fraction_for_lactate
-                * lactate_release_zone_factor;
-
-            if( hypoxic_lactate_release > 0.0 )
-            {
-                flux_value = hypoxic_lactate_release;
-            }
-            else if( std::abs(flux_value) <= 1e-12 && lactate_conc_for_exchange > 1e-12 && oxygen_fraction_for_lactate_uptake > 0.0 )
-            {
-                double lactate_Km = std::max(static_cast<double>(ex.Km.value), 1e-12);
-                double lactate_Vmax = std::max(static_cast<double>(ex.Vmax.value), 1.0);
-                flux_value = -lactate_Vmax * lactate_conc_for_exchange / (lactate_Km + lactate_conc_for_exchange) * oxygen_fraction_for_lactate_uptake * lactate_zone_uptake_factor;
-            }
-        }
+        const double conc = density_vector[ex.density_index];
+        const double flux_value = rxn ? rxn->getFluxValue() : 0.0;
         f_exchanges << current_time
                     << "," << pCell->ID
                     << "," << pCell->type_name
@@ -916,6 +788,10 @@ void dFBAIntracellular::save_fluxes_to_csv(PhysiCell::Cell* pCell, double curren
                     << "," << (rxn ? rxn->getLowerBound() : 0.0)
                     << "," << flux_value
                     << "," << conc
+                    << "," << logged_dry_mass_g
+                    << "," << pCell->phenotype.secretion.net_export_rates[ex.density_index]
+                    << "," << pCell->phenotype.secretion.uptake_rates[ex.density_index]
+                    << "," << pCell->phenotype.secretion.secretion_rates[ex.density_index]
                     << "\n";
     }
     f_exchanges.close();
@@ -926,13 +802,15 @@ void dFBAIntracellular::update_dfba_outputs(PhysiCell::Cell* pCell, PhysiCell::P
     if (experimental_culture)
     {
         for (const auto& item : substrate_exchanges)
+            phenotype.secretion.net_export_rates[item.second.density_index] = 0.0;
+        for (const auto& item : substrate_exchanges)
         {
             const auto& ex = item.second;
             const double flux = sbml_model.getReaction(ex.fba_flux_id)->getFluxValue();
             phenotype.secretion.secretion_rates[ex.density_index] = 0.0;
             phenotype.secretion.uptake_rates[ex.density_index] = 0.0;
-            phenotype.secretion.net_export_rates[ex.density_index] =
-                flux * culture_flux_scale * culture_dry_mass_g / 60.0 * liter_micron_cubes_conversion;
+            phenotype.secretion.net_export_rates[ex.density_index] +=
+                solved_exchange_biofvm_rate(flux * culture_flux_scale, culture_dry_mass_g);
         }
         pCell->set_internal_uptake_constants(dt);
         save_fluxes_to_csv(pCell, PhysiCell::PhysiCell_globals.current_time, PhysiCell::PhysiCell_settings.folder);
@@ -1012,200 +890,18 @@ void dFBAIntracellular::update_dfba_outputs(PhysiCell::Cell* pCell, PhysiCell::P
     
 
 
-    std::vector<double> density_vector = pCell->nearest_density_vector(); 
-    for( auto& clamp_it : this->substrate_exchanges )
+    // Apply the solved exchange flux unchanged; availability belongs in LP bounds.
+    for (const auto& item : substrate_exchanges)
     {
-        int clamp_index = clamp_it.second.density_index;
-        if( density_vector[clamp_index] < 0.0 )
-        {
-            density_vector[clamp_index] = 0.0;
-        }
+        const auto& ex = item.second;
+        const double flux = sbml_model.getReaction(ex.fba_flux_id)->getFluxValue();
+        phenotype.secretion.secretion_rates[ex.density_index] = 0.0;
+        phenotype.secretion.uptake_rates[ex.density_index] = 0.0;
+        phenotype.secretion.net_export_rates[ex.density_index] =
+            solved_exchange_biofvm_rate(flux, cell_dry_weight);
     }
-    int voxel_index = pCell->get_current_voxel_index();
-    double dV = microenvironment.voxels(voxel_index).volume;
-    double local_cell_count = 1.0;
-    if( microenvironment.agent_container && voxel_index >= 0 && voxel_index < (int) microenvironment.agent_container->agent_grid.size() )
-    {
-        local_cell_count = std::max(1.0, (double) microenvironment.agent_container->agent_grid[voxel_index].size());
-    }
-    const double substrate_availability_safety = 0.05;
-    // For each substrate exchange, scale net_export_rates by this->dfba_time_step
-    double glucose_flux_for_co2_output = 0.0;
-    auto glucose_exchange_for_co2_output = this->substrate_exchanges.find("glucose");
-    if( glucose_exchange_for_co2_output != this->substrate_exchanges.end() )
-    {
-        dFBAReaction* glucose_rxn_for_co2_output = this->sbml_model.getReaction(glucose_exchange_for_co2_output->second.fba_flux_id);
-        if( glucose_rxn_for_co2_output )
-        {
-            glucose_flux_for_co2_output = glucose_rxn_for_co2_output->getFluxValue();
-        }
-    }
-    double oxygen_flux_for_co2_output = 0.0;
-    double oxygen_conc_for_lactate_output = 0.0;
-    auto oxygen_exchange_for_lactate_output = this->substrate_exchanges.find("oxygen");
-    if( oxygen_exchange_for_lactate_output != this->substrate_exchanges.end() )
-    {
-        oxygen_conc_for_lactate_output = std::max(density_vector[oxygen_exchange_for_lactate_output->second.density_index], 0.0);
-        dFBAReaction* oxygen_rxn_for_co2_output = this->sbml_model.getReaction(oxygen_exchange_for_lactate_output->second.fba_flux_id);
-        if( oxygen_rxn_for_co2_output )
-        {
-            oxygen_flux_for_co2_output = oxygen_rxn_for_co2_output->getFluxValue();
-        }
-    }
-    double lactate_conc_for_exchange_output = 0.0;
-    auto lactate_exchange_for_exchange_output = this->substrate_exchanges.find("lactate");
-    if( lactate_exchange_for_exchange_output != this->substrate_exchanges.end() )
-    {
-        lactate_conc_for_exchange_output = std::max(density_vector[lactate_exchange_for_exchange_output->second.density_index], 0.0);
-    }
-    const double lactate_hypoxia_threshold_output = lactate_oxygen_switch_mM;
-    const double lactate_anoxia_threshold_output = 0.02; // mM
-    double hypoxia_fraction_for_lactate_output = 0.0;
-    if( oxygen_conc_for_lactate_output < lactate_hypoxia_threshold_output )
-    {
-        hypoxia_fraction_for_lactate_output = (lactate_hypoxia_threshold_output - oxygen_conc_for_lactate_output) / (lactate_hypoxia_threshold_output - lactate_anoxia_threshold_output);
-        hypoxia_fraction_for_lactate_output = std::min(1.0, std::max(0.0, hypoxia_fraction_for_lactate_output));
-    }
-    const double oxygen_fraction_for_lactate_uptake_output =
-        lactate_auxiliary_uptake_oxygen_gate(oxygen_conc_for_lactate_output);
-    double lactate_zone_uptake_factor_output = 0.25;
-    if( pCell->type_name == "zone_1" )
-    {
-        lactate_zone_uptake_factor_output = 1.0;
-    }
-    else if( pCell->type_name == "zone_2" )
-    {
-        lactate_zone_uptake_factor_output = 0.5;
-    }
-    else if( pCell->type_name == "zone_3" )
-    {
-        lactate_zone_uptake_factor_output = 0.1;
-    }
-    map<std::string, ExchangeFluxData>::iterator it;
-    for(it = this->substrate_exchanges.begin(); it != this->substrate_exchanges.end(); it++)
-    {
-        // Retrive the exchange flux and its corresponding density
-        std::string substrate_name = it->first;
-        ExchangeFluxData ex_strut = it->second;
-
-        double Vmax = ex_strut.Vmax.value;
-        double Km   = ex_strut.Km.value;
-        
-        int density_index = ex_strut.density_index;
-        std::string density_name = ex_strut.density_name;
-        std::string fba_flux_id = ex_strut.fba_flux_id;
-
-        double substrate_conc = density_vector[ex_strut.density_index]; // mM = mmol/L
-        double total_substrate = substrate_conc * (dV / 1e15); // mmol
-        
-        // pCell->custom_data[density_name + "_conc"] = substrate_conc;
-		// pCell->custom_data[density_name + "_total"] = total_substrate;
-
-
-        dFBAReaction* exchange_flux = this->sbml_model.getReaction(fba_flux_id);
-        double flux_value =  exchange_flux->getFluxValue(); // mmol/gDW/h
-        if( !ex_strut.allow_uptake && flux_value < 0.0 )
-        {
-            flux_value = 0.0;
-        }
-        if( density_name == "CO2" && glucose_flux_for_co2_output < 0.0 )
-        {
-            // Oxidative CO2 cannot exceed either glucose-derived carbon or O2-supported oxidation.
-            double co2_from_glucose = 6.0 * (-glucose_flux_for_co2_output);
-            double co2_from_oxygen = oxygen_flux_for_co2_output < 0.0 ? -oxygen_flux_for_co2_output : co2_from_glucose;
-            double max_oxidative_co2 = std::max(0.0, std::min(co2_from_glucose, co2_from_oxygen));
-            if( flux_value <= 1e-12 )
-            {
-                flux_value = max_oxidative_co2;
-            }
-            else
-            {
-                flux_value = std::min(flux_value, max_oxidative_co2);
-            }
-        }
-        if( density_name == "lactate" )
-        {
-            double lactate_release_zone_factor_output = 0.1;
-            if( pCell->type_name == "zone_1" )
-            {
-                lactate_release_zone_factor_output = 0.0;
-            }
-            else if( pCell->type_name == "zone_2" )
-            {
-                lactate_release_zone_factor_output = 0.25;
-            }
-            else if( pCell->type_name == "zone_3" )
-            {
-                lactate_release_zone_factor_output = 1.0;
-            }
-
-            double max_glycolytic_lactate_output = glucose_flux_for_co2_output < 0.0 ? 2.0 * (-glucose_flux_for_co2_output) : 0.0;
-            double hypoxic_lactate_release_output = max_glycolytic_lactate_output
-                * hypoxia_fraction_for_lactate_output
-                * lactate_release_zone_factor_output;
-
-            if( hypoxic_lactate_release_output > 0.0 )
-            {
-                flux_value = hypoxic_lactate_release_output;
-            }
-            else if( std::abs(flux_value) <= 1e-12 && lactate_conc_for_exchange_output > 1e-12 && oxygen_fraction_for_lactate_uptake_output > 0.0 )
-            {
-                double lactate_Km = std::max(static_cast<double>(ex_strut.Km.value), 1e-12);
-                double lactate_Vmax = std::max(static_cast<double>(ex_strut.Vmax.value), 1.0);
-                flux_value = -lactate_Vmax * lactate_conc_for_exchange_output / (lactate_Km + lactate_conc_for_exchange_output) * oxygen_fraction_for_lactate_uptake_output * lactate_zone_uptake_factor_output;
-            }
-        }
-        // std::cout << "Exchange flux : " << fba_flux_id << " Flux value (mmol/gDW/h): " << flux_value << std::endl;
-        
-        // pCell->custom_data[fba_flux_id] = flux_value;
-
-        // Rescaling FBA exchanges flux into net_export_rates
-        // Net export rates are expressed in substance/time
-        // flux_value: mmol/gDW/h --> mmol/min
-        // flux_value: mmol/gDW/h; cell_dry_weight was already converted from pg to g above.
-        // net_export_rate (mmol/min) = flux_value / 60 * cell_dry_weight_gDW.
-        //double net_export_rate = flux_value * cell_dry_weight * hours_to_minutes; // mmol/min
-        double cell_dry_weight_g = cell_dry_weight;
-        double net_export_rate_mmol_per_min = flux_value * cell_dry_weight_g * hours_to_minutes; // mmol/min
-        
- 
-        /*
-        double substrate_conc = density_vector[ex_strut.density_index]; // mM = mmol/L
-        std::cout << " Cell Type: " << pCell->type_name << std::endl;
-        std::cout << "\tSubstrate: " << substrate_name << std::endl;
-        std::cout << "\tconcentration: " << substrate_conc << std::endl;
-        std::cout << "\tKm: " << Km << std::endl;
-        std::cout << "\tVmax: " << Vmax << std::endl;
-        std::cout << "\tTotal substrate: " << total_substrate << std::endl;
-        std::cout << "\tConsumption: " << substrate_consumption << std::endl;
-        std::cout << "\tNet export rate: " << net_export_rate << std::endl;
-        std::cout << "\tFBA Flux " << flux_value << std::endl;
-        std::cout << "\tFBA growth rate " << fba_growth_rate << std::endl;
-        if (substrate_name == "lactate" && flux_value > 1.0){
-       }
-        */
-
-        // correct scaling that takes into account the volume units (liter to um3) in BioFVM 
-        net_export_rate_mmol_per_min *= liter_micron_cubes_conversion; // BioFVM units: mM*um3/min
-
-        if( net_export_rate_mmol_per_min < 0.0 )
-        {
-            double safe_substrate_conc = std::max(substrate_conc, 0.0);
-            double max_removal_rate = substrate_availability_safety * safe_substrate_conc * dV / std::max(this->dfba_time_step, 1e-12) / local_cell_count;
-            net_export_rate_mmol_per_min = std::max(net_export_rate_mmol_per_min, -max_removal_rate);
-        }
-
-        // std::cout << "New net export rate for substrate " << substrate_name << ": " << net_export_rate_mmol_per_min << " mmol/min" << std::endl;
-        phenotype.secretion.net_export_rates[density_index] = net_export_rate_mmol_per_min;
-
-        // phenotype.secretion.net_export_rates[density_index] = net_export_rate;
-        pCell->set_internal_uptake_constants(this->dfba_time_step); // Update internal uptake constants based on the new volume and rates
-        if (default_microenvironment_options.track_internalized_substrates_in_each_agent)
-        {
-            phenotype.molecular.internalized_total_substrates[density_index] = 0;
-        }
-    }
-
+    // BioFVM applies this cached amount each diffusion step, not each FBA solve.
+    pCell->set_internal_uptake_constants(dt);
     save_fluxes_to_csv(
         pCell,
         PhysiCell::PhysiCell_globals.current_time,

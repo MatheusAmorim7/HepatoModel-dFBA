@@ -1,0 +1,128 @@
+{
+ "U045_on_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U045_on/control.xml",
+  "rotulo": "U045_on",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U060_on_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_on/control.xml",
+  "rotulo": "U060_on",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U060_off_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_off/control.xml",
+  "rotulo": "U060_off",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U080_on_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U080_on/control.xml",
+  "rotulo": "U080_on",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U100_on_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U100_on/control.xml",
+  "rotulo": "U100_on",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U100_off_hb": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U100_off/control.xml",
+  "rotulo": "U100_off",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "FEL_U021_hb": {
+  "origem": "notebooks/lobule_assumption_propagation_2026_12_08/inputs/FEL_U021/control.xml",
+  "rotulo": "FEL_U021",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "VDP_U021_hb": {
+  "origem": "notebooks/lobule_assumption_propagation_2026_12_08/inputs/VDP_U021/control.xml",
+  "rotulo": "VDP_U021",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "S_Ex_hb": {
+  "origem": "notebooks/lobule_serine_kinetic_exchange_2026_12_08/inputs/S_Ex/control.xml",
+  "rotulo": "S_Ex",
+  "Hct": 0.421,
+  "o2_buffer_flow": 185.58272714080113,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.7204112480334726
+ },
+ "U060_on_hb036": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_on/control.xml",
+  "rotulo": "U060_on",
+  "Hct": 0.36,
+  "o2_buffer_flow": 167.89437346019352,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.557313392740859
+ },
+ "U060_on_hb0485": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U060_on/control.xml",
+  "rotulo": "U060_on",
+  "Hct": 0.485,
+  "o2_buffer_flow": 208.64543497965795,
+  "steps": 400,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.933064062064523
+ },
+ "PAR20NH_hb_default": {
+  "origem": "notebooks/lobule_nitrogen_high_urea_2026_12_08/inputs/U045_on/control.xml",
+  "rotulo": "U045_on",
+  "Hct": null,
+  "o2_buffer_flow": null,
+  "steps": 20,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": null
+ },
+ "PAR20_hb_default": {
+  "origem": "notebooks/lobule_assumption_propagation_2026_12_08/inputs/FEL_U021/control.xml",
+  "rotulo": "FEL_U021",
+  "Hct": null,
+  "o2_buffer_flow": null,
+  "steps": 20,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": null
+ },
+ "PAR20_hb_equal": {
+  "origem": "notebooks/lobule_assumption_propagation_2026_12_08/inputs/FEL_U021/control.xml",
+  "rotulo": "FEL_U021",
+  "Hct": "equal",
+  "o2_buffer_flow": 107.45239901452385,
+  "steps": 20,
+  "linhas_alteradas": 1,
+  "fator_entrega_Hb": 1.0
+ }
+}

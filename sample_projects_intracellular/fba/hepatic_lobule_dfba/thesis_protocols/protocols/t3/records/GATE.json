@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "tumour-t3-vessel-deconfound-forced-ocr-2026-12-11",
+  "artifact": {
+    "path": "runs/orchestrator/tumour_t3_scope_2026_12_11/protocol.json",
+    "sha256": "5715935284abe0ed1418352fb20dd17d8faf21df31426e76d51685979101cee5"
+  },
+  "outputs": [
+    "tumour_t3_engine",
+    "tumour_t3_runs",
+    "tumour_t3_review"
+  ]
+}

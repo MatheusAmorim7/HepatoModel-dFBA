@@ -1,0 +1,482 @@
+{
+ "hc": {
+  "title": "Enzyme zonation on the calibrated lobule (PEPCK, FBP1, G6Pase; glucose emergent)",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_zonation_per_enzyme_calibrated_2026_12_14",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "C0_uniform_k15",
+   "C3_s3_k10",
+   "C3_s3_k15",
+   "H1_central_k15",
+   "H2_menosDP_k15",
+   "H3_maisDP_k15",
+   "H4_central_k10",
+   "PAR20_base"
+  ],
+  "arms_with_reference": [
+   "C0_uniform_k15",
+   "C3_s3_k10",
+   "C3_s3_k15",
+   "H1_central_k15",
+   "H2_menosDP_k15",
+   "H3_maisDP_k15",
+   "H4_central_k10",
+   "PAR20_base"
+  ]
+ },
+ "t3": {
+  "title": "Tumour focus: deconfounding oxygen, vessel and host loss (avascular 75/150 um)",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_tumor_t3_2026_12_11",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "PAR_t3",
+   "d98_pnh_r075",
+   "d98_pnh_r150",
+   "fel_avas_r075_dt005",
+   "fel_avas_r075_ocr",
+   "fel_avas_r150_ocr",
+   "fel_pnh_r075",
+   "fel_pnh_r150"
+  ],
+  "arms_with_reference": [
+   "PAR_t3",
+   "d98_pnh_r075",
+   "d98_pnh_r150",
+   "fel_avas_r075_dt005",
+   "fel_avas_r075_ocr",
+   "fel_avas_r150_ocr",
+   "fel_pnh_r075",
+   "fel_pnh_r150"
+  ]
+ },
+ "t4": {
+  "title": "2x2 factorial: hepatocytes in the focus x tumour density (fixed serine task)",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_tumor_t4_2026_12_11",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "fel_perf4_r075",
+   "fel_perf4_r150",
+   "fel_pnh2_r075",
+   "fel_pnh2_r150"
+  ],
+  "arms_with_reference": [
+   "fel_perf4_r075",
+   "fel_perf4_r150",
+   "fel_pnh2_r075",
+   "fel_pnh2_r150"
+  ]
+ },
+ "t5": {
+  "title": "T4 factorial under the kinetic serine-exchange law",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_tumor_t5_2026_12_11",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "kin_perf2_r150",
+   "kin_perf4_r150",
+   "kin_pnh2_r150",
+   "kin_pnh4_r150"
+  ],
+  "arms_with_reference": [
+   "kin_perf2_r150",
+   "kin_perf4_r150",
+   "kin_pnh2_r150",
+   "kin_pnh4_r150"
+  ]
+ },
+ "sx": {
+  "title": "Serine export capacity x focus size",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_serine_export_sx_2026_12_16",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "sx_r075_E075",
+   "sx_r075_E100",
+   "sx_r150_E075"
+  ],
+  "arms_with_reference": [
+   "sx_r075_E075",
+   "sx_r075_E100",
+   "sx_r150_E075"
+  ]
+ },
+ "pf": {
+  "title": "Focus position (periportal vs pericentral)",
+  "engine": "unified",
+  "original_engine": "t3",
+  "source_folder": "lobule_focus_position_pf_2026_12_16",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "pf_pc_r075",
+   "pf_pp_r075"
+  ],
+  "arms_with_reference": [
+   "pf_pc_r075",
+   "pf_pp_r075"
+  ]
+ },
+ "zu": {
+  "title": "Urea zonation (NAGS/CPS1/OTC/ASL pericentral, ASS1 periportal)",
+  "engine": "unified",
+  "original_engine": "ts2",
+  "source_folder": "lobule_urea_zonation_2026_12_08",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "ASS1_060",
+   "ASS1_on",
+   "CPS1_on",
+   "NAGS_off",
+   "NAGS_on",
+   "UNI_off",
+   "UNIg_on"
+  ],
+  "arms_with_reference": [
+   "ASS1_060",
+   "ASS1_on",
+   "CPS1_on",
+   "NAGS_off",
+   "NAGS_on",
+   "UNI_off",
+   "UNIg_on"
+  ]
+ },
+ "nu": {
+  "title": "Nitrogen-urea pair: nitrogen supply that decides feasibility",
+  "engine": "unified",
+  "original_engine": "ts2",
+  "source_folder": "lobule_nitrogen_urea_pair_2026_12_08",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "felig_N154",
+   "felig_N409",
+   "felig_N788",
+   "vdP_N788",
+   "vdPhi_N788"
+  ],
+  "arms_with_reference": [
+   "felig_N154",
+   "felig_N409",
+   "felig_N788",
+   "vdP_N788",
+   "vdPhi_N788"
+  ]
+ },
+ "hb": {
+  "title": "Haematocrit-corrected O2 rerun of the DS/IL/NU arms",
+  "engine": "unified",
+  "original_engine": "hb",
+  "source_folder": "lobule_hb_rerun_ds_il_nu_2026_12_09",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "D15_E0_hb",
+   "D15_Ec_hb",
+   "D98_E0_hb",
+   "D98_Ec_hb",
+   "N788_q05_hb",
+   "PAR20DS_default",
+   "PAR20NU_default",
+   "felig_N788_hb",
+   "vdPhi_N788_hb"
+  ],
+  "arms_with_reference": [
+   "D15_E0_hb",
+   "D15_Ec_hb",
+   "D98_E0_hb",
+   "D98_Ec_hb",
+   "N788_q05_hb",
+   "PAR20DS_default",
+   "PAR20NU_default",
+   "felig_N788_hb",
+   "vdPhi_N788_hb"
+  ]
+ },
+ "kt": {
+  "title": "Kinetic serine exchange (law J = E - P*C) and the 1-uM-assay density interval",
+  "engine": "unified",
+  "original_engine": "kt",
+  "source_folder": "lobule_serine_kinetic_exchange_2026_12_08",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "N_E0",
+   "N_Em",
+   "S_E0",
+   "S_E141",
+   "S_Em",
+   "S_Ex"
+  ],
+  "arms_with_reference": [
+   "N_E0",
+   "N_Em",
+   "S_E0",
+   "S_E141",
+   "S_Em",
+   "S_Ex"
+  ]
+ },
+ "t2": {
+  "title": "Tumour network (MCF7 core) in the lobule: parity, glucose control, avascular vs perfused foci (75/150 um)",
+  "engine": "unified",
+  "original_engine": "t2",
+  "source_folder": "lobule_tumor_network_2026_12_10",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "PAR20_t2",
+   "d98_avas_r075",
+   "d98_avas_r150",
+   "d98_perf_r075",
+   "d98_perf_r150",
+   "fel_avas_r075",
+   "fel_avas_r150",
+   "fel_glc_ctrl",
+   "fel_perf_r075",
+   "fel_perf_r150"
+  ],
+  "arms_with_reference": [
+   "PAR20_t2",
+   "d98_avas_r075",
+   "d98_avas_r150",
+   "d98_perf_r075",
+   "d98_perf_r150",
+   "fel_avas_r075",
+   "fel_avas_r150",
+   "fel_glc_ctrl",
+   "fel_perf_r075",
+   "fel_perf_r150"
+  ]
+ },
+ "nh": {
+  "title": "High urea load: where the engine rejects the step (uniform task vs zonated profiles)",
+  "engine": "unified",
+  "original_engine": "ts2",
+  "source_folder": "lobule_nitrogen_high_urea_2026_12_08",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "U045_on",
+   "U060_off",
+   "U060_on",
+   "U080_on",
+   "U100_off",
+   "U100_on"
+  ],
+  "arms_with_reference": [
+   "U045_on",
+   "U060_off",
+   "U060_on",
+   "U080_on",
+   "U100_off",
+   "U100_on"
+  ]
+ },
+ "ap": {
+  "title": "Assumption propagation: arteriovenous nitrogen budget, per-host vs shared stock",
+  "engine": "unified",
+  "original_engine": "kt",
+  "source_folder": "lobule_assumption_propagation_2026_12_08",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "FEL_U019",
+   "FEL_U021",
+   "FEL_U021_Em",
+   "FEL_U021_NAGS",
+   "LO_U019",
+   "VDP_U019",
+   "VDP_U021"
+  ],
+  "arms_with_reference": [
+   "FEL_U019",
+   "FEL_U021",
+   "FEL_U021_Em",
+   "FEL_U021_NAGS",
+   "LO_U019",
+   "VDP_U019",
+   "VDP_U021"
+  ]
+ },
+ "hbf": {
+  "title": "Haematocrit flow correction (O2 buffer x1.72): parity arms and urea/N arms",
+  "engine": "unified",
+  "original_engine": "hb",
+  "source_folder": "lobule_hb_flow_correction_2026_12_09",
+  "foreign_output_path_normalised": {
+   "FEL_U021_hb": "lobule_assumption_propagation_2026_12_08",
+   "PAR20NH_hb_default": "lobule_nitrogen_high_urea_2026_12_08",
+   "PAR20_hb_default": "lobule_assumption_propagation_2026_12_08",
+   "PAR20_hb_equal": "lobule_assumption_propagation_2026_12_08",
+   "S_Ex_hb": "lobule_serine_kinetic_exchange_2026_12_08",
+   "U045_on_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "U060_off_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "U060_on_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "U060_on_hb036": "lobule_nitrogen_high_urea_2026_12_08",
+   "U060_on_hb0485": "lobule_nitrogen_high_urea_2026_12_08",
+   "U080_on_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "U100_off_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "U100_on_hb": "lobule_nitrogen_high_urea_2026_12_08",
+   "VDP_U021_hb": "lobule_assumption_propagation_2026_12_08"
+  },
+  "arms": [
+   "FEL_U021_hb",
+   "PAR20NH_hb_default",
+   "PAR20_hb_default",
+   "PAR20_hb_equal",
+   "S_Ex_hb",
+   "U045_on_hb",
+   "U060_off_hb",
+   "U060_on_hb",
+   "U060_on_hb036",
+   "U060_on_hb0485",
+   "U080_on_hb",
+   "U100_off_hb",
+   "U100_on_hb",
+   "VDP_U021_hb"
+  ],
+  "arms_with_reference": [
+   "FEL_U021_hb",
+   "PAR20NH_hb_default",
+   "PAR20_hb_default",
+   "PAR20_hb_equal",
+   "S_Ex_hb",
+   "U045_on_hb",
+   "U060_off_hb",
+   "U060_on_hb",
+   "U060_on_hb036",
+   "U060_on_hb0485",
+   "U080_on_hb",
+   "U100_off_hb",
+   "U100_on_hb",
+   "VDP_U021_hb"
+  ]
+ },
+ "aq": {
+  "title": "Extracellular aqueous fraction of the voxel (0.50 and 0.20): focus serine and oxygen",
+  "engine": "unified",
+  "original_engine": "aq",
+  "source_folder": "lobule_aqueous_fraction_2026_12_18",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "aq020_perf2",
+   "aq020_pnh2",
+   "aq050_perf2",
+   "aq050_pnh2"
+  ],
+  "arms_with_reference": [
+   "aq020_perf2",
+   "aq020_pnh2",
+   "aq050_perf2",
+   "aq050_pnh2"
+  ]
+ },
+ "aqd": {
+  "title": "Space of Disse (phi=0.049) monolithic O2 without gw bypass + dual portal-arterial O2 band",
+  "engine": "unified",
+  "original_engine": "aqd",
+  "source_folder": "gemini_aq_disse_portal_o2_2026_12_29",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "aqd_par30",
+   "aqd100_perf2",
+   "aqd049_perf2",
+   "aqd049_pnh2",
+   "aqd049_dual083_perf2",
+   "aqd049_dual075_perf2",
+   "aqd049_dual089_perf2"
+  ],
+  "arms_with_reference": [
+   "aqd_par30",
+   "aqd100_perf2",
+   "aqd049_perf2",
+   "aqd049_pnh2",
+   "aqd049_dual083_perf2",
+   "aqd049_dual075_perf2",
+   "aqd049_dual089_perf2"
+  ]
+ },
+ "nr": {
+  "title": "Enterohepatic urea recycling cancellation (r=0.30) + endogenous saturable serine export under human urea zonation",
+  "engine": "unified",
+  "original_engine": "nr",
+  "source_folder": "gemini_nitrogen_recycling_saturation_2026_12_29",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "nr_par30",
+   "nr_ctrl_t5",
+   "nr_fel_uni_perf2",
+   "nr_fel_rec30_perf2",
+   "nr_vdp_uni_perf2",
+   "nr_fel_ass1_perf2",
+   "nr_fel_ass1_pnh2",
+   "nr_fel_cps1_perf2",
+   "nr_fel_nags_perf2"
+  ],
+  "arms_with_reference": [
+   "nr_par30",
+   "nr_ctrl_t5",
+   "nr_fel_uni_perf2",
+   "nr_fel_rec30_perf2",
+   "nr_vdp_uni_perf2",
+   "nr_fel_ass1_perf2",
+   "nr_fel_ass1_pnh2",
+   "nr_fel_cps1_perf2",
+   "nr_fel_nags_perf2"
+  ]
+ },
+ "pz": {
+  "title": "Co-moving paracrine halo (CXCL5->PHGDH, 244 um) x radial lobule position (PP/MZ/PC) x human urea zonation (UNI/ASS1/CPS1)",
+  "engine": "unified",
+  "original_engine": "pz",
+  "source_folder": "gemini_paracrine_zonal_niche_2026_12_29",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "pz_uni_pp",
+   "pz_uni_mz",
+   "pz_uni_pc",
+   "pz_ass1_pp",
+   "pz_ass1_pc",
+   "pz_cps1_pp",
+   "pz_cps1_pc"
+  ],
+  "arms_with_reference": [
+   "pz_uni_pp",
+   "pz_uni_mz",
+   "pz_uni_pc",
+   "pz_ass1_pp",
+   "pz_ass1_pc",
+   "pz_cps1_pp",
+   "pz_cps1_pc"
+  ]
+ },
+ "tb": {
+  "title": "Isogenic tumour biosynthesis (PHGDH-WT vs PHGDH-KO), staged self-starvation (r=70->110->150 um), d98 rescue, and Grimes 2014 check",
+  "engine": "unified",
+  "original_engine": "tb",
+  "source_folder": "gemini_tumor_biosynthesis_validation_2026_12_29",
+  "foreign_output_path_normalised": {},
+  "arms": [
+   "tb_par30",
+   "tb_ko_noind_r070_sg",
+   "tb_ko_ass1_r070_sg",
+   "tb_ko_ass1_r110_sg",
+   "tb_ko_ass1_r150_sg",
+   "tb_wt_ass1_r150_sg",
+   "tb_ko_d98_r150_noind",
+   "tb_wt_freelac_r150_sg"
+  ],
+  "arms_with_reference": [
+   "tb_par30",
+   "tb_ko_noind_r070_sg",
+   "tb_ko_ass1_r070_sg",
+   "tb_ko_ass1_r110_sg",
+   "tb_ko_ass1_r150_sg",
+   "tb_wt_ass1_r150_sg",
+   "tb_ko_d98_r150_noind",
+   "tb_wt_freelac_r150_sg"
+  ]
+ }
+}

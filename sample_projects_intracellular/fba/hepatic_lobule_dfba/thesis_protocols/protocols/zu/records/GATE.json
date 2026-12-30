@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "postabsorptive-human-urea-zonation-2026-12-08",
+  "artifact": {
+    "path": "runs/orchestrator/postabsorptive_human_urea_zonation_scope_2026_12_08/protocol.json",
+    "sha256": "b3ad774c85c4f88ea9821a5a7a385cd0cf900fa1cffbdcb090ee86ecb850963c"
+  },
+  "outputs": [
+    "urea_zonation_inputs",
+    "urea_zonation_runs",
+    "urea_zonation_review"
+  ]
+}

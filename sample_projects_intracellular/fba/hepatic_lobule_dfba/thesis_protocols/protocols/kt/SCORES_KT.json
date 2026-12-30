@@ -1,0 +1,315 @@
+{
+ "arms": {
+  "N_E0": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.0,
+   "Cin": 0.0982,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 73.05605339097588,
+   "previsao_uM": 73.05605339096572,
+   "cruza_K": true,
+   "replica_erro_bloco1": 1.1297386637298956e-16,
+   "replica_erro_bloco2": 1.1297386637298956e-16,
+   "replica_erro_J": 2.901856532844249e-11,
+   "max_ledger_error_pmol": 7.005507285384738e-14,
+   "tumor_pmol_h": 1.5723661303626477,
+   "J_lobulo": -187.94347271300126,
+   "J_anel_medio": -0.06127718342712132,
+   "J_anel_min": -0.06256637363876186,
+   "J_anel_max": -0.06014161573173519,
+   "captacao_por_segmento": [
+    0.06405921239992515,
+    0.06334251473507976,
+    0.06263716911952005,
+    0.06202085010752058,
+    0.06148761510538758,
+    0.06102330093077317,
+    0.060667980646760246,
+    0.06049985264860657
+   ],
+   "razao_seg0_seg7": 1.0588325358739623,
+   "monotona_decrescente": true,
+   "lactato_lobulo": -3276.839613021272,
+   "O2_lobulo": -18665.113427713735,
+   "fracao_demanda": 0.8508474731399609
+  },
+  "N_Em": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.016,
+   "Cin": 0.0982,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 74.33902348083257,
+   "previsao_uM": 74.33902348082232,
+   "cruza_K": true,
+   "replica_erro_bloco1": 1.1373280789372942e-16,
+   "replica_erro_bloco2": 1.1373280789372942e-16,
+   "replica_erro_J": 2.921751729445532e-11,
+   "max_ledger_error_pmol": 6.672440377997191e-14,
+   "tumor_pmol_h": 1.5764293818208202,
+   "J_lobulo": -177.67841181581906,
+   "J_anel_medio": -0.04624184858478455,
+   "J_anel_min": -0.04739568695291179,
+   "J_anel_max": -0.0452137948550805,
+   "captacao_por_segmento": [
+    0.06471178887080559,
+    0.06403689172376918,
+    0.0620688259892462,
+    0.05719489428628766,
+    0.0528715380317439,
+    0.0473780263227855,
+    0.0456955233974889,
+    0.04555157063485638
+   ],
+   "razao_seg0_seg7": 1.420626950265633,
+   "monotona_decrescente": true,
+   "lactato_lobulo": -3287.104673918454,
+   "O2_lobulo": -18665.13810334089,
+   "fracao_demanda": 0.8530462022839935
+  },
+  "S_E0": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.0,
+   "Cin": 0.0,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 0.0,
+   "previsao_uM": 0.0,
+   "cruza_K": false,
+   "replica_erro_bloco1": 0.0,
+   "replica_erro_bloco2": 0.0,
+   "replica_erro_J": 0.0,
+   "max_ledger_error_pmol": 5.906386491005833e-14,
+   "tumor_pmol_h": 0.0,
+   "J_lobulo": 0.0,
+   "J_anel_medio": 0.0,
+   "J_anel_min": 0.0,
+   "J_anel_max": 0.0,
+   "captacao_por_segmento": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "razao_seg0_seg7": null,
+   "monotona_decrescente": null,
+   "lactato_lobulo": -3464.783085734273,
+   "O2_lobulo": -18665.565214907758,
+   "fracao_demanda": null
+  },
+  "S_Em": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.016,
+   "Cin": 0.0,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 1.1271096043852786,
+   "previsao_uM": 1.127109604385205,
+   "cruza_K": false,
+   "replica_erro_bloco1": 9.791700870259712e-19,
+   "replica_erro_bloco2": 9.791700870259712e-19,
+   "replica_erro_J": 2.504663143554353e-13,
+   "max_ledger_error_pmol": 7.227551890309769e-14,
+   "tumor_pmol_h": 0.14946282603262598,
+   "J_lobulo": 10.447766152721838,
+   "J_anel_medio": 0.015117543982887565,
+   "J_anel_min": 0.01504564826136712,
+   "J_anel_max": 0.015246936852344982,
+   "captacao_por_segmento": [
+    0.0006041102102850198,
+    0.0006428009056413046,
+    -0.0006243925943192442,
+    -0.004888166355919065,
+    -0.008687093703788958,
+    -0.01373029918581927,
+    -0.015071503264668067,
+    -0.015053512916206482
+   ],
+   "razao_seg0_seg7": -0.04013084611198227,
+   "monotona_decrescente": false,
+   "lactato_lobulo": -3475.230851886995,
+   "O2_lobulo": -18672.835267323037,
+   "fracao_demanda": 0.08087815261505735
+  },
+  "S_E141": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.141,
+   "Cin": 0.0,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 10.453648259990675,
+   "previsao_uM": 10.453648259989983,
+   "cruza_K": false,
+   "replica_erro_bloco1": 8.78881386071062e-18,
+   "replica_erro_bloco2": 8.78881386071062e-18,
+   "replica_erro_J": 2.0889956431346945e-12,
+   "max_ledger_error_pmol": 5.6066262743570405e-14,
+   "tumor_pmol_h": 0.8307136041376021,
+   "J_lobulo": 91.46021083481682,
+   "J_anel_medio": 0.13294852917110148,
+   "J_anel_min": 0.13221953366280134,
+   "J_anel_max": 0.13416299006602334,
+   "captacao_por_segmento": [
+    0.005485712513588967,
+    0.005837071228388365,
+    -0.005315114931104933,
+    -0.042869020873837343,
+    -0.07631762237218444,
+    -0.12071403676949118,
+    -0.13248645809267132,
+    -0.13230706239925363
+   ],
+   "razao_seg0_seg7": -0.04146197802378169,
+   "monotona_decrescente": false,
+   "lactato_lobulo": -3556.24329656909,
+   "O2_lobulo": -18729.499375437812,
+   "fracao_demanda": 0.44952034855930845
+  },
+  "S_Ex": {
+   "status": "completed",
+   "steps": 400,
+   "E": 0.1709,
+   "Cin": 0.0,
+   "P": 0.82629,
+   "g": 2.4818076477404403,
+   "foco_uM": 12.76077341234538,
+   "previsao_uM": 12.760773412344548,
+   "cruza_K": true,
+   "replica_erro_bloco1": 1.0679391398982219e-17,
+   "replica_erro_bloco2": 1.0679391398982219e-17,
+   "replica_erro_J": 2.4016344468691386e-12,
+   "max_ledger_error_pmol": 5.4622972811557695e-14,
+   "tumor_pmol_h": 0.922564776312702,
+   "J_lobulo": 110.74906561158164,
+   "J_anel_medio": 0.16109350762291416,
+   "J_anel_min": 0.16019341363375755,
+   "J_anel_max": 0.1625783647377563,
+   "captacao_por_segmento": [
+    0.006677085129365739,
+    0.007104754475094016,
+    -0.006409734765649886,
+    -0.0519236279438735,
+    -0.09246012575386733,
+    -0.1462629783876646,
+    -0.1605236842992577,
+    -0.1603026543247876
+   ],
+   "razao_seg0_seg7": -0.04165299169555461,
+   "monotona_decrescente": false,
+   "lactato_lobulo": -3575.5321513458543,
+   "O2_lobulo": -18743.033953175414,
+   "fracao_demanda": 0.49922336380557464
+  }
+ },
+ "scores": {
+  "KT0": {
+   "veredito": "VERIFICADA ANTES DO REGISTRO",
+   "nota": "10/12 arquivos identicos ao ZU; profile.json (tempo) e summary.json (peak_RSS_kB) diferem"
+  },
+  "KT1": {
+   "veredito": "PASSOU",
+   "pior_erro_pmol": 1.1373280789372942e-16,
+   "limite": 1e-09
+  },
+  "KT2": {
+   "veredito": "PASSOU",
+   "completados": 6,
+   "de": 6,
+   "rejeitados": []
+  },
+  "KT3": {
+   "veredito": "PASSOU",
+   "desvio_pct": {
+    "N_E0": 1.3908171396822179e-11,
+    "N_Em": 1.3782836752360451e-11,
+    "S_Em": 6.540518202337667e-12,
+    "S_E141": 6.6271520730004125e-12,
+    "S_Ex": 6.514769708512325e-12
+   },
+   "banda_pct": 2
+  },
+  "KT4": {
+   "veredito": "PASSOU",
+   "S_Em_uM": 1.1271096043852786,
+   "S_Em_cruza": false,
+   "S_Ex_uM": 12.76077341234538,
+   "S_Ex_cruza": true,
+   "K_uM": 12.76,
+   "E_necessario": {
+    "normal|lo": 0.0,
+    "normal|mid": 0.0,
+    "normal|hi": 0.0,
+    "-SG|lo": 0.16122220672250884,
+    "-SG|mid": 0.17089014887130033,
+    "-SG|hi": 0.18178160270604915
+   },
+   "vezes_o_medido": "10,1-11,4x"
+  },
+  "KT5": {
+   "veredito": "PASSOU",
+   "cinetico_uM": 10.453648259990675,
+   "ZU_tarefa_fixada_uM": 12.754,
+   "superestimativa": 1.2200525292986446,
+   "banda": [
+    1.2,
+    1.24
+   ]
+  },
+  "KT6": {
+   "veredito": "PASSOU",
+   "razao_seg0_seg7": 1.0588325358739623,
+   "monotona": true,
+   "por_segmento": [
+    0.06405921239992515,
+    0.06334251473507976,
+    0.06263716911952005,
+    0.06202085010752058,
+    0.06148761510538758,
+    0.06102330093077317,
+    0.060667980646760246,
+    0.06049985264860657
+   ],
+   "nota": "com a tarefa fixada era exatamente zero por construcao"
+  },
+  "KT7": {
+   "veredito": "PASSOU",
+   "J_anel_medio": -0.04624184858478455,
+   "banda": [
+    -0.049,
+    -0.044
+   ],
+   "nota": "negativo = o hepatocito induzido segue consumidor liquido no plasma normal"
+  },
+  "KT8": {
+   "veredito": "FALHOU",
+   "delta_serina": 10.447766152721838,
+   "lactato_por_serina": 1.0000000000000273,
+   "O2_por_serina": 0.695847543772291,
+   "diagnostico": {
+    "causa": "denominador unico para duas grandezas com denominadores naturais diferentes (erro de formulacao meu, nao do motor)",
+    "exportacao_bruta_anel": 11.912624658515371,
+    "captacao_outros": -1.4648585057935608,
+    "liquido": 10.447766152721826,
+    "lactato_por_liquido": 1.0000000000000286,
+    "lactato_por_bruto": 0.8770331016224759,
+    "O2_por_liquido": 0.6958475437722917,
+    "O2_por_bruto": 0.6102813295709772,
+    "conclusao": "lactato acopla ao LIQUIDO (1,0000) e O2 ao BRUTO (0,6103); com o denominador certo ambos reproduzem DS8/ZU6 (1,000 e 0,611). O veredito registrado permanece FALHOU."
+   }
+  },
+  "KT9": {
+   "veredito": "PASSOU",
+   "pior_ledger_pmol": 7.227551890309769e-14
+  }
+ }
+}

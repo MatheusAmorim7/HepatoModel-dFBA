@@ -1,0 +1,102 @@
+{
+ "casos": {
+  "vdP_baixo|U0.19": {
+   "aporte_umol_min": 154.0,
+   "g": 1.111821040130242,
+   "U": 0.19,
+   "smax_LP_min": 0.09979312866926193,
+   "smax_formula": 0.09975077881619943,
+   "E_cross_viavel": false,
+   "E_cross_viavel_no_anel": false,
+   "E_medido_viavel": true,
+   "margem_pct": -41.607297443380965,
+   "hosts_inviaveis_de_3000": 3000
+  },
+  "vdP_baixo|U0.21": {
+   "aporte_umol_min": 154.0,
+   "g": 1.111821040130242,
+   "U": 0.21,
+   "smax_LP_min": 0.059793125838041306,
+   "smax_formula": 0.059750778816199446,
+   "E_cross_viavel": false,
+   "E_cross_viavel_no_anel": false,
+   "E_medido_viavel": true,
+   "margem_pct": -65.0127993926031,
+   "hosts_inviaveis_de_3000": 3000
+  },
+  "vdP_alto|U0.19": {
+   "aporte_umol_min": 185.5,
+   "g": 1.3392389801568823,
+   "U": 0.19,
+   "smax_LP_min": 0.19793260842561722,
+   "smax_formula": 0.1978816199376947,
+   "E_cross_viavel": true,
+   "E_cross_viavel_no_anel": true,
+   "E_medido_viavel": true,
+   "margem_pct": 15.817793110367017,
+   "hosts_inviaveis_de_3000": 0
+  },
+  "vdP_alto|U0.21": {
+   "aporte_umol_min": 185.5,
+   "g": 1.3392389801568823,
+   "U": 0.21,
+   "smax_LP_min": 0.1579326093196869,
+   "smax_formula": 0.15788161993769473,
+   "E_cross_viavel": false,
+   "E_cross_viavel_no_anel": false,
+   "E_medido_viavel": true,
+   "margem_pct": -7.5877066590480435,
+   "hosts_inviaveis_de_3000": 3000
+  },
+  "Felig_NH3|U0.19": {
+   "aporte_umol_min": 190.0,
+   "g": 1.371727257303545,
+   "U": 0.19,
+   "smax_LP_min": 0.21195253729820251,
+   "smax_formula": 0.2119003115264797,
+   "E_cross_viavel": true,
+   "E_cross_viavel_no_anel": true,
+   "E_medido_viavel": true,
+   "margem_pct": 24.02137934359423,
+   "hosts_inviaveis_de_3000": 0
+  },
+  "Felig_NH3|U0.21": {
+   "aporte_umol_min": 190.0,
+   "g": 1.371727257303545,
+   "U": 0.21,
+   "smax_LP_min": 0.1719525381922722,
+   "smax_formula": 0.17190031152647972,
+   "E_cross_viavel": true,
+   "E_cross_viavel_no_anel": true,
+   "E_medido_viavel": true,
+   "margem_pct": 0.6158795741791678,
+   "hosts_inviaveis_de_3000": 0
+  }
+ },
+ "E_cross": 0.1709,
+ "E_band": [
+  0.1612,
+  0.1818
+ ],
+ "E_medido": 0.016,
+ "unidade_umol_min": 321.0,
+ "aportes": {
+  "vdP_baixo": 154.0,
+  "vdP_alto": 185.5,
+  "Felig_NH3": 190.0
+ },
+ "amostra": [
+  0,
+  95,
+  235,
+  1407,
+  1525,
+  1668,
+  1760,
+  2551,
+  2672,
+  2742,
+  2999
+ ],
+ "n_anel": 788
+}

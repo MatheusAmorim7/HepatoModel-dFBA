@@ -1,0 +1,445 @@
+{
+ "resultados": {
+  "U045_on_hb": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.753695151095366,
+   "consumo_O2": 18735.639800457313,
+   "extracao_vaso": 0.15867297827123572,
+   "conteudo_rel_seg": [
+    0.9538111519814174,
+    0.9218575942039056,
+    0.8969568693833675,
+    0.8751018440592753,
+    0.8589161829457875,
+    0.8489608690151057,
+    0.8431555593155857,
+    0.8413270217287643
+   ],
+   "PO2_PP_PC": [
+    62.059355977859866,
+    44.70722845955362
+   ],
+   "O2_tecido_PC_PP": 0.870052514136318,
+   "ledger_max_pmol": 8.08242361927114e-14
+  },
+  "U045_on_hb|original": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.753695151095366,
+   "consumo_O2": 18735.639800457313,
+   "extracao_vaso": 0.27305072219984017,
+   "conteudo_rel_seg": [
+    0.9210459073361108,
+    0.8662521034868674,
+    0.8223093933092342,
+    0.7847350239077937,
+    0.756684198906493,
+    0.7397067686217461,
+    0.7298517612231317,
+    0.7269492778001598
+   ],
+   "PO2_PP_PC": [
+    55.09658407218597,
+    36.08166981225416
+   ],
+   "O2_tecido_PC_PP": 0.7786537742126991,
+   "ledger_max_pmol": 8.526512829121201e-14
+  },
+  "U060_on_hb": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 349,
+   "oxygen_voxel_falha_sobre_mediana": 0.9193017204276699,
+   "ammonia_voxel_falha_sobre_mediana": 0.2664131058489558,
+   "glycerol_voxel_falha_sobre_mediana": 0.08144039971093281
+  },
+  "U060_on_hb|original": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 349,
+   "oxygen_voxel_falha_sobre_mediana": 0.8610395881853183,
+   "ammonia_voxel_falha_sobre_mediana": 0.2664131058489558,
+   "glycerol_voxel_falha_sobre_mediana": 0.08144039971093281
+  },
+  "U060_off_hb": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 0.0,
+   "consumo_O2": 19068.33576670823,
+   "extracao_vaso": 0.16149800170800144,
+   "conteudo_rel_seg": [
+    0.9525409922846991,
+    0.9199303448217372,
+    0.8946224029035049,
+    0.8724536990129909,
+    0.8561343823699415,
+    0.8461478208043548,
+    0.8403295667230597,
+    0.8385019982919986
+   ],
+   "PO2_PP_PC": [
+    61.73602463964344,
+    44.43247557889396
+   ],
+   "O2_tecido_PC_PP": 0.8683516652433141,
+   "ledger_max_pmol": 6.483702463810913e-14
+  },
+  "U060_off_hb|original": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 0.0,
+   "consumo_O2": 19068.33576670823,
+   "extracao_vaso": 0.27793711790322173,
+   "conteudo_rel_seg": [
+    0.9190998378089462,
+    0.8625456822244014,
+    0.8178107026637293,
+    0.779850932786833,
+    0.751664218106969,
+    0.7347512960909905,
+    0.7249155351044417,
+    0.7220628820967783
+   ],
+   "PO2_PP_PC": [
+    54.75490224641729,
+    35.79368276546708
+   ],
+   "O2_tecido_PC_PP": 0.7753734435122542,
+   "ledger_max_pmol": 6.972200594645983e-14
+  },
+  "U080_on_hb": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 81,
+   "oxygen_voxel_falha_sobre_mediana": 0.9183623269977818,
+   "ammonia_voxel_falha_sobre_mediana": 0.3076200326370358,
+   "glycerol_voxel_falha_sobre_mediana": 0.6796841697257342
+  },
+  "U080_on_hb|original": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 81,
+   "oxygen_voxel_falha_sobre_mediana": 0.8577161268530284,
+   "ammonia_voxel_falha_sobre_mediana": 0.3076200326370358,
+   "glycerol_voxel_falha_sobre_mediana": 0.6796841697257342
+  },
+  "U100_on_hb": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 922,
+   "commits": 53,
+   "oxygen_voxel_falha_sobre_mediana": 0.9270946568499129,
+   "ammonia_voxel_falha_sobre_mediana": 0.4157307537241227,
+   "glycerol_voxel_falha_sobre_mediana": 0.8640309337021784
+  },
+  "U100_on_hb|original": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 922,
+   "commits": 53,
+   "oxygen_voxel_falha_sobre_mediana": 0.8724557112713958,
+   "ammonia_voxel_falha_sobre_mediana": 0.4157307537241227,
+   "glycerol_voxel_falha_sobre_mediana": 0.8640309337021784
+  },
+  "U100_off_hb": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 922,
+   "commits": 57,
+   "oxygen_voxel_falha_sobre_mediana": 0.9276089259983432,
+   "ammonia_voxel_falha_sobre_mediana": 0.4028375077840841,
+   "glycerol_voxel_falha_sobre_mediana": 0.8482227577629954
+  },
+  "U100_off_hb|original": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 922,
+   "commits": 57,
+   "oxygen_voxel_falha_sobre_mediana": 0.8732392299800171,
+   "ammonia_voxel_falha_sobre_mediana": 0.4028375077840841,
+   "glycerol_voxel_falha_sobre_mediana": 0.8482227577629954
+  },
+  "FEL_U021_hb": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.76077341234538,
+   "consumo_O2": 18105.372492878112,
+   "extracao_vaso": 0.15329502766209524,
+   "conteudo_rel_seg": [
+    0.9558377484769204,
+    0.9249388843336879,
+    0.9007528516118283,
+    0.8796476388049566,
+    0.863923636652674,
+    0.8542206324436091,
+    0.848526439040097,
+    0.8467049723379048
+   ],
+   "PO2_PP_PC": [
+    62.58664136712263,
+    45.242800349730466
+   ],
+   "O2_tecido_PC_PP": 0.8748891565778838,
+   "ledger_max_pmol": 6.961098364399732e-14
+  },
+  "FEL_U021_hb|original": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.76077341234538,
+   "consumo_O2": 18105.372492878112,
+   "extracao_vaso": 0.26372081815638315,
+   "conteudo_rel_seg": [
+    0.9241379552117639,
+    0.8713750743403504,
+    0.8294923855031227,
+    0.793170416034776,
+    0.7658035996128698,
+    0.7490750837545427,
+    0.7393134464299079,
+    0.7362791818436168
+   ],
+   "PO2_PP_PC": [
+    55.65300037338179,
+    36.644861715515354
+   ],
+   "O2_tecido_PC_PP": 0.7857545601787721,
+   "ledger_max_pmol": 7.405187574249793e-14
+  },
+  "VDP_U021_hb": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 626,
+   "commits": 0,
+   "oxygen_voxel_falha_sobre_mediana": 1.000000000000001,
+   "ammonia_voxel_falha_sobre_mediana": 0.9999999999999988,
+   "glycerol_voxel_falha_sobre_mediana": 0.9999999999999987
+  },
+  "VDP_U021_hb|original": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 626,
+   "commits": 0,
+   "oxygen_voxel_falha_sobre_mediana": 1.000000000000002,
+   "ammonia_voxel_falha_sobre_mediana": 0.9999999999999988,
+   "glycerol_voxel_falha_sobre_mediana": 0.9999999999999987
+  },
+  "S_Ex_hb": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.76077341234538,
+   "consumo_O2": 18743.033953175414,
+   "extracao_vaso": 0.1587380831443692,
+   "conteudo_rel_seg": [
+    0.9538183004181479,
+    0.9218678319311546,
+    0.8969630186525831,
+    0.8750857640784803,
+    0.8588777299166619,
+    0.8489043468549556,
+    0.8430911589857198,
+    0.8412619168556308
+   ],
+   "PO2_PP_PC": [
+    62.06119100441059,
+    44.700846572980694
+   ],
+   "O2_tecido_PC_PP": 0.8698668909580264,
+   "ledger_max_pmol": 5.0071058410594566e-14
+  },
+  "S_Ex_hb|original": {
+   "status": "accepted",
+   "steps": 400,
+   "foco_serina_uM": 12.76077341234538,
+   "consumo_O2": 18743.033953175414,
+   "extracao_vaso": 0.27316578556983906,
+   "conteudo_rel_seg": [
+    0.921056610683142,
+    0.8662708131410835,
+    0.8223177150208894,
+    0.7847004301261491,
+    0.7566073887126473,
+    0.7395977362653928,
+    0.7297320399925902,
+    0.7268342144301609
+   ],
+   "PO2_PP_PC": [
+    55.09848116967616,
+    36.074834559075
+   ],
+   "O2_tecido_PC_PP": 0.7784789067650733,
+   "ledger_max_pmol": 5.4622972811557695e-14
+  },
+  "U060_on_hb036": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 349,
+   "oxygen_voxel_falha_sobre_mediana": 0.9113531660748777,
+   "ammonia_voxel_falha_sobre_mediana": 0.2664131058489558,
+   "glycerol_voxel_falha_sobre_mediana": 0.08144039971093281
+  },
+  "U060_on_hb036|original": null,
+  "U060_on_hb0485": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 1178,
+   "commits": 349,
+   "oxygen_voxel_falha_sobre_mediana": 0.9275814527627086,
+   "ammonia_voxel_falha_sobre_mediana": 0.2664131058489558,
+   "glycerol_voxel_falha_sobre_mediana": 0.08144039971093281
+  },
+  "U060_on_hb0485|original": null
+ },
+ "HB0": {
+  "detalhe": {
+   "PAR20_hb_default": {
+    "states.f64.gz": true,
+    "fluxes.f64.gz": true,
+    "vessel.f64.gz": true
+   },
+   "PAR20_hb_equal": {
+    "states.f64.gz": true,
+    "fluxes.f64.gz": true,
+    "vessel.f64.gz": true
+   },
+   "PAR20NH_hb_default": {
+    "states.f64.gz": true,
+    "fluxes.f64.gz": true,
+    "vessel.f64.gz": true
+   }
+  },
+  "passa": true
+ },
+ "HB1": {
+  "detalhe": {
+   "status": "rejected",
+   "kind": "local_LP_infeasible",
+   "voxel": 626,
+   "commits": 0,
+   "oxygen_voxel_falha_sobre_mediana": 1.000000000000001,
+   "ammonia_voxel_falha_sobre_mediana": 0.9999999999999988,
+   "glycerol_voxel_falha_sobre_mediana": 0.9999999999999987
+  },
+  "passa": true
+ },
+ "HB2": {
+  "detalhe": {
+   "FEL_U021_hb": {
+    "status": "accepted",
+    "serina": 12.76077341234538,
+    "original": 12.76077341234538,
+    "desvio_rel": 0.0
+   },
+   "S_Ex_hb": {
+    "status": "accepted",
+    "serina": 12.76077341234538,
+    "original": 12.76077341234538,
+    "desvio_rel": 0.0
+   },
+   "U045_on_hb": {
+    "status": "accepted",
+    "serina": 12.753695151095366,
+    "original": 12.753695151095366,
+    "desvio_rel": 0.0
+   },
+   "U060_off_hb": {
+    "status": "accepted",
+    "serina": 0.0,
+    "original": 0.0,
+    "desvio_rel": 0.0
+   }
+  },
+  "passa": true
+ },
+ "HB3": {
+  "extracao": 0.15329502766209524,
+  "extracao_original": 0.26372081815638315,
+  "PO2_PP_PC": [
+   62.58664136712263,
+   45.242800349730466
+  ],
+  "PO2_original": [
+   55.65300037338179,
+   36.644861715515354
+  ],
+  "O2_tecido_PC_PP": 0.8748891565778838,
+  "O2_tecido_PC_PP_original": 0.7857545601787721,
+  "passa": true
+ },
+ "HB4": {
+  "variacao_rel": 0.0,
+  "passa": true
+ },
+ "HB5": {
+  "detalhe": {
+   "U060_on": {
+    "status": "rejected",
+    "passo": 349,
+    "passo_original": 349,
+    "voxel": 1178,
+    "razoes": {
+     "oxygen_voxel_falha_sobre_mediana": 0.9193017204276699,
+     "ammonia_voxel_falha_sobre_mediana": 0.2664131058489558,
+     "glycerol_voxel_falha_sobre_mediana": 0.08144039971093281
+    }
+   },
+   "U080_on": {
+    "status": "rejected",
+    "passo": 81,
+    "passo_original": 81,
+    "voxel": 1178,
+    "razoes": {
+     "oxygen_voxel_falha_sobre_mediana": 0.9183623269977818,
+     "ammonia_voxel_falha_sobre_mediana": 0.3076200326370358,
+     "glycerol_voxel_falha_sobre_mediana": 0.6796841697257342
+    }
+   },
+   "U100_on": {
+    "status": "rejected",
+    "passo": 53,
+    "passo_original": 53,
+    "voxel": 922,
+    "razoes": {
+     "oxygen_voxel_falha_sobre_mediana": 0.9270946568499129,
+     "ammonia_voxel_falha_sobre_mediana": 0.4157307537241227,
+     "glycerol_voxel_falha_sobre_mediana": 0.8640309337021784
+    }
+   },
+   "U100_off": {
+    "status": "rejected",
+    "passo": 57,
+    "passo_original": 57,
+    "voxel": 922,
+    "razoes": {
+     "oxygen_voxel_falha_sobre_mediana": 0.9276089259983432,
+     "ammonia_voxel_falha_sobre_mediana": 0.4028375077840841,
+     "glycerol_voxel_falha_sobre_mediana": 0.8482227577629954
+    }
+   }
+  },
+  "passa": true
+ },
+ "HB6": {
+  "detalhe": {
+   "U060_on_hb036": "rejected",
+   "U060_on_hb": "rejected",
+   "U060_on_hb0485": "rejected"
+  },
+  "passa": true
+ },
+ "HB7": {
+  "detalhe": {
+   "U045_on_hb": 8.08242361927114e-14,
+   "U060_off_hb": 6.483702463810913e-14,
+   "FEL_U021_hb": 6.961098364399732e-14,
+   "S_Ex_hb": 5.0071058410594566e-14
+  },
+  "passa": true
+ },
+ "placar": "8/8"
+}

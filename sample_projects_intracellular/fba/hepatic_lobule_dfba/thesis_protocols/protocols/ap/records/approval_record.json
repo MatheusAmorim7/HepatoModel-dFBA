@@ -1,0 +1,16 @@
+{
+  "id": "assumption-propagation-nitrogen-budget-2026-12-08",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher: 'Ok, vamos seguir', continuing the three-step scientific plan agreed in 'Ok, concordo com voce vamos avancar nessas direcoes'; step 2 of that plan is exactly this propagation of the unsourced assumptions, which I proposed on the stated ground that if the urea infeasibility does not survive the assumption band then the spine of the intended paper falls, and it is cheaper to find that out now. Earlier standing instruction: base everything on public data and articles, otherwise work with experimental values or intervals.",
+  "outputs": [
+    "assumption_propagation_inputs",
+    "assumption_propagation_runs",
+    "assumption_propagation_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/assumption_propagation_nitrogen_scope_2026_12_08/protocol.json",
+    "sha256": "41c161666185144d2019ff42e19492d344b2702729f5e48300a5d7659a582fe0"
+  }
+}

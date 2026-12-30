@@ -1,0 +1,66 @@
+{
+  "scope": "In the new folder notebooks/lobule_tumor_t4_2026_12_11 only, protocol T4 after T3 (8/9, T3-5 failed: the vessel explains 3.5% of the avascular-focus serine loss). A 2x2 factorial in the felig regime with the vessel kept everywhere separates focus hepatocytes from tumour cells per voxel: two new arms fel_pnh2 (T3 perfused tumour-only arms with 2 instead of 4 tumour cells/voxel; 67 and 286 hosts not created, the a-priori exclusion already authorised) and fel_perf4 (T2 perfused arms with 4 instead of 2 tumour cells/voxel, all 3000 hosts; a declared counterfactual with total phi above 1), each at focus radius 75 and 150 um, unchanged engine native_t3 (sha identical to T3), dt 0.02, 600 steps, tumour from step 200, no forced O2. Serine predictions come from an offline replica validated against the engine to 1e-13. Score T4-0..T4-5 of PROTOCOL_T4.md fixed before running. Out of scope: tuning cells per voxel, phi, dt or steps after results; repairs; ATP relaxation; removing hosts during a run; touching BioFVM/, core/ or modules/; any biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "authorization": "Researcher 2026-12-11: 'Ok, pode seguir com os dois' in reply to the proposal to fix the results chapter and to register a T4 arm separating focus hepatocytes from tumour density (perfused with hosts at 4/voxel, or tumour-only at 2/voxel).",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_tumor_t4_2026_12_11 only, protocol T4 after T3 (8/9, T3-5 failed: the vessel explains 3.5% of the avascular-focus serine loss). A 2x2 factorial in the felig regime with the vessel kept everywhere separates focus hepatocytes from tumour cells per voxel: two new arms fel_pnh2 (T3 perfused tumour-only arms with 2 instead of 4 tumour cells/voxel; 67 and 286 hosts not created, the a-priori exclusion already authorised) and fel_perf4 (T2 perfused arms with 4 instead of 2 tumour cells/voxel, all 3000 hosts; a declared counterfactual with total phi above 1), each at focus radius 75 and 150 um, unchanged engine native_t3 (sha identical to T3), dt 0.02, 600 steps, tumour from step 200, no forced O2. Serine predictions come from an offline replica validated against the engine to 1e-13. Score T4-0..T4-5 of PROTOCOL_T4.md fixed before running. Out of scope: tuning cells per voxel, phi, dt or steps after results; repairs; ATP relaxation; removing hosts during a run; touching BioFVM/, core/ or modules/; any biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "outputs": [
+    "tumour_t4_runs",
+    "tumour_t4_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_tumor_t3_2026_12_11/SCORES_T3.json",
+    "sha256": "c271afeea7e80063a49eb06226c5bc63347cc07358bc5e5d2ac1114bec66b7b4"
+  },
+  "protected": {
+    "notebooks/lobule_tumor_t3_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_tumor_t3_2026_12_11/SCORES_T3.json": "c271afeea7e80063a49eb06226c5bc63347cc07358bc5e5d2ac1114bec66b7b4",
+    "notebooks/lobule_tumor_t3_2026_12_11/PROTOCOL_T3.md": "6fc2442b1c518a4c39644404c2ecc8b5a7e77600202c20e63185e17f0bcb0e57",
+    "notebooks/lobule_tumor_t3_2026_12_11/RESULTADOS_PT.md": "38c903fe176d1fbcbcba479ebf0aa99ffbcd1393d0a8b4283ce436d618817230",
+    "notebooks/lobule_tumor_network_2026_12_10/SCORES_T2.json": "c797c612ca09de58cae449d0365b21b21734bf3db3d6b1e47b669af8ade07343",
+    "notebooks/lobule_tumor_network_2026_12_10/inputs/fel_perf_r075/control.xml": "ac209e085e0034ef92123d150221ce9681e44cfd25f06dae461d024e46e5a603",
+    "notebooks/lobule_tumor_network_2026_12_10/inputs/fel_perf_r150/control.xml": "06a598d7a7168c8ab74d23c84fbaf2c132cf9fd21fa9a77f8ee703560ba71faa",
+    "notebooks/lobule_tumor_t3_2026_12_11/inputs/fel_pnh_r075/control.xml": "ddc3d48fd21427ee10e178664ca3a54a77f45247f263bbe42943ea7a1b763f1d",
+    "notebooks/lobule_tumor_t3_2026_12_11/inputs/fel_pnh_r150/control.xml": "ffc76b3978aceff301cdce8f4f2eecd47e3ca8d39eb63fe1ef19f6b05b9abc06",
+    "notebooks/lobule_tumor_network_2026_12_10/runs/fel_perf_r075/states.f64.gz": "d2f6917b09ad564898bc7b07787685f11cc2c58baaa469ecd0fbe52c6d178765",
+    "notebooks/lobule_tumor_network_2026_12_10/runs/fel_perf_r150/states.f64.gz": "4bd25b42feab24a8f3b33b51343b526ef1600fb07e281142ed67426e036e1a7d",
+    "notebooks/lobule_tumor_t3_2026_12_11/runs/fel_pnh_r075/states.f64.gz": "9c6305ab78c770998a1c1c2f5493f2525f2cc5af5863b35dc38e1911a00a0993",
+    "notebooks/lobule_tumor_t3_2026_12_11/runs/fel_pnh_r150/states.f64.gz": "8d3dd97ce058031631958cec0ed1392ebc37819f0e40fa429cfef2ad17ba8dbf"
+  },
+  "inputs": {
+    "notebooks/lobule_tumor_t4_2026_12_11/PROTOCOL_T4.md": "2bdd7d032af577e18db8e0043e541eed6c9dfb590f1cbbbbd53cef1842a6e9f6",
+    "notebooks/lobule_tumor_t4_2026_12_11/main_t3.cpp": "53024ee9c2f671781460229e786c0eda63ad3f4c065a55d38cda0cacf641d7e9",
+    "notebooks/lobule_tumor_t4_2026_12_11/vascular_t2.h": "51c25850b91500b3e717af958a1c248f0ee3e4550a0dd0d0d84f292294c46641",
+    "notebooks/lobule_tumor_t4_2026_12_11/tumor_lp.h": "efc00d327b175e25671c1722294e91a3fdce6f25c8b3682c74594aa481ce5598",
+    "notebooks/lobule_tumor_t4_2026_12_11/cache_kt.h": "51f77a3109f75f91cfd318e5ac6a28c9f086e82b04e202d1dda06bc3c2ae055f",
+    "notebooks/lobule_tumor_t4_2026_12_11/build.sh": "5f5ba08cb510aa16a2fd275696326bcb9eeba80ab0fad5d4e53d0fb5adf818a5",
+    "notebooks/lobule_tumor_t4_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_tumor_t4_2026_12_11/mcf7_base.lp.txt": "0f00a7b2eae4dbf791cd38aacd581cc07c4eae996371bfda50580ada19b1bce8",
+    "notebooks/lobule_tumor_t4_2026_12_11/make_inputs_t4.py": "68455d4b5c227bd471cd04893e22a3c80956b46bf7a001277938f2308015d597",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/arms.json": "de6cfda7901b64e088efbd60bbb9dc6c215b5a2be936c732080f826e8b5ee9f4",
+    "notebooks/lobule_tumor_t4_2026_12_11/run.sh": "6c4c4c96feda4175d9c3978bac8dcc3997c7c8a33017f8259708b0a8dbe5b87b",
+    "notebooks/lobule_tumor_t4_2026_12_11/analyze_t4.py": "d4df6d44095d7162ed063741144b24e04da3d8f52be568d87b754149701185e5",
+    "notebooks/lobule_tumor_t4_2026_12_11/preflight_t4.py": "67f8111b2d2d02567c9432b5cb724f4c7b962316dcb93ee78555b74637724a2c",
+    "notebooks/lobule_tumor_t4_2026_12_11/PREFLIGHT_T4.json": "e1c4828f807a463e31e62e7e0d05dc6333f0d4fa63166d532c7ceaa635a17e3b",
+    "notebooks/lobule_tumor_t4_2026_12_11/tumor_offline.py": "e5efecb5f0fdcaf2d44c000fd1b838707b029298fed3277989a16a7e9a871579",
+    "notebooks/lobule_tumor_t4_2026_12_11/replica.py": "7ffaf115d78197881dd6a25ef3694d973ad7d4c76d29b0c06fe5891b81b3a0a0",
+    "notebooks/lobule_tumor_t4_2026_12_11/snapshot_sealed.py": "aed5203aef0676e34a3b269aa3a782cafc3d6c2def176ca33fba955399d2ea0a",
+    "notebooks/lobule_tumor_t4_2026_12_11/sealed_mtimes.json": "384632d550fee0efe8eeb31c4ded5eaae750c0cca29a54c934215da1b7a46276",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_perf4_r075/control.xml": "b68e50a30a91bbadf3bcb830782024a1161f0227849f8c7a9dd77e9e510a0603",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_perf4_r150/control.xml": "aae8688cc9ddebc64c85c1bdcac2dbbf61c8043219116d9506b11bf10a830084",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_pnh2_r075/control.xml": "e993e908fec1a0a355dbf17e47f142110e8f533749e4023d0868959a165008b6",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_pnh2_r150/control.xml": "7b9d75501647a450477962e66f5669f7f1fb5fde49b883df974194b61c84cadf",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_pnh2_r075/cells.csv": "5ac3d5bc4b854c01118cb80beb259df7beecf8e3f1722a52d36d1a207f1f52d2",
+    "notebooks/lobule_tumor_t4_2026_12_11/inputs/fel_pnh2_r150/cells.csv": "f9dfc30b6135e29dee7e40f72daf442027cc0b2f7a253384ef972111ce9b303f"
+  },
+  "criteria": "T4-0..T4-5 scored with pre-fixed criteria, failures reported; excluded host counts declared; sealed folders (T2, T3, RH, HB, TO) unchanged by mtime/size; no biological validation claim.",
+  "exclusions": [
+    "post-hoc tuning",
+    "repairs",
+    "ATP relaxation",
+    "removing hosts during a run",
+    "touching BioFVM/, core/ or modules/",
+    "biological validation claim",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

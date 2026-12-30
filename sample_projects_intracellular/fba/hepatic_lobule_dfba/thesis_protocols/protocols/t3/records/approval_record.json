@@ -1,0 +1,16 @@
+{
+  "id": "tumour-t3-vessel-deconfound-forced-ocr-2026-12-11",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher 2026-12-11: 'Ok, vamos aos proximos passos'; AskUserQuestion answers 'Perfundido so-tumor (Recomendado)' (extends the a-priori host exclusion to the perfused tumour-only arms) and 'Motor com dt 0,005 (Recomendado)' (forced spheroid OCR).",
+  "outputs": [
+    "tumour_t3_engine",
+    "tumour_t3_runs",
+    "tumour_t3_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/tumour_t3_scope_2026_12_11/protocol.json",
+    "sha256": "5715935284abe0ed1418352fb20dd17d8faf21df31426e76d51685979101cee5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tumour-t5-kinetic-law-factorial-2026-12-11",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher 2026-12-11: 'Ok, pode ser' in reply to the proposal to repeat the T4 factorial with the kinetic serine law of chapter section 5 instead of the fixed task.",
+  "outputs": [
+    "tumour_t5_runs",
+    "tumour_t5_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/tumour_t5_scope_2026_12_11/protocol.json",
+    "sha256": "0653cd67d55ff20f9b461a718c095026328d6e6e0d7742a28af37ea8484eb519"
+  }
+}

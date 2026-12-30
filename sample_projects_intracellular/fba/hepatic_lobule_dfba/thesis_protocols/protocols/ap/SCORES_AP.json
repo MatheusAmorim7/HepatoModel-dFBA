@@ -1,0 +1,272 @@
+{
+ "arms": {
+  "FEL_U021": {
+   "status": "completa",
+   "steps": 400,
+   "E": 0.1709,
+   "g": 1.371727257303545,
+   "U": 0.21,
+   "gene": "UNI",
+   "foco_uM": 12.76077341234538,
+   "cruza_K": true,
+   "replica_erro": 1.0679391398982219e-17,
+   "max_ledger_error_pmol": 7.405187574249793e-14,
+   "tumor_pmol_h": 0.922564776312702,
+   "J_liquido": 110.74906561158186,
+   "J_bruto": 126.94168400685652,
+   "N_captado_por_host": 0.5117474479851629,
+   "teto_N_por_host": 0.5919003115264797,
+   "uso_do_teto_N": 0.8645838463328279,
+   "lactato": -4057.07763646288,
+   "O2": -18105.372492878112,
+   "smax_anel_min": 0.17190031152647972,
+   "margem_pct": 0.5853197931420251,
+   "previsao": "completa"
+  },
+  "FEL_U019": {
+   "status": "completa",
+   "steps": 400,
+   "E": 0.1709,
+   "g": 1.371727257303545,
+   "U": 0.19,
+   "gene": "UNI",
+   "foco_uM": 12.76077341234538,
+   "cruza_K": true,
+   "replica_erro": 1.0679391398982219e-17,
+   "max_ledger_error_pmol": 8.537615059367453e-14,
+   "tumor_pmol_h": 0.922564776312702,
+   "J_liquido": 110.74906561158186,
+   "J_bruto": 126.94168400685652,
+   "N_captado_por_host": 0.4717474479851627,
+   "teto_N_por_host": 0.5919003115264797,
+   "uso_do_teto_N": 0.7970048989644065,
+   "lactato": -4057.07763646288,
+   "O2": -18053.870185185802,
+   "smax_anel_min": 0.2119003115264797,
+   "margem_pct": 23.990820085710762,
+   "previsao": "completa"
+  },
+  "VDP_U019": {
+   "status": "completa",
+   "steps": 400,
+   "E": 0.1709,
+   "g": 1.3392389801568823,
+   "U": 0.19,
+   "gene": "UNI",
+   "foco_uM": 12.76077341234538,
+   "cruza_K": true,
+   "replica_erro": 1.0679391398982219e-17,
+   "max_ledger_error_pmol": 6.972200594645983e-14,
+   "tumor_pmol_h": 0.922564776312702,
+   "J_liquido": 110.74906561158186,
+   "J_bruto": 126.94168400685652,
+   "N_captado_por_host": 0.4704488168403425,
+   "teto_N_por_host": 0.5778816199376947,
+   "uso_do_teto_N": 0.8140920226725065,
+   "lactato": -4071.1708348600237,
+   "O2": -18053.623874681427,
+   "smax_anel_min": 0.1978816199376947,
+   "margem_pct": 15.787957833642308,
+   "previsao": "completa"
+  },
+  "VDP_U021": {
+   "status": "REJEITADO",
+   "commits": 0,
+   "failed_voxel": 626,
+   "segmento": 3,
+   "hosts_no_voxel": 2,
+   "viavel_sem_estoque": [
+    false,
+    true
+   ],
+   "persiste_sem_estoque": true,
+   "smax_anel_min": 0.15788161993769473,
+   "E": 0.1709,
+   "margem_pct": -7.61754245892643,
+   "previsao": "REJEITADO"
+  },
+  "LO_U019": {
+   "status": "REJEITADO",
+   "commits": 0,
+   "failed_voxel": 626,
+   "segmento": 3,
+   "hosts_no_voxel": 2,
+   "viavel_sem_estoque": [
+    false,
+    true
+   ],
+   "persiste_sem_estoque": true,
+   "smax_anel_min": 0.09975077881619943,
+   "E": 0.1709,
+   "margem_pct": -41.632077930837085,
+   "previsao": "REJEITADO"
+  },
+  "FEL_U021_Em": {
+   "status": "completa",
+   "steps": 400,
+   "E": 0.016,
+   "g": 1.371727257303545,
+   "U": 0.21,
+   "gene": "UNI",
+   "foco_uM": 1.1271096043852786,
+   "cruza_K": false,
+   "replica_erro": 9.791700870259712e-19,
+   "max_ledger_error_pmol": 8.704148513061227e-14,
+   "tumor_pmol_h": 0.14946282603262598,
+   "J_liquido": 10.447766152721826,
+   "J_bruto": 11.912624658515371,
+   "N_captado_por_host": 0.47831368149887626,
+   "teto_N_por_host": 0.5919003115264797,
+   "uso_do_teto_N": 0.8080983776902068,
+   "lactato": -3956.776337004021,
+   "O2": -18035.173807025734,
+   "smax_anel_min": 0.17190031152647972,
+   "margem_pct": 974.3769470404983,
+   "previsao": "completa"
+  },
+  "FEL_U021_NAGS": {
+   "status": "REJEITADO",
+   "commits": 0,
+   "failed_voxel": 626,
+   "segmento": 3,
+   "hosts_no_voxel": 2,
+   "viavel_sem_estoque": [
+    false,
+    true
+   ],
+   "persiste_sem_estoque": true,
+   "smax_anel_min": -0.24928624023555856,
+   "E": 0.1709,
+   "margem_pct": -245.86672921916826,
+   "previsao": "REJEITADO"
+  }
+ },
+ "scores": {
+  "AP0": {
+   "veredito": "PASSOU",
+   "completaram": [
+    "FEL_U019",
+    "FEL_U021",
+    "FEL_U021_Em",
+    "VDP_U019"
+   ],
+   "rejeitados": [
+    "FEL_U021_NAGS",
+    "LO_U019",
+    "VDP_U021"
+   ],
+   "previsto_completa": [
+    "FEL_U019",
+    "FEL_U021",
+    "FEL_U021_Em",
+    "VDP_U019"
+   ],
+   "previsto_rejeitado": [
+    "FEL_U021_NAGS",
+    "LO_U019",
+    "VDP_U021"
+   ]
+  },
+  "AP1": {
+   "veredito": "PASSOU",
+   "commits": {
+    "VDP_U021": 0,
+    "LO_U019": 0,
+    "FEL_U021_NAGS": 0
+   }
+  },
+  "AP2": {
+   "veredito": "PASSOU",
+   "persiste": {
+    "VDP_U021": true,
+    "LO_U019": true,
+    "FEL_U021_NAGS": true
+   },
+   "nota": "oposto da assinatura {oxigenio, amonia} do protocolo VO"
+  },
+  "AP3": {
+   "veredito": "PASSOU",
+   "bracos": [
+    "FEL_U021",
+    "FEL_U019",
+    "VDP_U019"
+   ],
+   "foco_uM": {
+    "FEL_U021": 12.76077341234538,
+    "FEL_U019": 12.76077341234538,
+    "VDP_U019": 12.76077341234538
+   },
+   "dispersao": 0.0
+  },
+  "AP4": {
+   "veredito": "PASSOU",
+   "foco_uM": 1.1271096043852786,
+   "KT_S_Em_uM": 1.127,
+   "nota": "orcamento de N 1,7x menor que o do KT"
+  },
+  "AP5": {
+   "veredito": "FALHOU",
+   "uso_do_teto": {
+    "FEL_U021": 0.8645838463328279,
+    "FEL_U019": 0.7970048989644065,
+    "VDP_U019": 0.8140920226725065,
+    "FEL_U021_Em": 0.8080983776902068
+   },
+   "diagnostico": {
+    "causa": "comparei uma MEDIA LOBULAR de captacao bruta de N contra um teto POR HOSPEDEIRO; erro de categoria, a mesma classe do KT8",
+    "metrica_errada": "N captado / 3000 contra 0,4315g -> 79,7-86,5%",
+    "metrica_certa": "demanda de N do hospedeiro do anel (2*ureia + serina liquida) contra 0,4315g",
+    "por_braco": {
+     "FEL_U021": {
+      "teto_por_host": 0.5919003115264797,
+      "demanda_N_do_anel": 0.5810935076229142,
+      "uso": 0.9817421891945025,
+      "J_anel_medio": 0.16109350762291416,
+      "E": 0.1709
+     },
+     "FEL_U019": {
+      "teto_por_host": 0.5919003115264797,
+      "demanda_N_do_anel": 0.5410935076229142,
+      "uso": 0.9141632418260814,
+      "J_anel_medio": 0.16109350762291416,
+      "E": 0.1709
+     },
+     "VDP_U019": {
+      "teto_por_host": 0.5778816199376947,
+      "demanda_N_do_anel": 0.5410935076229142,
+      "uso": 0.9363397086089242,
+      "J_anel_medio": 0.16109350762291416,
+      "E": 0.1709
+     },
+     "FEL_U021_Em": {
+      "teto_por_host": 0.5919003115264797,
+      "demanda_N_do_anel": 0.43511754398288754,
+      "uso": 0.7351196400974048,
+      "J_anel_medio": 0.015117543982887565,
+      "E": 0.016
+     }
+    },
+    "nota_extra": "a captacao BRUTA de N do hospedeiro do anel chega a 100,7-107,4% de 0,4315g, porque ha carreadores de N fora do conjunto NIN e o excedente sai como ornitina; o teto restringe a RETENCAO liquida, nao a captacao bruta",
+    "conclusao": "com a metrica certa o fio da navalha usa 98,2% do teto e os bracos com margem 91,4-93,6%, na ordem esperada. A folga de 1,8% e a propria realimentacao cinetica: com serina acumulada, J = E - P*C < E. O veredito registrado permanece FALHOU."
+   }
+  },
+  "AP6": {
+   "veredito": "PASSOU",
+   "lactato_por_serina_liquida": 0.9999999999999889,
+   "O2_por_serina_bruta": 0.6102691463362833
+  },
+  "AP7": {
+   "veredito": "PASSOU",
+   "pior": 1.0679391398982219e-17
+  },
+  "AP8": {
+   "veredito": "PASSOU",
+   "pior": 8.704148513061227e-14
+  },
+  "AP9": {
+   "veredito": "PASSOU (analitico)",
+   "fonte": "PROPAGACAO.json",
+   "nota": "nenhum metodo de corpo inteiro vira viavel; o arteriovenoso nunca deixa de ser"
+  }
+ }
+}

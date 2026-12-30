@@ -1,0 +1,715 @@
+{
+ "U045_on": {
+  "g": 2.4125144843568944,
+  "urea_all_hosts": 0.45,
+  "task": 0.141,
+  "export": true,
+  "n_hosts": 788,
+  "total_unit_hosts": 111.10799999999999,
+  "N_uptake_units": 1.041,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": "N788",
+  "sha256": "f3fe25c723bf3eee00572f727cff8c36e2cdce62f6e44a9149d1dbf4f642402c",
+  "status": "completed",
+  "max_ledger_error_pmol": 8.526512829121201e-14,
+  "focus_tissue_serine_uM": 12.753695151095366,
+  "crosses_K": false,
+  "uM_per_unit_host": 0.11478647038102897,
+  "tumor_uptake_pmol_h": 0.9220202858674079,
+  "tumor_fraction_of_demand": 0.4989287261187272,
+  "converged": 0.9988766401479796,
+  "lobule_serine_export_units": 111.10799999999998,
+  "hosts_at_task": 788,
+  "lobule_lactate_units": -3605.949998822261,
+  "lobule_O2_units": -18735.639800457313
+ },
+ "U060_on": {
+  "g": 3.107763615295481,
+  "urea_all_hosts": 0.6,
+  "task": 0.141,
+  "export": true,
+  "n_hosts": 788,
+  "total_unit_hosts": 111.10799999999999,
+  "N_uptake_units": 1.341,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": "N788",
+  "sha256": "561250345f644e42b6e0d60c26b5fb56b8b65febfcafa37a4a191a912e56f13b",
+  "status": "REJECTED",
+  "rejection": {
+   "kind": "local_LP_infeasible",
+   "LP_calls": 658390,
+   "failed_voxel": 1178,
+   "commits": 349,
+   "scheduler_calls": 349,
+   "clock_ticks": 349,
+   "source_proposals": 350,
+   "setup_initialSolve_calls": 3001
+  },
+  "failed_voxel": 1178,
+  "failed_segment": 6,
+  "by_field": {
+   "oxygen": {
+    "voxel": 0.00041541051918398363,
+    "median": 0.000482452287773993,
+    "rank": 6,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8610395881853183
+   },
+   "CO2": {
+    "voxel": 0.011438890946951167,
+    "median": 0.010513699550163094,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0879986528408758
+   },
+   "glucose": {
+    "voxel": 0.0063420883327776015,
+    "median": 0.005956325332252767,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0647652670071555
+   },
+   "lactate": {
+    "voxel": 0.003302374845425767,
+    "median": 0.003500767394962135,
+    "rank": 15,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.943328839893256
+   },
+   "water": {
+    "voxel": 0.009329447157459682,
+    "median": 0.00848984101880692,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0988953900070502
+   },
+   "serine": {
+    "voxel": 0.00010219903881930292,
+    "median": 7.671872306323928e-05,
+    "rank": 1841,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.3321264319670727
+   },
+   "glutamine": {
+    "voxel": 0.003909072182189645,
+    "median": 0.003910426541817138,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9996536542464077
+   },
+   "ammonia": {
+    "voxel": 6.44419012820647e-05,
+    "median": 0.00024188712892600847,
+    "rank": 27,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.2664131058489558
+   },
+   "alanine": {
+    "voxel": 0.0012844815901415898,
+    "median": 0.0013743902330991303,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.93458288571012
+   },
+   "urea": {
+    "voxel": 0.001776365488916316,
+    "median": 0.0016264139073640146,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0921976754338834
+   },
+   "asparagine": {
+    "voxel": 0.00029112114860521346,
+    "median": 0.0002998723954284305,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9708167642082757
+   },
+   "tyrosine": {
+    "voxel": 0.00032394679914773695,
+    "median": 0.0003310311418141532,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9785991655419732
+   },
+   "phenylalanine": {
+    "voxel": 0.0003795198420545796,
+    "median": 0.0003847289175445948,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9864604004210018
+   },
+   "acetoacetate": {
+    "voxel": 0.0001456310332162179,
+    "median": 0.00013333761505980574,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0921976754338842
+   },
+   "palmitate": {
+    "voxel": 0.002805228337928555,
+    "median": 0.0028692016586154673,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9777034421770888
+   },
+   "arginine": {
+    "voxel": 0.0003992355479273643,
+    "median": 0.0004147585928875923,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9625733011288446
+   },
+   "ornithine": {
+    "voxel": 0.0001838900334679353,
+    "median": 0.0001683669885077202,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.092197675433883
+   },
+   "citrulline": {
+    "voxel": 0.0003220837209302204,
+    "median": 0.0003220837209302303,
+    "rank": 49,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9999999999999692
+   },
+   "glycerol": {
+    "voxel": 2.6347771993278324e-06,
+    "median": 3.23522135043516e-05,
+    "rank": 45,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.08144039971093281
+   }
+  },
+  "most_depleted_vs_median": "glycerol",
+  "O2_ratio_to_median": 0.8610395881853183
+ },
+ "U080_on": {
+  "g": 4.03476245654693,
+  "urea_all_hosts": 0.8,
+  "task": 0.141,
+  "export": true,
+  "n_hosts": 788,
+  "total_unit_hosts": 111.10799999999999,
+  "N_uptake_units": 1.741,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": "N788",
+  "sha256": "3620d9a8259bcda4937d843e43d464d53c23d40fc132001778151b5664af841d",
+  "status": "REJECTED",
+  "rejection": {
+   "kind": "local_LP_infeasible",
+   "LP_calls": 153478,
+   "failed_voxel": 1178,
+   "commits": 81,
+   "scheduler_calls": 81,
+   "clock_ticks": 81,
+   "source_proposals": 82,
+   "setup_initialSolve_calls": 3001
+  },
+  "failed_voxel": 1178,
+  "failed_segment": 6,
+  "by_field": {
+   "oxygen": {
+    "voxel": 0.00041103280354831933,
+    "median": 0.00047921776294029123,
+    "rank": 6,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8577161268530284
+   },
+   "CO2": {
+    "voxel": 0.008235298557987826,
+    "median": 0.0075696702767836035,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0879335898217026
+   },
+   "glucose": {
+    "voxel": 0.004608161614980698,
+    "median": 0.004355386526569997,
+    "rank": 1881,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.058037349123585
+   },
+   "lactate": {
+    "voxel": 0.00456004785630062,
+    "median": 0.004635996235836619,
+    "rank": 40,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9836176787744321
+   },
+   "water": {
+    "voxel": 0.0070958899817135474,
+    "median": 0.006418037002234974,
+    "rank": 1851,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.1056168699623456
+   },
+   "serine": {
+    "voxel": 8.090792675367222e-05,
+    "median": 5.6531945109047106e-05,
+    "rank": 1852,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.4311895088273567
+   },
+   "glutamine": {
+    "voxel": 0.003909837795316567,
+    "median": 0.003911171807800769,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9996589225557566
+   },
+   "ammonia": {
+    "voxel": 7.997144278349223e-05,
+    "median": 0.0002599682540111144,
+    "rank": 23,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.3076200326370358
+   },
+   "alanine": {
+    "voxel": 0.0013353065231002943,
+    "median": 0.0014238644287755888,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9378045382091276
+   },
+   "urea": {
+    "voxel": 0.0017372649250827603,
+    "median": 0.001585578858865158,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0956660498905542
+   },
+   "asparagine": {
+    "voxel": 0.0002960681872709551,
+    "median": 0.0003046879602451477,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9717095057932147
+   },
+   "tyrosine": {
+    "voxel": 0.0003279515447342869,
+    "median": 0.0003349294561895886,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9791660263785464
+   },
+   "phenylalanine": {
+    "voxel": 0.00038246450792704884,
+    "median": 0.0003875953251735976,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.986762437745474
+   },
+   "acetoacetate": {
+    "voxel": 0.00013868162175721004,
+    "median": 0.00012657289305538196,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0956660498905553
+   },
+   "palmitate": {
+    "voxel": 0.0030060746354698136,
+    "median": 0.003053982089012481,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9843131190208916
+   },
+   "arginine": {
+    "voxel": 0.000408010652227305,
+    "median": 0.0004233004876220012,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9638794760653577
+   },
+   "ornithine": {
+    "voxel": 0.00017511492916800212,
+    "median": 0.00015982509377332113,
+    "rank": 1850,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.095666049890554
+   },
+   "citrulline": {
+    "voxel": 0.0003220837209302204,
+    "median": 0.0003220837209302303,
+    "rank": 49,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9999999999999692
+   },
+   "glycerol": {
+    "voxel": 9.253633403866446e-05,
+    "median": 0.00013614607807624043,
+    "rank": 33,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.6796841697257342
+   }
+  },
+  "most_depleted_vs_median": "ammonia",
+  "O2_ratio_to_median": 0.8577161268530284
+ },
+ "U100_on": {
+  "g": 4.961761297798378,
+  "urea_all_hosts": 1.0,
+  "task": 0.141,
+  "export": true,
+  "n_hosts": 788,
+  "total_unit_hosts": 111.10799999999999,
+  "N_uptake_units": 2.141,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": "N788",
+  "sha256": "a422044507fd9dc8b56e862fe05c66cb177722917b4a74b792c0f5b9b9f6964e",
+  "status": "REJECTED",
+  "rejection": {
+   "kind": "local_LP_infeasible",
+   "LP_calls": 100480,
+   "failed_voxel": 922,
+   "commits": 53,
+   "scheduler_calls": 53,
+   "clock_ticks": 53,
+   "source_proposals": 54,
+   "setup_initialSolve_calls": 3001
+  },
+  "failed_voxel": 922,
+  "failed_segment": 5,
+  "by_field": {
+   "oxygen": {
+    "voxel": 0.00041540150664563953,
+    "median": 0.00047612904733042674,
+    "rank": 131,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8724557112713958
+   },
+   "CO2": {
+    "voxel": 0.00637466400429032,
+    "median": 0.005904312897282567,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0796622935116176
+   },
+   "glucose": {
+    "voxel": 0.0036057095225450714,
+    "median": 0.003437435851873452,
+    "rank": 1751,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.048953254089064
+   },
+   "lactate": {
+    "voxel": 0.005230418913211248,
+    "median": 0.00525379254225262,
+    "rank": 380,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9955510940233376
+   },
+   "water": {
+    "voxel": 0.005722577864197463,
+    "median": 0.005219192689337475,
+    "rank": 1727,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.09644885805584
+   },
+   "serine": {
+    "voxel": 6.235612887053963e-05,
+    "median": 4.464787731792342e-05,
+    "rank": 1627,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.396620234071182
+   },
+   "glutamine": {
+    "voxel": 0.003910397589013236,
+    "median": 0.003911585873870973,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9996962140430881
+   },
+   "ammonia": {
+    "voxel": 0.00011151803931743505,
+    "median": 0.00026824582573806404,
+    "rank": 165,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.4157307537241227
+   },
+   "alanine": {
+    "voxel": 0.0013724682123438573,
+    "median": 0.0014513520455878386,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9456480366126255
+   },
+   "urea": {
+    "voxel": 0.001701167478639625,
+    "median": 0.0015638270259568025,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0878233016844001
+   },
+   "asparagine": {
+    "voxel": 0.0002996853157720674,
+    "median": 0.0003073634640831875,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9750193200938091
+   },
+   "tyrosine": {
+    "voxel": 0.0003308796963780482,
+    "median": 0.00033709534024895627,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9815611694118417
+   },
+   "phenylalanine": {
+    "voxel": 0.0003846175606062854,
+    "median": 0.00038918788698195564,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9882567609924557
+   },
+   "acetoacetate": {
+    "voxel": 0.0001336004174342244,
+    "median": 0.00012281444718765968,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0878233016844006
+   },
+   "palmitate": {
+    "voxel": 0.003123288184133388,
+    "median": 0.0031584476660499283,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9888681131891249
+   },
+   "arginine": {
+    "voxel": 0.0004144267492114233,
+    "median": 0.0004280463218109084,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9681820123068324
+   },
+   "ornithine": {
+    "voxel": 0.0001686988321838933,
+    "median": 0.00015507925958441754,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0878233016844006
+   },
+   "citrulline": {
+    "voxel": 0.00032208372093022245,
+    "median": 0.0003220837209302303,
+    "rank": 206,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9999999999999756
+   },
+   "glycerol": {
+    "voxel": 0.00020073147991285352,
+    "median": 0.00023231978402991224,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8640309337021784
+   }
+  },
+  "most_depleted_vs_median": "ammonia",
+  "O2_ratio_to_median": 0.8724557112713958
+ },
+ "U060_off": {
+  "g": 3.107763615295481,
+  "urea_all_hosts": 0.6,
+  "task": 0.0,
+  "export": false,
+  "n_hosts": 0,
+  "total_unit_hosts": 0.0,
+  "N_uptake_units": 1.341,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": null,
+  "sha256": "4da325c00b11c5c7aa0fe2d3d0e606be720750e83d646db56637a56d87483f17",
+  "status": "completed",
+  "max_ledger_error_pmol": 6.972200594645983e-14,
+  "focus_tissue_serine_uM": 0.0,
+  "crosses_K": false,
+  "uM_per_unit_host": null,
+  "tumor_uptake_pmol_h": 0.0,
+  "tumor_fraction_of_demand": 0.0,
+  "converged": NaN,
+  "lobule_serine_export_units": 0.0,
+  "hosts_at_task": null,
+  "lobule_lactate_units": -3193.2475531233813,
+  "lobule_O2_units": -19068.33576670823
+ },
+ "U100_off": {
+  "g": 4.961761297798378,
+  "urea_all_hosts": 1.0,
+  "task": 0.0,
+  "export": false,
+  "n_hosts": 0,
+  "total_unit_hosts": 0.0,
+  "N_uptake_units": 2.141,
+  "inlet_serine_mM": 0.0,
+  "Km_mM": 0.0128,
+  "steps": 400,
+  "ring": null,
+  "sha256": "28d2624742dfca47891261cb8bdbd4219c3de3cf9a71165f3374994e5dbb07fc",
+  "status": "REJECTED",
+  "rejection": {
+   "kind": "local_LP_infeasible",
+   "LP_calls": 108016,
+   "failed_voxel": 922,
+   "commits": 57,
+   "scheduler_calls": 57,
+   "clock_ticks": 57,
+   "source_proposals": 58,
+   "setup_initialSolve_calls": 3001
+  },
+  "failed_voxel": 922,
+  "failed_segment": 5,
+  "by_field": {
+   "oxygen": {
+    "voxel": 0.0004157922709600603,
+    "median": 0.0004761493261927492,
+    "rank": 125,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8732392299800171
+   },
+   "CO2": {
+    "voxel": 0.006662083423862187,
+    "median": 0.006172689790348609,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.079283691572963
+   },
+   "glucose": {
+    "voxel": 0.003774714903482894,
+    "median": 0.0035949733091016917,
+    "rank": 1735,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0499980330663752
+   },
+   "lactate": {
+    "voxel": 0.005230122085403861,
+    "median": 0.005242427052856378,
+    "rank": 591,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9976528109350015
+   },
+   "water": {
+    "voxel": 0.00590918815587793,
+    "median": 0.005407031805825987,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0928709813600277
+   },
+   "glutamine": {
+    "voxel": 0.003909732186025586,
+    "median": 0.003910964280802289,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9996849639402869
+   },
+   "ammonia": {
+    "voxel": 9.784482556306196e-05,
+    "median": 0.0002428890648770113,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.4028375077840841
+   },
+   "alanine": {
+    "voxel": 0.0013282956909332698,
+    "median": 0.0014100878287977648,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9419950047124153
+   },
+   "urea": {
+    "voxel": 0.001778073909744599,
+    "median": 0.0016356699623418154,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0870615409473567
+   },
+   "asparagine": {
+    "voxel": 0.0002953857887749762,
+    "median": 0.0003033470165624847,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9737553779901158
+   },
+   "tyrosine": {
+    "voxel": 0.00032739912690421226,
+    "median": 0.00033384393035124446,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9806951606391302
+   },
+   "phenylalanine": {
+    "voxel": 0.0003820583183461119,
+    "median": 0.00038679714441010836,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.987748549511079
+   },
+   "acetoacetate": {
+    "voxel": 0.00013964022916823252,
+    "median": 0.00012845659965721764,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0870615409473554
+   },
+   "palmitate": {
+    "voxel": 0.003102618722475802,
+    "median": 0.0031389477920894704,
+    "rank": 150,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9884263543008832
+   },
+   "arginine": {
+    "voxel": 0.00040680020727610694,
+    "median": 0.0004209219089468048,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.966450542557806
+   },
+   "ornithine": {
+    "voxel": 0.00017632537411920872,
+    "median": 0.00016220367244852046,
+    "rank": 1734,
+    "n_occupied": 1884,
+    "ratio_to_median": 1.0870615409473552
+   },
+   "citrulline": {
+    "voxel": 0.00032208372093022245,
+    "median": 0.0003220837209302303,
+    "rank": 206,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.9999999999999756
+   },
+   "glycerol": {
+    "voxel": 0.00018304300075870893,
+    "median": 0.00021579590866135847,
+    "rank": 149,
+    "n_occupied": 1884,
+    "ratio_to_median": 0.8482227577629954
+   }
+  },
+  "most_depleted_vs_median": "ammonia",
+  "O2_ratio_to_median": 0.8732392299800171
+ },
+ "NH7_marginal_cost_matched_reference": {},
+ "protected_changed": [],
+ "accepted": [
+  "U045_on",
+  "U060_off"
+ ],
+ "rejected": [
+  "U060_on",
+  "U080_on",
+  "U100_on",
+  "U100_off"
+ ]
+}

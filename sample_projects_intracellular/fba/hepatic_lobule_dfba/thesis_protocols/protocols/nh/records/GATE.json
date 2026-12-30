@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "postabsorptive-high-urea-engine-2026-12-08",
+  "artifact": {
+    "path": "runs/orchestrator/postabsorptive_high_urea_scope_2026_12_08/protocol.json",
+    "sha256": "3ce42e63be5f37c20169e37a786c60e13717af0c8c25fe74815462b48199da6b"
+  },
+  "outputs": [
+    "high_urea_inputs",
+    "high_urea_runs",
+    "high_urea_review"
+  ]
+}

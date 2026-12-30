@@ -1,0 +1,114 @@
+{
+ "PAR20_base": {
+  "family": "felig_task (base copy)",
+  "steps": 20,
+  "lines_changed": 2,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "c6daf32d531b16af298feedd1c66c9a142a19043bc11210aaae02b256c3e4dc9"
+ },
+ "C0_uniform_k15": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 1,
+   "FBP1": 1,
+   "G6Pase": 1,
+   "GP": 1
+  },
+  "kappa": 1.5,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "45ec388b5e33f8c89ecd22a5ee241c3842334be3f84f1f1b917c38ce1e39037f"
+ },
+ "C3_s3_k15": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 3,
+   "FBP1": 3,
+   "G6Pase": 3,
+   "GP": 3
+  },
+  "kappa": 1.5,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "b78d0aa61c355f63168b49b6afe1296776d4024c4eeac3c068435530ed6406f3"
+ },
+ "H1_central_k15": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 3.2,
+   "FBP1": 2.25,
+   "G6Pase": 2.2,
+   "GP": 2.25
+  },
+  "kappa": 1.5,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "b51cbff0c08eecfd73150409c9a620218ba085b416baba670462251a84aebbc0"
+ },
+ "H2_menosDP_k15": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 1.7,
+   "FBP1": 1.0,
+   "G6Pase": 0.9,
+   "GP": 2.0
+  },
+  "kappa": 1.5,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "1a5e07d3e6a3808fc5a51667bff1535412c68345fb7506b786e85254dd609694"
+ },
+ "H3_maisDP_k15": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 5.0,
+   "FBP1": 3.5,
+   "G6Pase": 3.7,
+   "GP": 2.4
+  },
+  "kappa": 1.5,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "c2f983a3b13f270fba9b5842ce497f6b6333d80dba8dd6a9b3f649122794a7fc"
+ },
+ "C3_s3_k10": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 3,
+   "FBP1": 3,
+   "G6Pase": 3,
+   "GP": 3
+  },
+  "kappa": 1.0,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "fa9cb13b5ff2e53fb373e2dac029e3567d45c1f967b1c1496ab0291c091db4ec"
+ },
+ "H4_central_k10": {
+  "family": "emergent (glucose_reward 200, glucose [0,10])",
+  "atpm": 21.6,
+  "dt": 0.02,
+  "steps": 400,
+  "s": {
+   "PEPCK": 3.2,
+   "FBP1": 2.25,
+   "G6Pase": 2.2,
+   "GP": 2.25
+  },
+  "kappa": 1.0,
+  "base": "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml",
+  "sha256": "901d18f7d1ba0a9e545ba92247ea06f1f0a3b4ddf3d5184cd8b5242479911d8a"
+ }
+}

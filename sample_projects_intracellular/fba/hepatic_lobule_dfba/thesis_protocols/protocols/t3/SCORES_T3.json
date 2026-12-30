@@ -1,0 +1,209 @@
+{
+ "bracos": {
+  "PAR_t3": {
+   "status": "accepted",
+   "steps": 220
+  },
+  "fel_pnh_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_media_uM": 64.35654066410727,
+   "O2_min_uM": 63.46409334836354,
+   "serina41_uM": 19.464426955397204,
+   "ledger_max_pmol": 2.089994843856857e-13
+  },
+  "fel_pnh_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_media_uM": 65.40566948349675,
+   "O2_min_uM": 63.710249532243026,
+   "serina41_uM": 12.42043474110463,
+   "ledger_max_pmol": 2.0747292772682613e-13
+  },
+  "d98_pnh_r075": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_media_uM": 64.41557668402127,
+   "O2_min_uM": 63.517948802158166,
+   "serina41_uM": 115.64208664915562,
+   "ledger_max_pmol": 2.076117056049043e-13
+  },
+  "d98_pnh_r150": {
+   "status": "accepted",
+   "steps": 600,
+   "O2_media_uM": 65.43493298526091,
+   "O2_min_uM": 63.720982907275335,
+   "serina41_uM": 112.68177921524027,
+   "ledger_max_pmol": 2.0175527915000657e-13
+  },
+  "fel_avas_r075_dt005": {
+   "status": "accepted",
+   "steps": 1600,
+   "O2_media_uM": 54.38832789648062,
+   "O2_min_uM": 50.84163613620985,
+   "serina41_uM": 19.45874217138972,
+   "ledger_max_pmol": 3.3238689578496405e-13
+  },
+  "fel_avas_r075_ocr": {
+   "status": "accepted",
+   "steps": 1600,
+   "O2_media_uM": 46.69349636370229,
+   "O2_min_uM": 39.58091635624993,
+   "serina41_uM": 19.940320602422926,
+   "ledger_max_pmol": 3.3043012770406227e-13
+  },
+  "fel_avas_r150_ocr": {
+   "status": "rejected",
+   "kind": "tumor_LP_infeasible",
+   "LP_calls": 1381860,
+   "failed_voxel": 1228,
+   "commits": 810,
+   "scheduler_calls": 810,
+   "clock_ticks": 810,
+   "source_proposals": 811,
+   "setup_initialSolve_calls": 2715
+  }
+ },
+ "referencias_T2": {
+  "fel_perf_r150": {
+   "O2_media_uM": 61.50463518801255,
+   "O2_min_uM": 60.34380840177388,
+   "serina41_uM": 21.258417333748696
+  },
+  "fel_avas_r150": {
+   "O2_media_uM": 38.65779706595018,
+   "O2_min_uM": 22.98132739110062,
+   "serina41_uM": 12.097783687609283
+  },
+  "d98_perf_r150": {
+   "O2_media_uM": 61.56296893070045,
+   "O2_min_uM": 60.4095807800421,
+   "serina41_uM": 115.61824025325728
+  },
+  "d98_avas_r150": {
+   "O2_media_uM": 38.90065068564716,
+   "O2_min_uM": 23.35188949364103,
+   "serina41_uM": 112.05325521764628
+  },
+  "fel_avas_r075": {
+   "O2_media_uM": 54.84584258033046,
+   "O2_min_uM": 51.30055586267505,
+   "serina41_uM": 19.474122690327157
+  },
+  "fel_avas_r075_passo400": {
+   "O2_media_uM": 54.8458010058622,
+   "O2_min_uM": 51.30049486825704,
+   "serina41_uM": 19.45771416469235
+  }
+ },
+ "T3-0": {
+  "detalhe": {
+   "states.f64.gz": true,
+   "fluxes.f64.gz": true,
+   "vessel.f64.gz": true,
+   "tumor_fluxes.f64.gz": true
+  },
+  "passa": true
+ },
+ "T3-1": {
+  "detalhe": {
+   "fel_pnh_r075": 600,
+   "fel_pnh_r150": 600,
+   "d98_pnh_r075": 600,
+   "d98_pnh_r150": 600,
+   "fel_avas_r075_dt005": 1600,
+   "fel_avas_r075_ocr": 1600
+  },
+  "passa": true
+ },
+ "T3-2": {
+  "detalhe": {
+   "status": "rejected",
+   "kind": "tumor_LP_infeasible",
+   "LP_calls": 1381860,
+   "failed_voxel": 1228,
+   "commits": 810,
+   "scheduler_calls": 810,
+   "clock_ticks": 810,
+   "source_proposals": 811,
+   "setup_initialSolve_calls": 2715
+  },
+  "passa": true
+ },
+ "T3-3": {
+  "media": 46.69349636370229,
+  "minimo": 39.58091635624993,
+  "queda_adicional": 7.6948315327783305,
+  "passa": true
+ },
+ "T3-4": {
+  "dt005": {
+   "status": "accepted",
+   "steps": 1600,
+   "O2_media_uM": 54.38832789648062,
+   "O2_min_uM": 50.84163613620985,
+   "serina41_uM": 19.45874217138972,
+   "ledger_max_pmol": 3.3238689578496405e-13
+  },
+  "dt002_passo400": {
+   "O2_media_uM": 54.8458010058622,
+   "O2_min_uM": 51.30049486825704,
+   "serina41_uM": 19.45771416469235
+  },
+  "rel_O2": 0.008341078095161492,
+  "rel_serina": 5.2832860461649034e-05,
+  "passa": true
+ },
+ "T3-5": {
+  "f_vaso_fel_r150": 0.0352214776792567,
+  "fel_pnh_r150": 12.42043474110463,
+  "d98_pnh_r150": 112.68177921524027,
+  "passa": false,
+  "f_vaso_fel_r075_exploratorio": -0.004042218450203497
+ },
+ "T3-6": {
+  "detalhe": {
+   "fel_pnh_r075": 63.46409334836354,
+   "fel_pnh_r150": 63.710249532243026,
+   "d98_pnh_r075": 63.517948802158166,
+   "d98_pnh_r150": 63.720982907275335
+  },
+  "passa": true
+ },
+ "T3-7": {
+  "detalhe": [
+   {
+    "voxel": 1078,
+    "motor": 56.60289805035886,
+    "offline": 56.6028980503589,
+    "O2_motor": -1.17
+   },
+   {
+    "voxel": 1079,
+    "motor": 56.60289805035886,
+    "offline": 56.6028980503589,
+    "O2_motor": -1.17
+   },
+   {
+    "voxel": 1080,
+    "motor": 56.60289805035885,
+    "offline": 56.6028980503589,
+    "O2_motor": -1.17
+   }
+  ],
+  "passa": true
+ },
+ "T3-8": {
+  "ledger": {
+   "fel_pnh_r075": 2.089994843856857e-13,
+   "fel_pnh_r150": 2.0747292772682613e-13,
+   "d98_pnh_r075": 2.076117056049043e-13,
+   "d98_pnh_r150": 2.0175527915000657e-13,
+   "fel_avas_r075_dt005": 3.3238689578496405e-13,
+   "fel_avas_r075_ocr": 3.3043012770406227e-13
+  },
+  "sealed_alterados": [],
+  "passa": true
+ },
+ "placar": "8/9"
+}

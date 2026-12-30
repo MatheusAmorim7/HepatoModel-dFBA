@@ -1,0 +1,68 @@
+{
+  "scope": "In the new folder notebooks/lobule_nitrogen_urea_pair_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL binary native_ts2, run five 8-min arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed so all tissue serine is hepatocyte-derived) in which the nitrogen supply factor g and the imposed urea are varied together as self-consistent literature pairs rather than held at the inherited scenario-L constants: van de Poll 2008 (g=1.2 and 1.3 with urea 0.21) and Felig 1973 plus van de Poll ammonia (g=1.4 with urea 0.19), each hepatocyte of the induced ring exporting that pair's own nitrogen ceiling s_max = 0.4315g - 2U; rings of 788, 409 and 154 hosts around the focus; g scales the N-carrier exchange bounds via bound_scales as in protocol TS; after a static preflight that reproduces s_max by LP bisection and checks all 3000 hosts for feasibility; score registered predictions NU0-NU8, whose central claim NU2 is that the Felig pair at 788 hosts crosses the measured 12.76 uM threshold while the van de Poll pair does not. The tracer urea pair (1.1) is deliberately not run and is reported as arithmetically incompatible with every arteriovenous nitrogen measurement. Out of scope: adopting any pair as calibrated, deciding between tracer and arteriovenous urea, stagnant or reduced perfusion, contact or junctional delivery, zonated glutamine cycle, VO2 recalibration, tumour agent with own network, CXCL5-CXCR2 induction, hepatocyte serine uptake, project change, Git commit or push, formal stage promotion.",
+  "authorization": "Researcher: Talvez resolver isso [VO2 target and tracer-vs-AV urea discrepancy] / Sim (answer to: write the protocol that treats the nitrogen-urea pair as an axis rather than a constant)",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_nitrogen_urea_pair_2026_12_08 only, using an unmodified copy of the protocol SZ/DS/IL binary native_ts2, run five 8-min arms on the TS L_off base (postabsorptive lobule, 60-cell kinetic tumour in the pericentral focus, tumour Km 0.0128 mM, plasma serine inlet removed so all tissue serine is hepatocyte-derived) in which the nitrogen supply factor g and the imposed urea are varied together as self-consistent literature pairs rather than held at the inherited scenario-L constants: van de Poll 2008 (g=1.2 and 1.3 with urea 0.21) and Felig 1973 plus van de Poll ammonia (g=1.4 with urea 0.19), each hepatocyte of the induced ring exporting that pair's own nitrogen ceiling s_max = 0.4315g - 2U; rings of 788, 409 and 154 hosts around the focus; g scales the N-carrier exchange bounds via bound_scales as in protocol TS; after a static preflight that reproduces s_max by LP bisection and checks all 3000 hosts for feasibility; score registered predictions NU0-NU8, whose central claim NU2 is that the Felig pair at 788 hosts crosses the measured 12.76 uM threshold while the van de Poll pair does not. The tracer urea pair (1.1) is deliberately not run and is reported as arithmetically incompatible with every arteriovenous nitrogen measurement. Out of scope: adopting any pair as calibrated, deciding between tracer and arteriovenous urea, stagnant or reduced perfusion, contact or junctional delivery, zonated glutamine cycle, VO2 recalibration, tumour agent with own network, CXCL5-CXCR2 induction, hepatocyte serine uptake, project change, Git commit or push, formal stage promotion.",
+  "outputs": [
+    "nitrogen_urea_pair_inputs",
+    "nitrogen_urea_pair_runs",
+    "nitrogen_urea_pair_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_local_induction_2026_12_08/SCORES_IL.json",
+    "sha256": "4fc952b7d0cfb330282bfd02efa20c214aaae42cbf7242331e5318d4cb2dc78b"
+  },
+  "protected": {
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/main.cpp": "40cfbc656f814f8c61804ac575e72e2389c8041f7cd9a2e113f11faa2d4fbe4f",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/arms/A3_s3_pal449/control.xml": "97812356a013a8ef6c5ed43c809252f6cba0c09c5902bac42be8ae4777c8b1d8",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/host_atpm21.6.xml": "da8a345f3bc71c79cc8627fcbd7a34b6c67a0b036861ee823ab1b1c03c03eb79",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/cells.csv": "b39c0a7d562e5c42424a5aaafbf1231845e6750ff9718a173a239dfbb5e4168b",
+    "notebooks/lobule_tumor_serine_focus_2026_12_07/runs/T0_control/bounds.f64": "3367a2d5e0d2eb31c2baad1954121849545b094a4cd97261913911cb73e465be",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/SCORES_TS.json": "759664f258d8a7d9aad0658ea30de13e6edae273bb1ba2c330fdc3c5b9773c81",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/inputs/L_off/control.xml": "ee20eb7b49808a6704758672cf638511e7a2ecd05c8a1c4458245209afd99aa8",
+    "notebooks/lobule_tumor_sink_nitrogen_scenarios_2026_12_07/scenarios.py": "b30f8c80fcf7e845508152f6c4446f4d4057cf9f0164619e1b435c0254bfd07c",
+    "notebooks/lobule_liver_serine_systemic_2026_12_07/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_liver_serine_systemic_2026_12_07/main_ts2.cpp": "d0fa97b593185c2d92d771a1da2a2105f0d4fc67c13d303a97ca6e4416314cfe",
+    "notebooks/lobule_liver_serine_systemic_2026_12_07/SCORES_SZ.json": "a89275d45973d25c96e55ac00a532ea400e06d33f8baed7245fab0266706e0c3",
+    "notebooks/lobule_diet_serine_regime_2026_12_07/SCORES_DS.json": "ac3c3de414b6d3e9340e7e834a80c868aa3fe7c9c12fcdecd57fe2fd30052d75",
+    "notebooks/lobule_diet_serine_regime_2026_12_07/RESULTADOS_PT.md": "051a0cf881297c1193d64a611c40fe4576341372b75764b0819602213bc3c0d1",
+    "notebooks/lobule_local_induction_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_local_induction_2026_12_08/SCORES_IL.json": "4fc952b7d0cfb330282bfd02efa20c214aaae42cbf7242331e5318d4cb2dc78b",
+    "notebooks/lobule_local_induction_2026_12_08/RESULTADOS_PT.md": "c20cd5da934de3aebaf5c4e33cd9ea9fc654c5cafd6aab8680acd564fe5071ee",
+    "notebooks/lobule_local_induction_2026_12_08/scenarios4.py": "27fd97f657a1a9fbe8899a9373fb72ecc39c94c4be5d7f4da61f965acebc8e97",
+    "notebooks/literature_urea_nitrogen_2026_12_07/APORTE_N_HEPATICO_PT.md": "efd59951e8d5b2c24a6249d2215c3d0c4a9ba49d98b5e7a34ab2cb8099528501",
+    "notebooks/literature_urea_nitrogen_2026_12_07/LEVANTAMENTO_UREIA_PT.md": "9b399fe0c5552e601da046e3b514d92446f7e6a814fc5dfe67dc5e76a2ef8365",
+    "notebooks/literature_ganguly_induction_extent_2026_12_08/EXTENSAO.json": "3806b2692362e7537900b53a482cb7acbf96efe6af2b9ff4041628388c2abbf1",
+    "notebooks/literature_ganguly_induction_extent_2026_12_08/RESULTADOS_PT.md": "8483029227a05e816472d07fbe775843826b1fedd1284f45043e4863775682ab"
+  },
+  "inputs": {
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/PROTOCOL_NU.md": "f888a44223409c68b5e2adee2cea1c66dcf0d60e8733e8b0a41f67d90e64fc4d",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/scenarios5.py": "03c853b7824ae2035c8570d5132abef4e55fe63b6d28a28b10a28f82c1abad11",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/preflight.py": "c4dcf9935f3f4b7cb720acc2f7c8e73887c28e028ba7d91606f294411608a8d7",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/PREFLIGHT.json": "6dcb7d5652919bb464cc86af7de4cc435b8d7a2fd2189de180bd6b76f87d4140",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/main_ts2.cpp": "d0fa97b593185c2d92d771a1da2a2105f0d4fc67c13d303a97ca6e4416314cfe",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/native_ts2": "571b2f7e3683c77fefe422322af13cf80f7988efddd079bf0fdf446721c91c91",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/make_inputs.py": "5584235395f24d6262303cd230e165502465162b74a2f6220404bf6bacd92c42",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/arms.json": "1e2b4fa81b0e65b3fba1a4a3bda3aadf9a59608cb60e35a045a602f5014ea51a",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/run.sh": "1f3f3fa821f909fd050a30f7908a4ccc5e73a68e0078ad53e4d4a30c858dcc27",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/felig_N154/control.xml": "c1a5c5035c69f36749c0c0e978248500eab30abee6efe0256215333408c821ee",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/felig_N409/control.xml": "4eed00f30633130da729c778466b430315e233ee68efd3624513672a7bb85257",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/felig_N788/control.xml": "f78edd350a6833e3e3b565525b1ffd14ce370b351852b2930907ecdc5c28e94b",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/vdP_N788/control.xml": "4662c6df0e58de5fbddeee532516fa60e88f15d713f9fabe2fc79f4c3fb86bd7",
+    "notebooks/lobule_nitrogen_urea_pair_2026_12_08/inputs/vdPhi_N788/control.xml": "9c612d0a7e9bb912b04821b8b2f71704a0444a39e545bcc0be2139d8998185f3"
+  },
+  "criteria": "Predictions NU0-NU8 of PROTOCOL_NU.md scored including failures; per-field mass balance <= 1e-9 pmol, no clipping/repair; protected files unchanged by hash.",
+  "exclusions": [
+    "adoption of any nitrogen-urea pair as calibrated",
+    "deciding between tracer and arteriovenous urea",
+    "stagnant or reduced perfusion",
+    "contact or junctional delivery",
+    "zonated glutamine cycle",
+    "VO2 recalibration",
+    "tumour agent with own network",
+    "CXCL5-CXCR2 induction",
+    "hepatocyte serine uptake",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

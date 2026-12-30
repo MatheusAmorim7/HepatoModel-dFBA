@@ -1,0 +1,76 @@
+{
+ "sx_r075_E100": {
+  "voxels_foco": 41,
+  "celulas_por_voxel": 2,
+  "hosts_excluidos": 67,
+  "hosts": 2933,
+  "voxels_ocupados": 1843,
+  "exportadores": 721,
+  "E": 0.22409999999999997,
+  "E_fator": 1.0,
+  "P": 0.82629,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "vascular": "perf_so_tumor",
+  "lei": "cinetica J = E - P*C",
+  "rotulo": "felig_N788",
+  "origem": "RH/felig_N788_hb",
+  "foco": "r075",
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ]
+ },
+ "sx_r075_E075": {
+  "voxels_foco": 41,
+  "celulas_por_voxel": 2,
+  "hosts_excluidos": 67,
+  "hosts": 2933,
+  "voxels_ocupados": 1843,
+  "exportadores": 721,
+  "E": 0.16807499999999997,
+  "E_fator": 0.75,
+  "P": 0.82629,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "vascular": "perf_so_tumor",
+  "lei": "cinetica J = E - P*C",
+  "rotulo": "felig_N788",
+  "origem": "RH/felig_N788_hb",
+  "foco": "r075",
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ]
+ },
+ "sx_r150_E075": {
+  "voxels_foco": 178,
+  "celulas_por_voxel": 2,
+  "hosts_excluidos": 286,
+  "hosts": 2714,
+  "voxels_ocupados": 1706,
+  "exportadores": 502,
+  "E": 0.16807499999999997,
+  "E_fator": 0.75,
+  "P": 0.82629,
+  "steps": 600,
+  "start_step": 200,
+  "glicose_mM": 5.4,
+  "vascular": "perf_so_tumor",
+  "lei": "cinetica J = E - P*C",
+  "rotulo": "felig_N788",
+  "origem": "RH/felig_N788_hb",
+  "foco": "r150",
+  "centro_foco": [
+   29.048780487804876,
+   24.26829268292683
+  ]
+ },
+ "_referencia_T5": {
+  "braco": "lobule_tumor_t5_2026_12_11/inputs/kin_pnh2_r150",
+  "papel": "r150 com E = 0,2241 (ja rodado no T5)",
+  "serina41_uM_T5": 10.7568
+ }
+}

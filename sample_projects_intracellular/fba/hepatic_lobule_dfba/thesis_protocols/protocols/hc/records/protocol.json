@@ -1,0 +1,59 @@
+{
+  "scope": "In the new folder notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14 only, protocol HC: the per-enzyme zonation arms of protocol H (2026-12-03; ATPM 5, old perfusion, no urea task, before the haematocrit fix) are repeated on the calibrated base lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb (ATPM 21.6, Hct 0.421, serial vascular sinusoid, felig inlets, urea task 0.21, tumour serine sink kept). Per arm the only changes are: emergent glucose family exactly as in H (glucose bounds [0,10], no glucose task, glycogen ceiling = GP profile, glucose_reward 200) and PEPCK/FBP1/G6Pase ceilings kappa*E_s(x)*J with the H values of s (Berndt 2018 Fig 2C) and kappa 1.5 or 1.0; output redirected. Arms: PAR20_base (engine parity, 20 steps), C0_uniform_k15, C3_s3_k15, H1_central_k15, H2_menosDP_k15, H3_maisDP_k15, C3_s3_k10, H4_central_k10; engine native_t3 unchanged, dt 0.02, 400 steps, 3000 hosts. Score HC0..HC7 of PROTOCOL_HC.md. Out of scope: tuning s, kappa, lambda, ATPM, steps or weights after results; repairs; ATP relaxation; removing hosts; changing the calibrated base, urea task or tumour sink; touching BioFVM/, core/ or modules/; any calibration or biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "authorization": "Researcher 2026-12-14: 'Ok, vamos fazer isso' in reply to the proposal to repeat the enzymatic zonation arms (protocol H, ATPM 5) on the calibrated model before the RIC paper deadline (2026-12-18), registering the protocol first.",
+  "proposed_scope_text_answered_by_authorization": "In the new folder notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14 only, protocol HC: the per-enzyme zonation arms of protocol H (2026-12-03; ATPM 5, old perfusion, no urea task, before the haematocrit fix) are repeated on the calibrated base lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb (ATPM 21.6, Hct 0.421, serial vascular sinusoid, felig inlets, urea task 0.21, tumour serine sink kept). Per arm the only changes are: emergent glucose family exactly as in H (glucose bounds [0,10], no glucose task, glycogen ceiling = GP profile, glucose_reward 200) and PEPCK/FBP1/G6Pase ceilings kappa*E_s(x)*J with the H values of s (Berndt 2018 Fig 2C) and kappa 1.5 or 1.0; output redirected. Arms: PAR20_base (engine parity, 20 steps), C0_uniform_k15, C3_s3_k15, H1_central_k15, H2_menosDP_k15, H3_maisDP_k15, C3_s3_k10, H4_central_k10; engine native_t3 unchanged, dt 0.02, 400 steps, 3000 hosts. Score HC0..HC7 of PROTOCOL_HC.md. Out of scope: tuning s, kappa, lambda, ATPM, steps or weights after results; repairs; ATP relaxation; removing hosts; changing the calibrated base, urea task or tumour sink; touching BioFVM/, core/ or modules/; any calibration or biological validation claim; project change; Git commit or push; formal stage promotion.",
+  "outputs": [
+    "zonation_hc_runs",
+    "zonation_hc_review"
+  ],
+  "parent": {
+    "path": "notebooks/lobule_zonation_per_enzyme_2026_12_03/SCORES_H.json",
+    "sha256": "84abe3e39f0a86f482931139499eee23200aa61b0967038a92668d532107c4fe"
+  },
+  "protected": {
+    "notebooks/lobule_zonation_per_enzyme_2026_12_03/SCORES_H.json": "84abe3e39f0a86f482931139499eee23200aa61b0967038a92668d532107c4fe",
+    "notebooks/lobule_zonation_per_enzyme_2026_12_03/PROTOCOL_H.md": "25679f19ccd8c1318275290bea0d9db3d4f73c3189632bd6388295cd01a2b784",
+    "notebooks/lobule_zonation_per_enzyme_2026_12_03/RESULTADOS_PT.md": "9269cfa6af0edc41fd0c141b37cf8bfaf3455c40813665d720a341cbc7e93922",
+    "notebooks/lobule_hb_flow_correction_2026_12_09/inputs/FEL_U021_hb/control.xml": "66aa5a2586920854a923cb5aef05f6f10a84658de30b27735e5e4787f18c50dd",
+    "notebooks/lobule_hb_flow_correction_2026_12_09/SCORES_HB.json": "a290e2cf0e28afb43db19d7a536665e8ba1fe2735958f8b7f212ca4c624df068",
+    "notebooks/lobule_hb_flow_correction_2026_12_09/runs/FEL_U021_hb/fluxes.f64.gz": "10ef4729c6370baad4351eb92a4cea61f0b7bc577c260dbf295bf20c0a96482d",
+    "notebooks/lobule_tumor_t3_2026_12_11/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "sample_projects_intracellular/fba/hepatic_lobule_dfba/config/host_atpm21.6.xml": "da8a345f3bc71c79cc8627fcbd7a34b6c67a0b036861ee823ab1b1c03c03eb79"
+  },
+  "inputs": {
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/PROTOCOL_HC.md": "ab2302ad1fc68af3670e0c276b7cb231c5cd74529a16cd463a697eb30189f37a",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/main_t3.cpp": "53024ee9c2f671781460229e786c0eda63ad3f4c065a55d38cda0cacf641d7e9",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/vascular_t2.h": "51c25850b91500b3e717af958a1c248f0ee3e4550a0dd0d0d84f292294c46641",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/tumor_lp.h": "efc00d327b175e25671c1722294e91a3fdce6f25c8b3682c74594aa481ce5598",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/cache_kt.h": "51f77a3109f75f91cfd318e5ac6a28c9f086e82b04e202d1dda06bc3c2ae055f",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/build.sh": "5f5ba08cb510aa16a2fd275696326bcb9eeba80ab0fad5d4e53d0fb5adf818a5",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/native_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/make_inputs_hc.py": "24301034e188fe3ab3028d457b4f9c3da6c7db36347e4b850e0da6c62210fe73",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/arms.json": "0923434775933260ca44f529e07c0d99ad865ad56e69680fd3bbcead9068cfe9",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/run.sh": "e18b45b8a6c73a270dfc1eb0c514510427ed388dbd1cd7d095d19911b970d274",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/analyze_hc.py": "70c5b4b41e7257bee8dfd6e1f80b18af7e85ab9953ab9347f44afd8591d54984",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/snapshot_sealed.py": "2104bca547a2adaa7198235012514ef8a2c6fcdb4d26fc6cbd0da30049dde817",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/sealed_mtimes.json": "2764e353506a55f5a344ad2ef69a7ee9ad500ea9218822c2b13e27cf25cd90a8",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/C0_uniform_k15/control.xml": "45ec388b5e33f8c89ecd22a5ee241c3842334be3f84f1f1b917c38ce1e39037f",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/C3_s3_k10/control.xml": "fa9cb13b5ff2e53fb373e2dac029e3567d45c1f967b1c1496ab0291c091db4ec",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/C3_s3_k15/control.xml": "b78d0aa61c355f63168b49b6afe1296776d4024c4eeac3c068435530ed6406f3",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/H1_central_k15/control.xml": "b51cbff0c08eecfd73150409c9a620218ba085b416baba670462251a84aebbc0",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/H2_menosDP_k15/control.xml": "1a5e07d3e6a3808fc5a51667bff1535412c68345fb7506b786e85254dd609694",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/H3_maisDP_k15/control.xml": "c2f983a3b13f270fba9b5842ce497f6b6333d80dba8dd6a9b3f649122794a7fc",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/H4_central_k10/control.xml": "901d18f7d1ba0a9e545ba92247ea06f1f0a3b4ddf3d5184cd8b5242479911d8a",
+    "notebooks/lobule_zonation_per_enzyme_calibrated_2026_12_14/inputs/PAR20_base/control.xml": "c6daf32d531b16af298feedd1c66c9a142a19043bc11210aaae02b256c3e4dc9"
+  },
+  "criteria": "HC0..HC7 scored with pre-fixed criteria, failures reported; no hosts removed; sealed folders (H, ZN0, HB, RH, T2-T5) unchanged by mtime/size; no calibration or biological validation claim.",
+  "exclusions": [
+    "post-hoc tuning",
+    "repairs",
+    "ATP relaxation",
+    "removing hosts",
+    "changing the calibrated base",
+    "touching BioFVM/, core/ or modules/",
+    "calibration or biological validation claim",
+    "project change",
+    "Git mutation",
+    "formal scientific stage promotion"
+  ]
+}

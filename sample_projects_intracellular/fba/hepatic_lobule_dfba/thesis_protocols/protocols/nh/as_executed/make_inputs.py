@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Inputs do protocolo NH (PROTOCOL_NH.md). Base: control.xml do braco TS L_off."""
+import hashlib, json, sys
+from pathlib import Path
+import xml.etree.ElementTree as ET
+HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); from scenarios7 import *
+SRC = NB / "lobule_tumor_sink_nitrogen_scenarios_2026_12_07/inputs/L_off/control.xml"; out = {}
+for name, v in ARMS.items():
+    hosts, q, g, U = set(v["hosts"]), v["task"], v["g"], v["U"]
+    tree = ET.parse(SRC); root = tree.getroot(); fc = root.find("finite_resource_control")
+    fc.set("output", str(HERE / "runs")); root.find("save/folder").text = str(HERE / "runs")
+    c = fc.find("case"); c.set("label", name); c.set("steps", "400")
+    ts = fc.find("tumor_sink"); assert ts is not None; ts.set("Km_mM", repr(TUMOR["Km_mM"]))
+    vas = fc.find("vascular"); inl = [i for i in vas.findall("inlet") if i.get("field") == "serine"]
+    assert len(inl) == 1; vas.remove(inl[0])                       # dieta sem serina
+    for old in fc.findall("bound_scales"): fc.remove(old)
+    bs = ET.SubElement(fc, "bound_scales")
+    for r in NIN: ET.SubElement(bs, "scale", reaction=r, lower=repr(g), upper="1.0")
+    for r in NOUT: ET.SubElement(bs, "scale", reaction=r, lower="1.0", upper=repr(g))
+    n_set = 0
+    for i, p in enumerate(fc.find("capacity_maps")):
+        assert int(p.get("cell_id")) == i
+        p.set("urea_task", repr(U)); p.set("serine_task", repr(q) if i in hosts else "0.0")
+        n_set += i in hosts
+    assert n_set == len(hosts), (name, n_set, len(hosts))
+    d = HERE / "inputs" / name; d.mkdir(parents=True, exist_ok=True)
+    tree.write(d / "control.xml", encoding="utf-8", xml_declaration=True)
+    out[name] = dict(g=g, urea_all_hosts=U, task=q, export=v["export"], n_hosts=len(hosts),
+                     total_unit_hosts=len(hosts) * q, N_uptake_units=0.4315 * g, inlet_serine_mM=0.0,
+                     Km_mM=TUMOR["Km_mM"], steps=400, ring=RING if v["export"] else None,
+                     sha256=hashlib.sha256((d / "control.xml").read_bytes()).hexdigest())
+(HERE / "inputs/arms.json").write_text(json.dumps(out, indent=1))
+for k, v in out.items(): print("%-10s g=%.3f U=%.2f tarefa=%.3f %4d hosts  N=%.3f" % (k, v["g"], v["urea_all_hosts"], v["task"], v["n_hosts"], v["N_uptake_units"]))

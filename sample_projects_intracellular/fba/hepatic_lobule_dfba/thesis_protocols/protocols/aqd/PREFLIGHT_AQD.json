@@ -1,0 +1,176 @@
+{
+ "disse_monolithic_vs_lie": {
+  "kin_perf2_r150": {
+   "phi_1.0": {
+    "lie_O2_focus_uM": 61.511063041051074,
+    "lie_O2_tissue_mean_uM": 68.57934377159432,
+    "lie_drained_voxels": 298,
+    "mono_O2_focus_new_uM": 60.800175943987696,
+    "mono_O2_tissue_mean_new_uM": 68.28399011485513,
+    "mono_O2_min_transient_uM": 58.93645422262105,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 17.38437860657542,
+    "mono_ser41_av_uM": 17.384379519295294,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.5": {
+    "lie_O2_focus_uM": 63.43265570329584,
+    "lie_O2_tissue_mean_uM": 69.72782840408476,
+    "lie_drained_voxels": 972,
+    "mono_O2_focus_new_uM": 60.800175943987995,
+    "mono_O2_tissue_mean_new_uM": 68.28399011485536,
+    "mono_O2_min_transient_uM": 58.936454222621244,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 17.384335120391636,
+    "mono_ser41_av_uM": 17.384335124022012,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.2": {
+    "lie_O2_focus_uM": 65.53661454188772,
+    "lie_O2_tissue_mean_uM": 71.28026548363378,
+    "lie_drained_voxels": 1884,
+    "mono_O2_focus_new_uM": 60.800175943987654,
+    "mono_O2_tissue_mean_new_uM": 68.28399011485517,
+    "mono_O2_min_transient_uM": 58.93645422262089,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 17.3843350271045,
+    "mono_ser41_av_uM": 17.3843350271045,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.049": {
+    "lie_O2_focus_uM": 66.66091439448742,
+    "lie_O2_tissue_mean_uM": 72.18465500297303,
+    "lie_drained_voxels": 1884,
+    "mono_O2_focus_new_uM": 60.800175943987654,
+    "mono_O2_tissue_mean_new_uM": 68.28399011485516,
+    "mono_O2_min_transient_uM": 58.93645422262099,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 17.38433502710725,
+    "mono_ser41_av_uM": 17.38433502710725,
+    "mono_ser_neg_count": 0
+   }
+  },
+  "kin_pnh2_r150": {
+   "phi_1.0": {
+    "lie_O2_focus_uM": 66.6199861976578,
+    "lie_O2_tissue_mean_uM": 69.00896647833883,
+    "lie_drained_voxels": 214,
+    "mono_O2_focus_new_uM": 66.59223282700873,
+    "mono_O2_tissue_mean_new_uM": 68.77198763905152,
+    "mono_O2_min_transient_uM": 60.90328069766313,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 10.756772971569275,
+    "mono_ser41_av_uM": 10.75677388948123,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.5": {
+    "lie_O2_focus_uM": 66.79130189834093,
+    "lie_O2_tissue_mean_uM": 70.01179023386756,
+    "lie_drained_voxels": 794,
+    "mono_O2_focus_new_uM": 66.592232827009,
+    "mono_O2_tissue_mean_new_uM": 68.7719876390517,
+    "mono_O2_min_transient_uM": 60.9032806976632,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 10.75672879084739,
+    "mono_ser41_av_uM": 10.756728794336416,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.2": {
+    "lie_O2_focus_uM": 67.03359245651639,
+    "lie_O2_tissue_mean_uM": 71.41046523806499,
+    "lie_drained_voxels": 1706,
+    "mono_O2_focus_new_uM": 66.59223282700867,
+    "mono_O2_tissue_mean_new_uM": 68.77198763905156,
+    "mono_O2_min_transient_uM": 60.90328069766322,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 10.75672870025131,
+    "mono_ser41_av_uM": 10.75672870025131,
+    "mono_ser_neg_count": 0
+   },
+   "phi_0.049": {
+    "lie_O2_focus_uM": 67.81785305823647,
+    "lie_O2_tissue_mean_uM": 72.28705225535657,
+    "lie_drained_voxels": 1884,
+    "mono_O2_focus_new_uM": 66.59223282700867,
+    "mono_O2_tissue_mean_new_uM": 68.77198763905152,
+    "mono_O2_min_transient_uM": 60.90328069766313,
+    "mono_O2_neg_count": 0,
+    "mono_ser41_new_uM": 10.756728700253216,
+    "mono_ser41_av_uM": 10.756728700253216,
+    "mono_ser_neg_count": 0
+   }
+  }
+ },
+ "portal_arterial_o2": {
+  "A19_arterial_095": {
+   "S_in": 0.95,
+   "PO2_inlet_mmHg": 79.75303862050727,
+   "Cin_dissolved_mM": 0.10766660213768482,
+   "beta_storage": 78.52945883058226,
+   "beta_flow": 135.62946257440805,
+   "extraction": 0.15534455420036886,
+   "S_PP_seg0": 0.9120354378325822,
+   "S_PC_seg7": 0.8024226735096496,
+   "PO2_PP_seg0_mmHg": 63.72670281259224,
+   "PO2_PC_seg7_mmHg": 45.0367121844376,
+   "tissue_O2_focus_uM": 85.52788810032429,
+   "tissue_O2_min_uM": 83.41138411254154
+  },
+  "splanchnic_high_091": {
+   "S_in": 0.91,
+   "PO2_inlet_mmHg": 63.13679446416807,
+   "Cin_dissolved_mM": 0.08523467252662689,
+   "beta_storage": 95.02001661905737,
+   "beta_flow": 164.11056410890737,
+   "extraction": 0.16237914203229364,
+   "S_PP_seg0": 0.8724988043758624,
+   "S_PC_seg7": 0.7622349807506128,
+   "PO2_PP_seg0_mmHg": 54.63700210323668,
+   "PO2_PC_seg7_mmHg": 41.25915395891192,
+   "tissue_O2_focus_uM": 65.83644971999023,
+   "tissue_O2_min_uM": 63.88236104139554
+  },
+  "dual_high_089": {
+   "S_in": 0.889,
+   "PO2_inlet_mmHg": 57.91533892942426,
+   "Cin_dissolved_mM": 0.07818570755472275,
+   "beta_storage": 101.19624477993327,
+   "beta_flow": 174.77762483580875,
+   "extraction": 0.1662763329039394,
+   "S_PP_seg0": 0.8516348012015896,
+   "S_PC_seg7": 0.7411803400483978,
+   "PO2_PP_seg0_mmHg": 51.19373054255764,
+   "PO2_PC_seg7_mmHg": 39.570075487045024,
+   "tissue_O2_focus_uM": 59.58505354073833,
+   "tissue_O2_min_uM": 57.67855551406821
+  },
+  "dual_central_083": {
+   "S_in": 0.8275,
+   "PO2_inlet_mmHg": 47.90150985219103,
+   "Cin_dissolved_mM": 0.0646670383004579,
+   "beta_storage": 113.88723209777571,
+   "beta_flow": 196.69642849356774,
+   "extraction": 0.17874734749683152,
+   "S_PP_seg0": 0.7903693544414813,
+   "S_PC_seg7": 0.6795865699463719,
+   "PO2_PP_seg0_mmHg": 43.81341801668878,
+   "PO2_PC_seg7_mmHg": 35.40571269640527,
+   "tissue_O2_focus_uM": 47.43485641174371,
+   "tissue_O2_min_uM": 45.610351396189685
+  },
+  "dual_low_075": {
+   "S_in": 0.75,
+   "PO2_inlet_mmHg": 40.25745997819716,
+   "Cin_dissolved_mM": 0.054347570970566174,
+   "beta_storage": 122.82057653717551,
+   "beta_flow": 212.12534807802334,
+   "extraction": 0.19729049230630868,
+   "S_PP_seg0": 0.7130062053152595,
+   "S_PC_seg7": 0.6020321307702685,
+   "PO2_PP_seg0_mmHg": 37.541607878650645,
+   "PO2_PC_seg7_mmHg": 31.2404219127304,
+   "tissue_O2_focus_uM": 37.9097211543755,
+   "tissue_O2_min_uM": 36.13300337977396
+  }
+ }
+}

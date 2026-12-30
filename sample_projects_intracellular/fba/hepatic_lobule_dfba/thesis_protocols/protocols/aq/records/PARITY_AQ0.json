@@ -1,0 +1,73 @@
+{
+ "arm": "t5/kin_perf2_r150",
+ "steps": 10,
+ "engine_a": "native_t3",
+ "engine_b": "native_aq (aqueous_fraction absent -> 1.0)",
+ "numeric_files": {
+  "states.f64.gz": {
+   "t3": "f5ad6699e34619e66d14ab0930deed72795d9750c2b314f8676eca6a7e3b4b9d",
+   "aq": "f5ad6699e34619e66d14ab0930deed72795d9750c2b314f8676eca6a7e3b4b9d",
+   "identical": true
+  },
+  "fluxes.f64.gz": {
+   "t3": "21ccf01b60d82fe453d9ff2ad169e5f07913c70dbe4e0dd25162b62c3960afa3",
+   "aq": "21ccf01b60d82fe453d9ff2ad169e5f07913c70dbe4e0dd25162b62c3960afa3",
+   "identical": true
+  },
+  "tumor_fluxes.f64.gz": {
+   "t3": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf",
+   "aq": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf",
+   "identical": true
+  },
+  "vessel.f64.gz": {
+   "t3": "ce8c85ccdf24b8a98e409bac1b85f02dc1b238a4c01a90a68ba0701afe7920c2",
+   "aq": "ce8c85ccdf24b8a98e409bac1b85f02dc1b238a4c01a90a68ba0701afe7920c2",
+   "identical": true
+  },
+  "bounds.f64": {
+   "t3": "3b5da21182bd65abe2d7b7b3a3b34b8008339566f47d4c237779822bb01bf94b",
+   "aq": "3b5da21182bd65abe2d7b7b3a3b34b8008339566f47d4c237779822bb01bf94b",
+   "identical": true
+  },
+  "ledger.csv": {
+   "t3": "1f970ac676d8f51bd83f57bbb93ee65e133bfd6058d8443042537ed0bc3c29dd",
+   "aq": "1f970ac676d8f51bd83f57bbb93ee65e133bfd6058d8443042537ed0bc3c29dd",
+   "identical": true
+  },
+  "kinetic.csv": {
+   "t3": "42f28d72b4b7271358b5dcd8da464a26eb73a36d985358b343e97499e9090eff",
+   "aq": "42f28d72b4b7271358b5dcd8da464a26eb73a36d985358b343e97499e9090eff",
+   "identical": true
+  },
+  "cadence.csv": {
+   "t3": "8427dda01ba4bb15dae6a9bb0ca17973d04dd5558db037f3891086d7220bfa53",
+   "aq": "8427dda01ba4bb15dae6a9bb0ca17973d04dd5558db037f3891086d7220bfa53",
+   "identical": true
+  },
+  "tumor_network.csv": {
+   "t3": "41a96660b6ba84a99afd820cf3c43bc28aed451144934dd277433fd797db8f18",
+   "aq": "41a96660b6ba84a99afd820cf3c43bc28aed451144934dd277433fd797db8f18",
+   "identical": true
+  },
+  "hosts.csv": {
+   "t3": "d4248cc1f7b95879b1669846186168d059f503e67e9accf7b6ff73b26294f07b",
+   "aq": "d4248cc1f7b95879b1669846186168d059f503e67e9accf7b6ff73b26294f07b",
+   "identical": true
+  },
+  "cache.json": {
+   "t3": "a57156ce5a95d663dbe50c00a7343a39d0c12a911407fca350862abc06b42f6c",
+   "aq": "a57156ce5a95d663dbe50c00a7343a39d0c12a911407fca350862abc06b42f6c",
+   "identical": true
+  },
+  "lbp.json": {
+   "t3": "0d4ce99934b611f46b4f5955c960ed5c06953dbf28efbb7d176eb73a27c463ea",
+   "aq": "0d4ce99934b611f46b4f5955c960ed5c06953dbf28efbb7d176eb73a27c463ea",
+   "identical": true
+  }
+ },
+ "nondeterministic_files_excluded": [
+  "summary.json (peak_RSS_kB)",
+  "profile.json (wall-clock timings)"
+ ],
+ "all_identical": true
+}

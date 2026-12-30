@@ -1,0 +1,146 @@
+{
+ "bracos": {
+  "sx_r075_E100": {
+   "status": "accepted",
+   "steps": 600,
+   "serina_foco_uM": 16.053835960381356,
+   "serina_F41_uM": 16.053835960381356,
+   "O2_foco_media_uM": 65.29585573324036,
+   "O2_foco_min_uM": 64.17537354291608,
+   "voxels_foco": 41,
+   "ledger_max_pmol": 2.0194956817931603e-13,
+   "kinetic_ultimo": {
+    "step": 599.0,
+    "J_sum": 131.9151357878301,
+    "J_export_sum": 152.62088336300948,
+    "J_uptake_sum": -20.705747575179466
+   }
+  },
+  "sx_r075_E075": {
+   "status": "accepted",
+   "steps": 600,
+   "serina_foco_uM": 12.019643762812425,
+   "serina_F41_uM": 12.019643762812425,
+   "O2_foco_media_uM": 65.32117356716427,
+   "O2_foco_min_uM": 64.20564912702388,
+   "voxels_foco": 41,
+   "ledger_max_pmol": 2.1493917756743033e-13,
+   "kinetic_ultimo": {
+    "step": 599.0,
+    "J_sum": 98.95966453171064,
+    "J_export_sum": 114.47318089173142,
+    "J_uptake_sum": -15.513516360020793
+   }
+  },
+  "sx_r150_E075": {
+   "status": "accepted",
+   "steps": 600,
+   "serina_foco_uM": 8.05368733253467,
+   "serina_F41_uM": 8.01737464659636,
+   "O2_foco_media_uM": 66.63364349559951,
+   "O2_foco_min_uM": 64.47784512822015,
+   "voxels_foco": 178,
+   "ledger_max_pmol": 2.0844437287337317e-13,
+   "kinetic_ultimo": {
+    "step": 599.0,
+    "J_sum": 69.85902920182265,
+    "J_export_sum": 81.10942443033717,
+    "J_uptake_sum": -11.250395228514474
+   }
+  }
+ },
+ "referencia_T5_kin_pnh2_r150": {
+  "braco": "lobule_tumor_t5_2026_12_11/runs/kin_pnh2_r150",
+  "passos": 600,
+  "voxels_foco": 178,
+  "serina_foco178_uM": 10.799907442398482,
+  "serina_F41_uM": 10.756773889482089,
+  "nota": "denominador de SX-4 para o foco de 150 um com fator 1,00, lido do motor antes das corridas do SX terminarem"
+ },
+ "SX-0": {
+  "sha_sx": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "sha_t3": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "sha_t5": "c53a3364831bf31626c6b210bcace6354f843212db5f5da6616b32d0efec068b",
+  "passa": true
+ },
+ "SX-1": {
+  "passa": true,
+  "nota": "paridade do construtor contra o T5"
+ },
+ "SX-2": {
+  "detalhe": {
+   "sx_r075_E100": 600,
+   "sx_r075_E075": 600,
+   "sx_r150_E075": 600
+  },
+  "passa": true
+ },
+ "SX-3": {
+  "rel": {
+   "sx_r075_E100": 7.349676423018536e-14,
+   "sx_r075_E075": 7.083222897108499e-14,
+   "sx_r150_E075": 8.237854842718662e-14
+  },
+  "previsto": {
+   "sx_r075_E100": 16.053835960380177,
+   "sx_r075_E075": 12.019643762811574,
+   "sx_r150_E075": 8.053687332534007
+  },
+  "obtido": {
+   "sx_r075_E100": 16.053835960381356,
+   "sx_r075_E075": 12.019643762812425,
+   "sx_r150_E075": 8.05368733253467
+  },
+  "passa": true
+ },
+ "SX-4": {
+  "razao_r075": 0.7487085200369084,
+  "razao_r150": 0.745718180964899,
+  "diferenca": 0.002990339072009407,
+  "previsto": {
+   "r075": 0.74871,
+   "r150": 0.74572
+  },
+  "queda_absoluta_uM": {
+   "r075": 4.034192197568931,
+   "r150": 2.7462201098638115
+  },
+  "denominador": "media nos voxels do proprio foco (41 em r075, 178 em r150), ultimo passo; r150 fator 1,00 vem da corrida do T5",
+  "hipotese_da_discussao": "inibir a exportacao pesaria mais no foco pequeno",
+  "veredicto_relativo": "falsificada se a diferenca <= 0.01",
+  "passa": true
+ },
+ "SX-5": {
+  "K_uM": 12.8,
+  "acima_de_K": {
+   "r075_E100": true,
+   "r075_E075": false,
+   "r150_E100": false,
+   "r150_E075": false
+  },
+  "reserva_r075_fator": {
+   "intervalo": [
+    0.75,
+    0.85
+   ],
+   "interpolado": 0.7973
+  },
+  "passa": true
+ },
+ "SX-6": {
+  "ledger": {
+   "sx_r075_E100": 2.0194956817931603e-13,
+   "sx_r075_E075": 2.1493917756743033e-13,
+   "sx_r150_E075": 2.0844437287337317e-13
+  },
+  "sealed_alterados": [],
+  "n_sealed": 1046,
+  "hosts_excluidos": {
+   "sx_r075_E100": 67,
+   "sx_r075_E075": 67,
+   "sx_r150_E075": 286
+  },
+  "passa": true
+ },
+ "placar": "7/7"
+}

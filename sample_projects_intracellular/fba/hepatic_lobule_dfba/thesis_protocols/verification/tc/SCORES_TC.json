@@ -1,0 +1,255 @@
+{
+ "TC0": {
+  "exists": true,
+  "passa": true
+ },
+ "TC1": {
+  "files": {
+   "ledger.csv": {
+    "rows": 5375,
+    "max_abs_diff": 0.0,
+    "exact_text_match": true
+   },
+   "kinetic.csv": {
+    "rows": 215,
+    "max_abs_diff": 0.0,
+    "exact_text_match": true
+   },
+   "tumor_network.csv": {
+    "rows": 15,
+    "max_abs_diff": 0.0,
+    "exact_text_match": true
+   }
+  },
+  "profiled_wall_s": 501.901555362,
+  "tumor_cache": {
+   "enabled": false,
+   "calls": 2670,
+   "builds": 2670,
+   "hits": 0,
+   "iterations": 2462034
+  },
+  "passa": true
+ },
+ "TC2": {
+  "status": "completed",
+  "steps": 600,
+  "peak_RSS_kB": 1066008,
+  "profiled_wall_s": 940.979448987,
+  "phases": {
+   "binary_output": 61.85699436999999,
+   "bookkeeping_and_logs": 2.7102285939999993,
+   "cache_destruction": 0.012391999,
+   "case_setup": 0.494967781,
+   "cell_setup": 1.518683443,
+   "commit": 12.40083925199999,
+   "completion_summary": 0.0026953,
+   "config": 0.071363697,
+   "final_evidence_flush": 6.8e-06,
+   "final_summary": 1.12e-05,
+   "host_installation_and_checks": 9.042362961,
+   "joint_lp_including_assembly_and_certificates": 726.1739307390002,
+   "kinetic_exchange": 1.9736854290000003,
+   "model_template": 0.084121897,
+   "post_scheduler_validation": 43.830913266999964,
+   "scheduler": 2.5633667959999986,
+   "sink_close": 0.0066309,
+   "snapshot": 11.063886894,
+   "stock_validation": 3.954935140000003,
+   "terminal_cold_reference": 2.5e-06,
+   "transport": 8.832283550000003,
+   "tumor_lp": 54.38514647800001
+  },
+  "tumor_cache": {
+   "enabled": true,
+   "calls": 71200,
+   "builds": 178,
+   "hits": 71022,
+   "iterations": 164026
+  },
+  "state_metrics": {
+   "O2_media_uM": 61.511063042211056,
+   "O2_min_uM": 60.350497103872314,
+   "serina41_uM": 17.384379519296484
+  },
+  "ref_metrics": {
+   "serina41_uM": 17.384379519296484,
+   "O2_media_uM": 61.51106304221107,
+   "O2_min_uM": 60.350497103872314
+  },
+  "rel_vs_ref": {
+   "serina41_uM": 0.0,
+   "O2_media_uM": 2.220446049250313e-16,
+   "O2_min_uM": 0.0,
+   "tumor_obj_sum": 1.1087086076422067e-15
+  },
+  "ledger_phys": {
+   "incoming_pmol": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "outgoing_pmol": {
+    "max_rel": 1.688374444664216e-15,
+    "max_abs": 8.881784197001252e-16
+   },
+   "metabolic_delta_pmol": {
+    "max_rel": 6.731804128091847e-15,
+    "max_abs": 2.220446049250313e-16
+   }
+  },
+  "ledger_error_max_pmol": 2.174371793728369e-13,
+  "kinetic_phys": {
+   "J_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "J_export_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "J_uptake_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   }
+  },
+  "tumor_network_max_abs_all_cols": 6.366462912410498e-12,
+  "max_phys_rel": 6.731804128091847e-15,
+  "passa": true
+ },
+ "TC3": {
+  "status": "completed",
+  "steps": 600,
+  "peak_RSS_kB": 1066248,
+  "profiled_wall_s": 959.994773775,
+  "phases": {
+   "binary_output": 66.23722563800007,
+   "bookkeeping_and_logs": 2.680496401000002,
+   "cache_destruction": 0.034971499,
+   "case_setup": 0.594646378,
+   "cell_setup": 1.60024214,
+   "commit": 12.434549816999995,
+   "completion_summary": 0.034262599,
+   "config": 0.497010081,
+   "final_evidence_flush": 9.8e-06,
+   "final_summary": 0.0016146,
+   "host_installation_and_checks": 10.490423306,
+   "joint_lp_including_assembly_and_certificates": 737.7490640640015,
+   "kinetic_exchange": 1.9513152629999992,
+   "model_template": 0.212249192,
+   "post_scheduler_validation": 43.408743920000035,
+   "scheduler": 2.482563902000003,
+   "sink_close": 0.389460885,
+   "snapshot": 10.89661494299999,
+   "stock_validation": 3.8394953440000004,
+   "terminal_cold_reference": 2.7e-06,
+   "transport": 9.096703405999996,
+   "tumor_lp": 55.36310789700003
+  },
+  "tumor_cache": {
+   "enabled": true,
+   "calls": 71200,
+   "builds": 178,
+   "hits": 71022,
+   "iterations": 164181
+  },
+  "state_metrics": {
+   "O2_media_uM": 63.430406511174276,
+   "O2_min_uM": 62.63183817056789,
+   "serina41_uM": 17.384335124022055
+  },
+  "ref_metrics": {
+   "serina41_uM": 17.384335124022055,
+   "O2_media_uM": 63.430406511174276,
+   "O2_min_uM": 62.63183817056789
+  },
+  "rel_vs_ref": {
+   "serina41_uM": 0.0,
+   "O2_media_uM": 0.0,
+   "O2_min_uM": 0.0,
+   "tumor_obj_sum": 1.1087086047989567e-15
+  },
+  "ledger_phys": {
+   "incoming_pmol": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "outgoing_pmol": {
+    "max_rel": 1.6993039075728548e-15,
+    "max_abs": 8.881784197001252e-16
+   },
+   "metabolic_delta_pmol": {
+    "max_rel": 4.523380410775336e-16,
+    "max_abs": 2.220446049250313e-16
+   }
+  },
+  "ledger_error_max_pmol": 2.28872476526476e-13,
+  "kinetic_phys": {
+   "J_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "J_export_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   },
+   "J_uptake_sum": {
+    "max_rel": 0.0,
+    "max_abs": 0.0
+   }
+  },
+  "tumor_network_max_abs_all_cols": 6.366462912410498e-12,
+  "max_phys_rel": 1.6993039075728548e-15,
+  "passa": true
+ },
+ "TC4": {
+  "rc": 42,
+  "obtained": {
+   "kind": "tumor_LP_infeasible",
+   "LP_calls": 1381860,
+   "failed_voxel": 1228,
+   "commits": 810,
+   "scheduler_calls": 810,
+   "clock_ticks": 810,
+   "source_proposals": 811,
+   "setup_initialSolve_calls": 2715
+  },
+  "reference": {
+   "kind": "tumor_LP_infeasible",
+   "LP_calls": 1381860,
+   "failed_voxel": 1228,
+   "commits": 810,
+   "scheduler_calls": 810,
+   "clock_ticks": 810,
+   "source_proposals": 811,
+   "setup_initialSolve_calls": 2715
+  },
+  "tumor_cache": {
+   "enabled": true,
+   "calls": 1866,
+   "builds": 178,
+   "hits": 1688,
+   "iterations": 174298
+  },
+  "passa": true
+ },
+ "TC5": {
+  "ref_wall_s": 4936.472166922,
+  "wall_s": 940.979448987,
+  "speedup": 5.246099872038969,
+  "tumor_lp_s": 54.38514647800001,
+  "transport_s": 8.832283550000003,
+  "joint_lp_s": 726.1739307390002,
+  "builds": 178,
+  "hits": 71022,
+  "iterations": 164026,
+  "passa": true
+ },
+ "TC6": {
+  "peak_RSS_kB": {
+   "TC2": 1066008,
+   "TC3": 1066248
+  },
+  "tracked_modified": [],
+  "passa": true
+ }
+}

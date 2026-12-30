@@ -1,0 +1,16 @@
+{
+  "id": "hb-flow-haematocrit-correction-2026-12-09",
+  "kind": "standalone_approval",
+  "stage": "multicellular",
+  "approved_by": "researcher",
+  "authorization": "Researcher: 'Concordo com sua recomendacao', approving a dedicated protocol, before item 4, that corrects beta with a public-source haematocrit, re-runs the key VO/NH arms and confirms by run that AP and KT do not change.",
+  "outputs": [
+    "hb_flow_correction_engine",
+    "hb_flow_correction_runs",
+    "hb_flow_correction_review"
+  ],
+  "artifact": {
+    "path": "runs/orchestrator/hb_flow_correction_scope_2026_12_09/protocol.json",
+    "sha256": "e14cb5226595c821caf1592259dbb10eb1c5e9f5ae53446951e70d089cb32748"
+  }
+}

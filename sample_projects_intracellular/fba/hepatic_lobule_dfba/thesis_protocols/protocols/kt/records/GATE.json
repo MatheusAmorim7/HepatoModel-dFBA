@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "kinetic-serine-exchange-2026-12-08",
+  "artifact": {
+    "path": "runs/orchestrator/kinetic_serine_exchange_scope_2026_12_08/protocol.json",
+    "sha256": "bb1b4f4b1df829992e4826bc13bc436e3e33f655f8f5c0ec929dccfa702c435b"
+  },
+  "outputs": [
+    "kinetic_serine_inputs",
+    "kinetic_serine_runs",
+    "kinetic_serine_review"
+  ]
+}

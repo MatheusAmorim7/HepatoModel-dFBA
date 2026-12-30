@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "downstream_stage": "multicellular",
+  "standalone_decision_id": "tumour-t5-kinetic-law-factorial-2026-12-11",
+  "artifact": {
+    "path": "runs/orchestrator/tumour_t5_scope_2026_12_11/protocol.json",
+    "sha256": "0653cd67d55ff20f9b461a718c095026328d6e6e0d7742a28af37ea8484eb519"
+  },
+  "outputs": [
+    "tumour_t5_runs",
+    "tumour_t5_review"
+  ]
+}
