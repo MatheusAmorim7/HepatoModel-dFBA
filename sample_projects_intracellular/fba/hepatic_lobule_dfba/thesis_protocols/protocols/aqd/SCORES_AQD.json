@@ -1,0 +1,305 @@
+{
+ "bracos": {
+  "aqd_par30": {
+   "status": "accepted",
+   "steps": 30,
+   "phi": 1.0,
+   "vaq_nL": 0.008,
+   "wall_s": 101.063900944,
+   "peak_RSS_kB": 1039220,
+   "o2_monolithic": {
+    "enabled": false,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": -1,
+    "max_residual_pmol": 0
+   },
+   "O2_foco_next_uM": 19.75781898164893,
+   "O2_tecido_next_uM": 34.90216627421383,
+   "O2_min_foco_next_uM": 0.0,
+   "serina41_avail_uM": 10.467434248442553,
+   "serina41_avail_pmol": 0.0034333184334891576,
+   "O2_41_next_pmol": 0.006151310659836989,
+   "O2_cons_pmol_step599": 0.7215554781060975,
+   "VO2_organ_mL_min": 43.218232799981955,
+   "PO2_PP_mmHg": 62.62773610553665,
+   "PO2_PC_mmHg": 45.30133458774251,
+   "extraction_O2": 0.1527173973257976,
+   "ledger_error_max_pmol": 7.127631818093505e-14,
+   "transport_residual_max_pmol": 1.964135680984633e-14
+  },
+  "aqd100_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 1.0,
+   "vaq_nL": 0.008,
+   "wall_s": 943.549618689,
+   "peak_RSS_kB": 1065828,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 58.93645422357362,
+    "max_residual_pmol": 2.9741356522186345e-15
+   },
+   "O2_foco_next_uM": 60.8001759445841,
+   "O2_tecido_next_uM": 68.28399011493158,
+   "O2_min_foco_next_uM": 58.93645422357361,
+   "serina41_avail_uM": 17.384379519296484,
+   "serina41_avail_pmol": 0.005702076482329247,
+   "O2_41_next_pmol": 0.019733744442409756,
+   "O2_cons_pmol_step599": 0.7369722232817151,
+   "VO2_organ_mL_min": 44.141633012764856,
+   "PO2_PP_mmHg": 63.94017044948383,
+   "PO2_PC_mmHg": 45.006090307030696,
+   "extraction_O2": 0.15565119816493422,
+   "ledger_error_max_pmol": 2.174371793728369e-13,
+   "transport_residual_max_pmol": 5.5103835954275076e-14
+  },
+  "aqd049_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 0.049,
+   "vaq_nL": 0.00039200000000000004,
+   "wall_s": 946.454150287,
+   "peak_RSS_kB": 1065928,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 58.99361415646522,
+    "max_residual_pmol": 2.510163348210144e-15
+   },
+   "O2_foco_next_uM": 60.82351479188544,
+   "O2_tecido_next_uM": 68.25861875355808,
+   "O2_min_foco_next_uM": 58.99361415646523,
+   "serina41_avail_uM": 17.384335027105948,
+   "serina41_avail_pmol": 0.0002794010325556468,
+   "O2_41_next_pmol": 0.0009675762262112983,
+   "O2_cons_pmol_step599": 0.7378233078804052,
+   "VO2_organ_mL_min": 44.192609512056656,
+   "PO2_PP_mmHg": 63.89135703145054,
+   "PO2_PC_mmHg": 44.98816547246822,
+   "extraction_O2": 0.15583095031653948,
+   "ledger_error_max_pmol": 2.071676163950542e-13,
+   "transport_residual_max_pmol": 7.746275566591761e-14
+  },
+  "aqd049_pnh2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 0.049,
+   "vaq_nL": 0.00039200000000000004,
+   "wall_s": 861.623330471,
+   "peak_RSS_kB": 970456,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 60.952718185190555,
+    "max_residual_pmol": 2.7061253156879207e-15
+   },
+   "O2_foco_next_uM": 66.5694696911794,
+   "O2_tecido_next_uM": 68.74619193278482,
+   "O2_min_foco_next_uM": 64.23362613438329,
+   "serina41_avail_uM": 10.756728700252317,
+   "serina41_avail_pmol": 0.00017288214367045527,
+   "O2_41_next_pmol": 0.0010816009193582335,
+   "O2_cons_pmol_step599": 0.6719519887543811,
+   "VO2_organ_mL_min": 40.247185922033246,
+   "PO2_PP_mmHg": 63.895640241126515,
+   "PO2_PC_mmHg": 46.43412237081025,
+   "extraction_O2": 0.14191868955115317,
+   "ledger_error_max_pmol": 2.02171612784241e-13,
+   "transport_residual_max_pmol": 7.675004736615678e-14
+  },
+  "aqd049_dual083_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 0.049,
+   "vaq_nL": 0.00039200000000000004,
+   "wall_s": 961.678266423,
+   "peak_RSS_kB": 1065736,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 45.6683903397819,
+    "max_residual_pmol": 2.5897603138327963e-15
+   },
+   "O2_foco_next_uM": 47.459356839537186,
+   "O2_tecido_next_uM": 54.595459873466226,
+   "O2_min_foco_next_uM": 45.6683903397819,
+   "serina41_avail_uM": 17.384335027105948,
+   "serina41_avail_pmol": 0.0002794010325556468,
+   "O2_41_next_pmol": 0.0007532247882703758,
+   "O2_cons_pmol_step599": 0.7378233078804052,
+   "VO2_organ_mL_min": 44.192609512056656,
+   "PO2_PP_mmHg": 43.79736420261684,
+   "PO2_PC_mmHg": 35.395428767596336,
+   "extraction_O2": 0.17895377198571372,
+   "ledger_error_max_pmol": 2.071676163950542e-13,
+   "transport_residual_max_pmol": 7.746275566591761e-14
+  },
+  "aqd049_dual075_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 0.049,
+   "vaq_nL": 0.00039200000000000004,
+   "wall_s": 931.233365831,
+   "peak_RSS_kB": 1065820,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 36.19210916648101,
+    "max_residual_pmol": 2.5473124214804915e-15
+   },
+   "O2_foco_next_uM": 37.93563384891917,
+   "O2_tecido_next_uM": 44.70743169293384,
+   "O2_min_foco_next_uM": 36.19210916648101,
+   "serina41_avail_uM": 17.384335027105948,
+   "serina41_avail_pmol": 0.0002794010325556468,
+   "O2_41_next_pmol": 0.000600692131351096,
+   "O2_cons_pmol_step599": 0.7378233078804052,
+   "VO2_organ_mL_min": 44.192609512056656,
+   "PO2_PP_mmHg": 37.53049729774059,
+   "PO2_PC_mmHg": 31.232171312610834,
+   "extraction_O2": 0.19751833115038553,
+   "ledger_error_max_pmol": 2.071676163950542e-13,
+   "transport_residual_max_pmol": 7.746275566591761e-14
+  },
+  "aqd049_dual089_perf2": {
+   "status": "accepted",
+   "steps": 600,
+   "phi": 0.049,
+   "vaq_nL": 0.00039200000000000004,
+   "wall_s": 916.431996309,
+   "peak_RSS_kB": 1065900,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 57.73475305576271,
+    "max_residual_pmol": 3.2398955367529026e-15
+   },
+   "O2_foco_next_uM": 59.60712267258375,
+   "O2_tecido_next_uM": 67.36840748762816,
+   "O2_min_foco_next_uM": 57.73475305576271,
+   "serina41_avail_uM": 17.384335027105948,
+   "serina41_avail_pmol": 0.0002794010325556468,
+   "O2_41_next_pmol": 0.0009475491548238574,
+   "O2_cons_pmol_step599": 0.7378233078804052,
+   "VO2_organ_mL_min": 44.192609512056656,
+   "PO2_PP_mmHg": 51.16902924164142,
+   "PO2_PC_mmHg": 39.55703868562567,
+   "extraction_O2": 0.16646835537315952,
+   "ledger_error_max_pmol": 2.071676163950542e-13,
+   "transport_residual_max_pmol": 7.746275566591761e-14
+  }
+ },
+ "AQD0": {
+  "ledger_exact": true,
+  "kinetic_exact": true,
+  "passa": true
+ },
+ "AQD1": {
+  "detalhe": {
+   "aqd100_perf2": {
+    "status": "accepted",
+    "drained": 0
+   },
+   "aqd049_perf2": {
+    "status": "accepted",
+    "drained": 0
+   },
+   "aqd049_pnh2": {
+    "status": "accepted",
+    "drained": 0
+   },
+   "aqd049_dual083_perf2": {
+    "status": "accepted",
+    "drained": 0
+   },
+   "aqd049_dual075_perf2": {
+    "status": "accepted",
+    "drained": 0
+   },
+   "aqd049_dual089_perf2": {
+    "status": "accepted",
+    "drained": 0
+   }
+  },
+  "passa": true
+ },
+ "AQD2": {
+  "O2_foco_phi100_uM": 60.8001759445841,
+  "O2_foco_phi049_uM": 60.82351479188544,
+  "O2_tecido_phi100_uM": 68.28399011493158,
+  "O2_tecido_phi049_uM": 68.25861875355808,
+  "rel_phi_foco": 0.00038386150925973084,
+  "rel_phi_tecido": 0.0003715565146500399,
+  "rel_vs_preflight_foco": 0.0003838615190732142,
+  "rel_vs_preflight_tecido": 0.0003715565135312682,
+  "passa": false
+ },
+ "AQD3": {
+  "serina41_perf2_uM": 17.384335027105948,
+  "serina41_pnh2_uM": 10.756728700252317,
+  "H2_uM": 6.6276063268536305,
+  "rel_perf2": 2.5593200198015253e-06,
+  "rel_pnh2": 4.201002106740681e-06,
+  "rel_H2": 1.0517210502491992e-07,
+  "passa": true
+ },
+ "AQD4": {
+  "target_ratio": 20.408163265306122,
+  "ratio_serine_pmol": 20.408215496460613,
+  "ratio_O2_pmol": 20.395028223957542,
+  "rel_err_serine": 2.5593265700063483e-06,
+  "rel_err_O2": 0.0006436170260804008,
+  "passa": true
+ },
+ "AQD5": {
+  "bracos": {
+   "aqd049_dual075_perf2": {
+    "PO2_PP_mmHg": 37.53049729774059,
+    "PO2_PC_mmHg": 31.232171312610834,
+    "diff_PP": 0.011110580910056456,
+    "diff_PC": 0.008250600119566798,
+    "VO2_mL_min": 44.192609512056656
+   },
+   "aqd049_dual083_perf2": {
+    "PO2_PP_mmHg": 43.79736420261684,
+    "PO2_PC_mmHg": 35.395428767596336,
+    "diff_PP": 0.016053814071938177,
+    "diff_PC": 0.010283928808931364,
+    "VO2_mL_min": 44.192609512056656
+   },
+   "aqd049_dual089_perf2": {
+    "PO2_PP_mmHg": 51.16902924164142,
+    "PO2_PC_mmHg": 39.55703868562567,
+    "diff_PP": 0.024701300916220248,
+    "diff_PC": 0.013036801419353594,
+    "VO2_mL_min": 44.192609512056656
+   }
+  },
+  "passa": false
+ },
+ "AQD6": {
+  "bracos": {
+   "aqd049_dual075_perf2": {
+    "rel_O2_cons": 0.0,
+    "rel_serina41": 0.0
+   },
+   "aqd049_dual083_perf2": {
+    "rel_O2_cons": 0.0,
+    "rel_serina41": 0.0
+   },
+   "aqd049_dual089_perf2": {
+    "rel_O2_cons": 0.0,
+    "rel_serina41": 0.0
+   }
+  },
+  "passa": true
+ },
+ "AQD7": {
+  "accepted_arms": 7,
+  "max_ledger_error_pmol": 2.174371793728369e-13,
+  "max_transport_residual_pmol": 7.746275566591761e-14,
+  "tracked_modified": [],
+  "passa": true
+ }
+}

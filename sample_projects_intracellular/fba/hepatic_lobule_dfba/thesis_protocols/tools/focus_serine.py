@@ -21,12 +21,15 @@ def find(o, key, arm):
 ap = argparse.ArgumentParser(); ap.add_argument("protocol"); ap.add_argument("arm"); ap.add_argument("--work", default=str(M.PKG / "work")); a = ap.parse_args()
 run = Path(a.work).resolve() / a.protocol / "out" / a.arm; ctl = Path(a.work).resolve() / a.protocol / "inputs" / a.arm / "control.xml"
 txt = ctl.read_text(); m = re.search(r"<tumor_network [^>]*>(.*?)</tumor_network>", txt, re.S); assert m, "this arm has no tumour focus"
+m_phi = re.search(r'<finite_resource_control[^>]*\baqueous_fraction="([^"]+)"', txt)
+phi = float(m_phi.group(1)) if m_phi else 1.0
+vaq = VOX * phi
 tv = [int(v) for v in re.findall(r'<voxel id="(\d+)"', m.group(1))]
 F = read_case(ctl)["fields"]; NF = len(F); fo, fs = F.index("oxygen"), F.index("serine"); BLK = 3 * N * NF * 8
 n = json.load(open(run / "summary.json"))["accepted_steps"]
 with gzip.open(run / "states.f64.gz") as f: f.seek((n - 1) * BLK); b = np.frombuffer(f.read(BLK), "<f8").reshape(3, N, NF)[1]
-ser, o2 = float(1e3 * b[tv, fs].mean() / VOX), float(1e3 * b[tv, fo].mean() / VOX)
-print(f"{a.protocol}/{a.arm}: {n} steps, {len(tv)} focus voxels  serine {ser:.4f} uM  O2 {o2:.3f} uM")
+ser, o2 = float(1e3 * b[tv, fs].mean() / vaq), float(1e3 * b[tv, fo].mean() / vaq)
+print(f"{a.protocol}/{a.arm}: {n} steps, {len(tv)} focus voxels (phi={phi:g})  serine {ser:.4f} uM  O2 {o2:.3f} uM")
 for js in sorted((M.PKG / "protocols" / a.protocol).glob("SCORES*.json")):
     ref = find(json.load(open(js)), "serina_foco_uM", a.arm)
     if ref is not None: print(f"  reference in {js.name}: serine {ref:.4f} uM   relative difference {ser / ref - 1:+.2e}")

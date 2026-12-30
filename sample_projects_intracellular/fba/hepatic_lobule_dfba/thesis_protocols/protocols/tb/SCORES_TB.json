@@ -1,0 +1,269 @@
+{
+ "protocol": "TB",
+ "passed": 7,
+ "total": 7,
+ "predictions": {
+  "TB0": {
+   "pass": true,
+   "max_phys_diff": 0.0,
+   "max_led_all_diff": 0.0,
+   "max_kin_diff": 0.0,
+   "max_sr_diff": 0.0
+  },
+  "TB1": {
+   "pass": true,
+   "mu_noind": 0.0,
+   "mu_r70": 0.0151838741884763,
+   "rel_diff": 7.767752008280837e-08,
+   "ratio_to_WT": 0.5665146964650107
+  },
+  "TB2": {
+   "pass": true,
+   "mu_r70": 0.0151838741884763,
+   "mu_r110": 0.0139186011202434,
+   "mu_r150": 0.0119036924481988,
+   "ser_r70": 14.656380537479293,
+   "ser_r110": 12.265268356717831,
+   "ser_r150": 9.212480356533325,
+   "drop_frac": 0.2160306190344341,
+   "max_rel_preflight": 2.3818369754291524e-07
+  },
+  "TB3": {
+   "pass": true,
+   "mu_wt": 0.0268022556981385,
+   "pgcd_wt": 0.0102241418663947,
+   "pgcd_ko": 0.0,
+   "wt_over_ko": 2.251591748927793
+  },
+  "TB4": {
+   "pass": true,
+   "mu_d98": 0.0243261819884702,
+   "ser_d98_uM": 75.5996833305634,
+   "rel_diff": 9.314771176605063e-14,
+   "ratio_to_WT": 0.907616965618298
+  },
+  "TB5": {
+   "pass": true,
+   "lac_export_mean": 0.0,
+   "o2_uptake_mean": 0.6549626533633482,
+   "glc_uptake_mean": 0.1055936437748784,
+   "a_grimes_m3_kg_s_37C": 4.630222091138115e-07,
+   "pct_of_grimes_7_29e_7": 63.514706325625724
+  },
+  "TB6": {
+   "pass": true,
+   "max_ledger_error_pmol": 2.043920588334913e-13,
+   "max_o2_monolithic_residual_pmol": 3.216495526658783e-15,
+   "o2_drained_voxels_total": 0
+  }
+ },
+ "arms": {
+  "tb_par30": {
+   "status": "completed",
+   "accepted_steps": 30,
+   "peak_RSS_MB": 994.01171875,
+   "wall_s": 162.843327039,
+   "max_ledger_error_pmol": 1.9906298831529057e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.30624379962199,
+    "max_residual_pmol": 2.9628673810629988e-15
+   },
+   "serina_foco_uM": 14.642504583786858,
+   "serina_foco_min_uM": 14.459471608028785,
+   "n_ring_active": 685,
+   "n_ring_saturated": 204,
+   "tumor_growth_last": null
+  },
+  "tb_ko_noind_r070_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 998.31640625,
+   "wall_s": 1280.653137397,
+   "max_ledger_error_pmol": 2.043920588334913e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.4618727257734,
+    "max_residual_pmol": 2.7647157207104088e-15
+   },
+   "serina_foco_uM": 0.0,
+   "serina_foco_min_uM": 0.0,
+   "n_ring_active": 0,
+   "n_ring_saturated": 0,
+   "tumor_growth_last": {
+    "mu_mean": 0.0,
+    "mu_min": 0.0,
+    "mu_max": 0.0,
+    "pgcd_mean": 0.0,
+    "ser_uptake_mean": 0.0,
+    "o2_uptake_mean": -0.3892514877638609,
+    "glc_uptake_mean": -0.096871280590348,
+    "lac_export_mean": 0.1937425611806959
+   }
+  },
+  "tb_ko_ass1_r070_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 998.58203125,
+   "wall_s": 1020.781879591,
+   "max_ledger_error_pmol": 2.041700142285663e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.29435033846238,
+    "max_residual_pmol": 2.971101922275791e-15
+   },
+   "serina_foco_uM": 14.656380537479293,
+   "serina_foco_min_uM": 14.480989794307366,
+   "n_ring_active": 685,
+   "n_ring_saturated": 198,
+   "tumor_growth_last": {
+    "mu_mean": 0.0151838741884763,
+    "mu_min": 0.0150988240475811,
+    "mu_max": 0.015275529639124,
+    "pgcd_mean": 0.0,
+    "ser_uptake_mean": -0.0093941674611312,
+    "o2_uptake_mean": -0.5183997725874379,
+    "glc_uptake_mean": -0.145787803831438,
+    "lac_export_mean": 0.1937425611806959
+   }
+  },
+  "tb_ko_ass1_r110_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 975.9296875,
+   "wall_s": 841.343119615,
+   "max_ledger_error_pmol": 2.0325408023325053e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.458269199051195,
+    "max_residual_pmol": 2.909297941389942e-15
+   },
+   "serina_foco_uM": 12.265268356717831,
+   "serina_foco_min_uM": 12.048086630798055,
+   "n_ring_active": 589,
+   "n_ring_saturated": 341,
+   "tumor_growth_last": {
+    "mu_mean": 0.0139186011202434,
+    "mu_min": 0.0137920914745643,
+    "mu_max": 0.0140923939617579,
+    "pgcd_mean": 0.0,
+    "ser_uptake_mean": -0.0086113509717755,
+    "o2_uptake_mean": -0.5081076641295932,
+    "glc_uptake_mean": -0.140537024283802,
+    "lac_export_mean": 0.1937425611806955
+   }
+  },
+  "tb_ko_ass1_r150_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 947.48046875,
+   "wall_s": 833.095775329,
+   "max_ledger_error_pmol": 2.036981694431006e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.645249620984586,
+    "max_residual_pmol": 3.1207918646492504e-15
+   },
+   "serina_foco_uM": 9.212480356533325,
+   "serina_foco_min_uM": 8.951733810768006,
+   "n_ring_active": 461,
+   "n_ring_saturated": 301,
+   "tumor_growth_last": {
+    "mu_mean": 0.0119036924481988,
+    "mu_min": 0.0117062630648344,
+    "mu_max": 0.0121528876280293,
+    "pgcd_mean": 0.0,
+    "ser_uptake_mean": -0.00736473964919,
+    "o2_uptake_mean": -0.4917177961192852,
+    "glc_uptake_mean": -0.1321753184108537,
+    "lac_export_mean": 0.1937425611806956
+   }
+  },
+  "tb_wt_ass1_r150_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 947.30078125,
+   "wall_s": 828.433470374,
+   "max_ledger_error_pmol": 2.036981694431006e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.6365736702661,
+    "max_residual_pmol": 3.216495526658783e-15
+   },
+   "serina_foco_uM": 9.212480356533325,
+   "serina_foco_min_uM": 8.951733810768006,
+   "n_ring_active": 461,
+   "n_ring_saturated": 301,
+   "tumor_growth_last": {
+    "mu_mean": 0.0268022556981385,
+    "mu_min": 0.0268022556981386,
+    "mu_max": 0.0268022556981386,
+    "pgcd_mean": 0.0102241418663947,
+    "ser_uptake_mean": -0.00736473964919,
+    "o2_uptake_mean": -0.6266745348862627,
+    "glc_uptake_mean": -0.1875039351089442,
+    "lac_export_mean": 0.1937425611806956
+   }
+  },
+  "tb_ko_d98_r150_noind": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 947.6484375,
+   "wall_s": 836.803285312,
+   "max_ledger_error_pmol": 2.036981694431006e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.7834023733298,
+    "max_residual_pmol": 3.2023862445753576e-15
+   },
+   "serina_foco_uM": 75.5996833305634,
+   "serina_foco_min_uM": 75.35040830771946,
+   "n_ring_active": 0,
+   "n_ring_saturated": 0,
+   "tumor_growth_last": {
+    "mu_mean": 0.0243261819884702,
+    "mu_min": 0.024314552532292,
+    "mu_max": 0.0243446866849413,
+    "pgcd_mean": 0.0,
+    "ser_uptake_mean": -0.0150504557962603,
+    "o2_uptake_mean": -0.5948212793782878,
+    "glc_uptake_mean": -0.1849698272085955,
+    "lac_export_mean": 0.1937425611806956
+   }
+  },
+  "tb_wt_freelac_r150_sg": {
+   "status": "completed",
+   "accepted_steps": 600,
+   "peak_RSS_MB": 947.5234375,
+   "wall_s": 827.483901298,
+   "max_ledger_error_pmol": 2.036981694431006e-13,
+   "o2_monolithic": {
+    "enabled": true,
+    "o2_drained_voxels_total": 0,
+    "min_tissue_O2_uM": 47.63472769777257,
+    "max_residual_pmol": 2.7344962510971525e-15
+   },
+   "serina_foco_uM": 9.212480356533325,
+   "serina_foco_min_uM": 8.951733810768006,
+   "n_ring_active": 461,
+   "n_ring_saturated": 301,
+   "tumor_growth_last": {
+    "mu_mean": 0.0268022556981385,
+    "mu_min": 0.0268022556981386,
+    "mu_max": 0.0268022556981386,
+    "pgcd_mean": 0.0102241418663945,
+    "ser_uptake_mean": -0.00736473964919,
+    "o2_uptake_mean": -0.6549626533633482,
+    "glc_uptake_mean": -0.1055936437748784,
+    "lac_export_mean": 0.0
+   }
+  }
+ }
+}

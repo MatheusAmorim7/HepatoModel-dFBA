@@ -14,20 +14,21 @@ pancreatic-cancer liver metastases?*). It adds to, and does not replace, the pro
 | **0. Read** | `protocols/<name>/PROTOCOL_*.md` (predictions fixed before the run), `RESULTADOS_PT.md` (results, in Portuguese), `SCORES_*.json` (numbers) | minutes | nothing |
 | **1. Smoke test** | build the engine, run a few steps of one arm, compare with the reference (`REPRODUCED`) | ~10 min the first time (the compile dominates) | Ubuntu or WSL2 |
 | **2. One full arm** | 400–600 steps of one arm (30–80 min on one core, ~1.2 GB of raw output) and its headline number | ~1 h | the same, 2 GB free disk |
-| **3. A whole protocol or all 97 arms** | the commands below in a loop | hours to days | the same |
+| **3. A whole protocol or all 128 arms** | the commands below in a loop | hours to days | the same |
 
 ### Commands (Ubuntu / WSL2)
-If you followed the PhysiCell-style tutorial of the parent folder (`make hepatic-lobule-sample && make`), your `./project` **is** this engine: from the repository
-root, add `--engine ./project` to `run_arm.py` (see `../README.md`, section 5). Otherwise, build the engine here:
+If you followed the PhysiCell-style tutorial of the parent folder (`make hepatic-lobule-sample && make`), your `./project` **is** the unified engine (`unified`): from the repository root, add `--engine ./project` to `run_arm.py` (see `../README.md`, section 5). Otherwise, build the unified engine here:
 ```bash
 git clone --depth 1 --branch lobule-dfba-reproducible https://github.com/MatheusAmorim7/HepatoModel-dFBA.git     # always --depth 1: the full history is ~1 GB
 cd HepatoModel-dFBA/sample_projects_intracellular/fba/hepatic_lobule_dfba
 ./scripts/setup_ubuntu.sh                                  # apt packages (Clp, CoinUtils, libSBML, LAPACK) + numpy/scipy/pandas/cobra
-bash thesis_protocols/engine/build_engine.sh t3            # builds the PhysiCell objects once (a few min) and the engine -> thesis_protocols/build/native_t3
+bash thesis_protocols/engine/build_engine.sh unified       # builds the PhysiCell objects once and the unified engine -> thesis_protocols/build/native_unified
 python3 thesis_protocols/tools/run_arm.py hc C3_s3_k15 --steps 30        # smoke test (steps are optional; omit for the whole arm)
 python3 thesis_protocols/tools/verify_arm.py hc C3_s3_k15                # must end with REPRODUCED
-python3 thesis_protocols/tools/run_arm.py sx sx_r075_E100                # a whole tumour-focus arm (600 steps)
+python3 thesis_protocols/tools/run_arm.py sx sx_r075_E100                # a whole tumour-focus arm (600 steps, ~15 min with warm-start cache)
 python3 thesis_protocols/tools/focus_serine.py sx sx_r075_E100           # headline: focus serine, next to the value in SCORES_SX.json
+python3 thesis_protocols/tools/run_arm.py aqd aqd049_dual083_perf2 --steps 5   # Space of Disse monolithic O2 + dual portal-arterial inlet
+python3 thesis_protocols/tools/verify_arm.py aqd aqd049_dual083_perf2          # must end with REPRODUCED
 ```
 Outputs go to `thesis_protocols/work/<protocol>/out/<arm>/` (git-ignored). `run_arm.py` exits 0 also when the engine rejects a step (exit 42): a rejection is a **result**
 (`rejection.json`), never repaired. The engine is single-threaded, so two arms can run in parallel on two cores.
@@ -36,9 +37,8 @@ Outputs go to `thesis_protocols/work/<protocol>/out/<arm>/` (git-ignored). `run_
 
 | Path | Content |
 |---|---|
-| `engine/t3/` | C++ source of **the** engine (`main_t3.cpp` + local headers), with the absolute `#include` lines of our machine replaced by relative ones; nothing else differs. `bash engine/build_engine.sh t3` builds it. It runs all 14 protocols (see *One engine* below). |
-| `engine/aq/` | C++ source of the **aqueous-fraction variant** of `t3`, needed **only by protocol `aq`**: `t3` plus ONE optional attribute, `<finite_resource_control aqueous_fraction="...">` (default 1.0), which replaces the hard-coded extracellular volume of a voxel (0.008 nL) by 0.008 nL × fraction. `bash engine/build_engine.sh aq` builds it. Do **not** run `aq` arms with the `t3` engine (including `--engine ./project`): `t3` does not read the attribute and would run them at fraction 1.0. |
-| `engine/<t2,hb,kt,ts2>/` | the older versions of the same code that first ran some protocols, kept **only as provenance** (same porting; you do not need them). `engine/ORIGINAL_SHA256.json` has the hashes of our original sources and binaries. |
+| `engine/unified/` | **THE single unified engine** (`main_unified.cpp`, `joint_nr.h`, `vascular_aq.h`, `tumor_lp.h`, `cache_kt.h`, plus `mcf7_base.lp.txt` and isogenic `tumor_phgdh_{wt,ko,wt_freelac}.lp.txt`). Runs **all 19 protocols (128 arms)** — including `aq`, `aqd`, `nr`, `pz`, and `tb` — via optional XML attributes (defaults preserve legacy `t3` behaviour) with warm-start `TumorLP` caching (`5.25×` tumour speedup). `bash engine/build_engine.sh unified` builds it. |
+| `engine/<t3,aq,t2,hb,kt,ts2>/` | historical versions of the engine kept **only as provenance**; you do not need them. `engine/ORIGINAL_SHA256.json` holds their original hashes. |
 | `protocols/<name>/inputs/<arm>/` | `control.xml.gz` (+ `cells.csv.gz`) of every arm, with placeholders instead of machine paths. |
 | `protocols/<name>/reference/<arm>/` | `ledger.csv.gz`, `kinetic.csv`, `summary.json` (and `rejection.json` when the engine rejected a step) **of our original runs**. |
 | `protocols/<name>/PROTOCOL_*.md`, `RESULTADOS_PT.md`, `SCORES_*.json` | protocol with the predictions registered before the run, results report, scores. `records/` has the registration records. `as_executed/` has our analysis and input-builder scripts **as they ran** (they read our folder layout; they are for reading, not for running here). |
@@ -58,6 +58,10 @@ the registration helper of our machine (`register_scope.py` points to a local to
 | Focus serine: avascular focus, vessel versus hosts, 92% from losing the exporting hepatocytes | `t2` (t2), `t3`, `t4`, `t5` (t3) |
 | Export capacity × focus size; focus position | `sx`, `pf` (t3) |
 | The implicit aqueous fraction of 1.0 does not move the focus serine (less than 5 parts per million at 0.5 and 0.2), but it does move oxygen | `aq` (aq) |
+| Monolithic implicit O₂ eliminates gw bypass (`0` drained voxels at Space of Disse φ = 0.049, 220× smaller O₂ drift); dual portal–arterial O₂ (`S_in ∈ [0.750, 0.889]`) brings PC pO₂ to 31.2–39.6 mmHg with zero serine/metabolic shift | `aqd` (aqd) |
+| Enterohepatic urea recycling (`r = 0.30`) cancels identically on focus serine (`Δ = 6.7e-16`, O₂ cost `0.928 mol/mol`); endogenous saturable export reveals human urea zonation regime flip `ASS1 (16.27 µM) > UNI (14.11) > K (12.8) > CPS1 (12.00)` | `nr` (nr) |
+| Co-moving 244 µm paracrine halo removes the `pf` static-halo confounder: `ASS1` unlocks a unique pericentral niche (`14.66 µM > K`, `PC/PP = 1.44×`) while `CPS1` collapses and inverts it (`PC/PP = 0.99×`; pure interaction `1.449×`) | `pz` (pz) |
+| Isogenic `PHGDH-KO` arrests at `0%` without induction, is rescued to `56.7%` WT by pericentral `ASS1`, suffers `−21.6%` staged self-starvation (`r = 70 → 150 µm`, invariant across ±30% Ser/biomass), and is rescued to `90.8%` by normal `d98` diet; free-lactate L1 yields `63.5%` of Grimes 2014 DLD1 OCR | `tb` (tb) |
 
 ## How to compare
 `verify_arm.py` compares your `ledger.csv` and `kinetic.csv` with the reference on the steps both runs have (so a `--steps N` smoke test is compared with the same prefix of the full reference):

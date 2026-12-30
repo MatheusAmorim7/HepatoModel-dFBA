@@ -53,4 +53,6 @@ if (ref / "ledger.csv.gz").exists() and (run / "ledger.csv").exists():
     ok &= cmp(pd.read_csv(io.BytesIO(gzip.decompress((ref / "ledger.csv.gz").read_bytes()))), L, a.tol, a.strict, "ledger.csv")
 elif (ref / "ledger.csv.gz").exists(): print("  no ledger.csv in your run (did it finish?)"); ok = False
 if (ref / "kinetic.csv").exists() and (run / "kinetic.csv").exists(): ok &= cmp(pd.read_csv(ref / "kinetic.csv"), pd.read_csv(run / "kinetic.csv"), a.tol, a.strict, "kinetic.csv")
+if (ref / "serine_realized.csv").exists() and (run / "serine_realized.csv").exists(): ok &= cmp(pd.read_csv(ref / "serine_realized.csv"), pd.read_csv(run / "serine_realized.csv"), a.tol, a.strict, "serine_realized.csv")
+if (ref / "tumor_growth.csv").exists() and (run / "tumor_growth.csv").exists(): ok &= cmp(pd.read_csv(ref / "tumor_growth.csv"), pd.read_csv(run / "tumor_growth.csv"), a.tol, a.strict, "tumor_growth.csv")
 print("REPRODUCED" if ok else "DIFFERS"); sys.exit(0 if ok else 1)

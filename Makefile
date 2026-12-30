@@ -83,7 +83,7 @@ ALL_OBJECTS := $(PhysiCell_OBJECTS) $(PhysiCell_custom_module_OBJECTS) $(dFBA_OB
 # PhysiCell-style usage of the hepatic lobule dFBA model
 #   make list-projects
 #   make hepatic-lobule-sample     (loads the project into this directory, like the other *-sample rules of PhysiCell)
-#   make                           (compiles ./project from the model engine t3)
+#   make                           (compiles ./project from the unified model engine)
 #   ./project                      (runs the calibrated lobule; PhysiCell output is written to ./output, open it in PhysiCell Studio)
 #   make reset                     (unloads the project and restores config/PhysiCell_settings.xml)
 # The same ./project runs every thesis scenario: see sample_projects_intracellular/fba/hepatic_lobule_dfba/README.md
@@ -92,16 +92,16 @@ ALL_OBJECTS := $(PhysiCell_OBJECTS) $(PhysiCell_custom_module_OBJECTS) $(dFBA_OB
 .DEFAULT_GOAL := all
 PY ?= python3
 HL_DIR := sample_projects_intracellular/fba/hepatic_lobule_dfba
-HL_ENGINE := $(HL_DIR)/thesis_protocols/engine/t3
+HL_ENGINE := $(HL_DIR)/thesis_protocols/engine/unified
 WRAP := -Wl,--wrap=_ZN6BioFVM11Basic_Agent29simulate_secretion_and_uptakeEPNS_16MicroenvironmentEd -Wl,--wrap=_ZN6BioFVM16Microenvironment24simulate_diffusion_decayEd -Wl,--wrap=_Z32custom_microenvironment_functiond
 
 list-projects:
 	@echo "Sample projects of this fork:"
-	@echo "  hepatic-lobule-sample   liver lobule with dFBA (engine t3): zonation, vascular transport, ATP calibration, tumour focus"
+	@echo "  hepatic-lobule-sample   liver lobule with dFBA (unified engine: zonation, Space of Disse O2, N/urea saturation, co-moving niche, PHGDH tumour)"
 
 hepatic-lobule-sample:
 	touch main.cpp && cp main.cpp main-backup.cpp
-	cp ./$(HL_ENGINE)/main_t3.cpp ./main.cpp
+	cp ./$(HL_ENGINE)/main_unified.cpp ./main.cpp
 	rm -rf ./src ./scripts && cp -r ./$(HL_DIR)/src ./src && cp -r ./$(HL_DIR)/scripts ./scripts
 	if [ -f ./config/PhysiCell_settings.xml ]; then cp ./config/PhysiCell_settings.xml ./config/PhysiCell_settings-backup.xml; fi
 	cp ./$(HL_DIR)/config/cells.csv ./$(HL_DIR)/config/rules0.csv ./$(HL_DIR)/config/host_f1_atpm5.xml ./$(HL_DIR)/config/host_atpm21.6.xml \

@@ -1,11 +1,9 @@
 #!/bin/bash
-# Portable build of the thesis engine. Usage:  bash engine/build_engine.sh t3 [output_binary]
-#   t3  : THE engine. It runs all 14 protocols. Protocol UN (verification/) reran with it the 64 arms first run with the older engines:
-#         bit-identical outputs (14 arms complete, 50 on their first 10 steps).
-#   aq  : t3 plus ONE optional attribute, <finite_resource_control aqueous_fraction="...">, default 1.0 (the extracellular aqueous volume of a voxel is
-#         0.008 nL x fraction; t3 hard-codes the full 0.008 nL). Needed only by protocol `aq`; at fraction 1.0 it is the same program as t3 (see README).
-#   ts2 / kt / hb / t2 : older versions of the same code (each added an optional XML feature), kept only as provenance; you do not need them.
-#   They still build (engine/build_engine.sh <ts2|kt|hb|t2>) if you want to check the history.
+# Portable build of the thesis engine. Usage:  bash engine/build_engine.sh unified [output_binary]
+#   unified : THE unified engine. Runs ALL 19 protocols (15 legacy protocols including `aq`, plus `aqd`, `nr`, `pz`, `tb`):
+#             combines warm-start TumorLP cache (5.25x speedup), aqueous_fraction, monolithic implicit O2 (o2_monolithic),
+#             endogenous saturable serine export (mode="saturable", serine_reward), and emergent tumour biomass / free glycolysis.
+#   t3 / aq / ts2 / kt / hb / t2 : historical versions kept only as provenance; they still build if you want to check history.
 # Same g++ flags and link line as the original recipe. It links against the PhysiCell objects built in the repository root
 # (BioFVM/core/modules are NOT modified); if they are missing it builds them with the project Makefile (a few minutes).
 # Prerequisites (Ubuntu/Colab): g++ make coinor-libclp-dev coinor-libcoinutils-dev libsbml5-dev liblapack-dev libxml2-dev libbz2-dev zlib1g-dev

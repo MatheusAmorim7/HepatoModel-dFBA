@@ -59,19 +59,20 @@ Keep in mind:
 - The export format was checked with Studio's own reader (`pyMCDS`) when the export script was written. We did not test the graphical interface.
 
 ## 5. Run the thesis scenarios with the same `./project`
-The thesis results come from 15 protocols (97 scenario "arms"): enzyme zonation, the urea and nitrogen budget, the oxygen and haematocrit correction,
-the tumour focus (avascular, vessel versus hosts, focus size, export capacity, position). Every arm ships with its input and our reference output in
-[`thesis_protocols/`](thesis_protocols/). The `./project` you just built is the engine (`t3`) that runs all of them **except `aq`** (the aqueous-fraction test), which needs its own engine variant: `bash thesis_protocols/engine/build_engine.sh aq`, then `run_arm.py aq <arm>` without `--engine ./project` (`t3` does not read `aqueous_fraction` and would run that arm at fraction 1.0). See `thesis_protocols/README.md`.
+The thesis and manuscript results come from **19 protocols (128 scenario "arms")**: the 15 baseline protocols (enzyme zonation, urea and nitrogen budget, oxygen and haematocrit correction, tumour focus geometry, and aqueous fraction `aq`) plus 4 mechanistic extension protocols (`aqd`: monolithic implicit O₂ in the Space of Disse φ = 0.049 + dual portal–arterial O₂; `nr`: enterohepatic urea recycling + endogenous saturable serine export under human urea zonation; `pz`: co-moving 244 µm paracrine halo × radial lobule niche; `tb`: isogenic `PHGDH-WT` vs `PHGDH-KO` tumour biosynthesis, staged self-starvation, and Grimes 2014 held-out check). Every arm ships with its input and reference output in [`thesis_protocols/`](thesis_protocols/).
+
+The **`./project`** you just built is the **single unified engine (`unified`)** that runs **all 19 protocols — including `aq`, `aqd`, `nr`, `pz`, and `tb` — with one executable**, and includes a warm-start `TumorLP` cache (`5.25×` speedup on 600-step tumour runs, ~15 min/arm). See `thesis_protocols/README.md`.
 ```bash
 T=sample_projects_intracellular/fba/hepatic_lobule_dfba/thesis_protocols
-python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project --steps 5     # quick check: first 5 steps (about 1 min; the tumour enters at step 200)
-python3 $T/tools/verify_arm.py sx sx_r075_E100                               # must end with REPRODUCED
-python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project               # the whole arm (600 steps, 30-80 min, about 1.2 GB)
-python3 $T/tools/focus_serine.py sx sx_r075_E100                             # headline number: serine in the tumour focus, next to ours
+python3 $T/tools/run_arm.py sx sx_r075_E100 --engine ./project --steps 5          # legacy tumour arm smoke test
+python3 $T/tools/verify_arm.py sx sx_r075_E100                                    # must end with REPRODUCED
+python3 $T/tools/run_arm.py aq aq050_perf2 --engine ./project --steps 5           # aqueous-fraction arm with the SAME ./project
+python3 $T/tools/verify_arm.py aq aq050_perf2                                     # must end with REPRODUCED
+python3 $T/tools/run_arm.py tb tb_ko_ass1_r070_sg --engine ./project --steps 5    # new PHGDH-KO arm with the SAME ./project
+python3 $T/tools/verify_arm.py tb tb_ko_ass1_r070_sg                              # must end with REPRODUCED
+python3 $T/tools/focus_serine.py sx sx_r075_E100                                  # headline number: focus serine, next to SCORES_*.json
 ```
-The protocols and arms are listed in `thesis_protocols/protocols.json`. Each protocol folder has the predictions registered before the run
-(`PROTOCOL_*.md`), the report (`RESULTADOS_PT.md`, in Portuguese) and the scores. See [`thesis_protocols/README.md`](thesis_protocols/README.md)
-for what was verified and how the comparison works.
+The protocols and arms are listed in `thesis_protocols/protocols.json`. Each protocol folder has the predictions registered before the run (`PROTOCOL_*.md`), the report (`RESULTADOS_PT.md`, in Portuguese) and the scores (`SCORES_*.json`). Publication-ready figures (300 dpi PNG + SVG) and the ±30% tumour serine/biomass stoichiometry sensitivity analysis live in [`results/publication_figures/`](results/publication_figures/). See [`thesis_protocols/README.md`](thesis_protocols/README.md) for verification details.
 
 ## 6. Makefile rules (repository root)
 | Rule | What it does |
@@ -87,10 +88,11 @@ for what was verified and how the comparison works.
 ## 7. What is where
 | Path | Content |
 |---|---|
-| `thesis_protocols/engine/t3/main_t3.cpp` + `src/` | the model program (what `make hepatic-lobule-sample` loads as `main.cpp`) |
+| `thesis_protocols/engine/unified/main_unified.cpp` + `src/` | the unified model program (what `make hepatic-lobule-sample` loads as `main.cpp`) |
 | `config/` | host networks (`host_atpm21.6.xml`: 225 reactions, ATPM 21.6), hepatocyte positions (`cells.csv`), base configuration |
 | `scripts/` | `make_configs.py` (writes the configurations), `export_physicell.py` (Studio format), analysis helpers |
-| `thesis_protocols/` | the 15 thesis protocols: inputs, reference outputs, predictions, reports, `run_arm.py` / `verify_arm.py` |
+| `thesis_protocols/` | all 19 protocols (128 arms): inputs, reference outputs, pre-registered predictions, reports, `run_arm.py` / `verify_arm.py` |
+| `results/publication_figures/` | 4 multi-panel publication figures (`fig1–fig4`, 300 dpi PNG + SVG), ±30% stoichiometry sensitivity, and P1–P5 synthesis |
 | `docs/`, `results/reference/` | the earlier zonation, vascular and ATP-calibration protocols (November 2026) and their reference figures |
 
 The project folder also has its own `Makefile` (`make quick`, `make reproduce-zonation|emergent|atp`). It rebuilds those November arms with the
